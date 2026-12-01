@@ -2,7 +2,7 @@ window.DAILY_NEWS_DATA = {
   "meta": {
     "date": "2026-12-01",
     "weekday": "星期二",
-    "title": "GDPUDev 个人数字创作展示・每日技术情报",
+    "title": "GDPU Dev・每日技术情报",
     "subtitle": "个人学习观察与评述・附参考来源外部链接",
     "updateTime": "2026-12-01 07:00",
     "editor": "GDPUDev 技术中枢 & CodeBuddy",
