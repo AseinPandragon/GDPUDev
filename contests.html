@@ -37,26 +37,81 @@
   .lg-reg { background: #bfdbfe; }
   .lg-run { background: #2563eb; }
   .lg-tbd { background: #e2e8f0; }
-  .cal-gan-head { display: grid; grid-template-columns: 146px minmax(0, 1fr); gap: 12px; margin-bottom: 4px; }
-  .cal-gan-months { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); width: 100%; }
-  .cal-gan-months span {
-    font-family: var(--font-mono); font-size: 10px; color: var(--text-subtle);
-    text-align: center; border-left: 1px solid var(--border-light); padding-bottom: 2px;
+  .cal-gan-years {
+    display: grid; grid-template-columns: 11.111% 88.889%;
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 800;
+    letter-spacing: .08em; color: var(--text-subtle); margin-bottom: 1px;
   }
-  .cal-gan-row { display: grid; grid-template-columns: 146px minmax(0, 1fr); gap: 12px; align-items: center; padding: 2.5px 0; }
+  .cal-gan-years span { padding-left: 4px; }
+  .cal-gan-head { display: grid; grid-template-columns: 146px minmax(0, 1fr); gap: 12px; margin-bottom: 0; }
+  .cal-gan-head > span:first-child { margin-bottom: 22px; }
+  .cal-gan-months {
+    display: grid; grid-template-columns: repeat(9, minmax(0, 1fr));
+    width: 100%; border-bottom: 1px solid var(--border-strong);
+  }
+  .cal-gan-months span {
+    font-family: var(--font-mono); font-size: 12px; font-weight: 800;
+    color: var(--text-primary); text-align: center; padding: 3px 0 5px;
+    border-left: 1px solid #cbd5e1;
+  }
+  .cal-gan-months span:nth-child(odd) { background: #eef2f7; }
+  .cal-gan-months span.now { color: var(--accent-blue); background: rgba(37,99,235,.08); }
+  .cal-gan-months span small {
+    display: block; font-size: 8px; font-weight: 700; letter-spacing: .04em;
+    color: var(--text-subtle); margin-top: -1px;
+  }
+  .cal-gan-row { display: grid; grid-template-columns: 146px minmax(0, 1fr); gap: 12px; align-items: center; }
   .cal-gan-label {
     font-size: 11.5px; font-weight: 700; color: var(--text-secondary);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    padding: 5px 0; border-top: 1px solid var(--border-light);
   }
   .cal-gan-track {
-    position: relative; height: 15px;
-    background: repeating-linear-gradient(to right, transparent 0, transparent calc(11.111% - 1px), #eef2f7 calc(11.111% - 1px), #eef2f7 11.111%);
+    position: relative; height: 21px;
+    border-top: 1px solid var(--border-light);
+    background:
+      linear-gradient(to right, transparent calc(11.111% - 1.5px), #94a3b8 calc(11.111% - 1.5px), #94a3b8 11.111%, transparent 11.111%),
+      repeating-linear-gradient(to right, #c9d4e0 0, #c9d4e0 1px, transparent 1px, transparent 11.111%),
+      repeating-linear-gradient(to right, #eef2f7 0, #eef2f7 11.111%, transparent 11.111%, transparent 22.222%);
   }
-  .cal-gan-bar { position: absolute; top: 4px; height: 8px; border-radius: 1px; display: block; }
+  .cal-gan-bar { position: absolute; top: 6px; height: 9px; border-radius: 1px; display: block; }
   .bar-reg { background: #bfdbfe; }
   .bar-run { background: #2563eb; }
   .bar-tbd { background: repeating-linear-gradient(45deg, #e2e8f0 0, #e2e8f0 3px, #f8fafc 3px, #f8fafc 6px); }
   .cal-gan-note { font-size: 11px; color: var(--text-subtle); margin-top: 10px; line-height: 1.7; }
+
+  @media (max-width: 860px) {
+    .section-block-header { flex-wrap: wrap; align-items: flex-start; gap: 4px 10px; }
+    .section-desc { flex: 1 1 100%; min-width: 0; }
+    .cal-gan-head, .cal-gan-row { grid-template-columns: 104px minmax(0, 1fr); gap: 8px; }
+    .cal-gan-label { font-size: 10.5px; }
+    .cal-gan-months span { font-size: 10.5px; }
+  }
+  /* —— 本周截止：速览小卡 —— */
+  .urgent-head {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 800;
+    letter-spacing: .07em; color: var(--accent-rose);
+    margin: 18px 0 8px; display: flex; align-items: baseline; gap: 10px;
+  }
+  .urgent-head span { color: var(--text-subtle); font-weight: 600; letter-spacing: .02em; }
+  .urgent-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
+  .urgent-card {
+    border: 1px solid var(--border-light); border-top: 2px solid var(--accent-rose);
+    background: var(--bg-surface); border-radius: 2px; padding: 10px 12px 11px;
+  }
+  .urgent-due {
+    display: inline-block; font-family: var(--font-mono); font-size: 10px; font-weight: 800;
+    color: #e11d48; background: #fff1f2; border: 1px solid #fecdd3;
+    padding: 1px 6px; border-radius: 2px; margin-bottom: 6px;
+  }
+  .urgent-name { font-size: 12.5px; font-weight: 800; color: var(--text-primary); line-height: 1.45; }
+  .urgent-line { font-size: 11px; color: var(--text-muted); line-height: 1.6; margin-top: 3px; }
+  .urgent-prize {
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+    color: #b45309; margin-top: 5px;
+  }
+  @media (max-width: 860px) { .urgent-strip { grid-template-columns: 1fr; } }
+
   /* 总表补充 */
   .tbl-sub {
     display: block; font-family: var(--font-mono); font-size: 10px;
@@ -284,9 +339,31 @@
     </div>
 
     <p class="cal-lead">
-      两场正在招的放在上面（卡面写全报名与赛程），往下就是一张表看完其余所有还能报的赛事——报名窗、提交窗、奖金各占一列，按最近截止日排。
+      本周内截止的三场先列成速览条（只要报名和奖金），需要看完整赛程的两场用大卡展开；再往下是甘特与一张表，看完其余所有还能报的赛事——报名窗、提交窗、奖金各占一列，按最近截止日排。
       时间以各赛事官方公告为准，标「惯例」的是往年节奏，不是今年的承诺。
     </p>
+
+    <div class="urgent-head">本周内截止 · 三场 <span>先看这三条，过期作废</span></div>
+    <div class="urgent-strip">
+      <div class="urgent-card">
+        <span class="urgent-due">12/04 晚 截止</span>
+        <div class="urgent-name">锦衣黑客松 ·「文脉新生」</div>
+        <div class="urgent-line">北京昌平线下 48h · 12/18—12/20 决赛（12/19 20:00 交稿）</div>
+        <div class="urgent-prize">¥10 万 · 一等 1.5 万 + 等额算力</div>
+      </div>
+      <div class="urgent-card">
+        <span class="urgent-due">12/06 24:00 截止</span>
+        <div class="urgent-name">2026 重庆首届小游戏创新创业大赛</div>
+        <div class="urgent-line">全国 · 邮件投稿，与报名同截止 · 团队 ≤5 人</div>
+        <div class="urgent-prize">万元级 · 各档金额未公开</div>
+      </div>
+      <div class="urgent-card">
+        <span class="urgent-due">12/08 17:00 截止</span>
+        <div class="urgent-name">腾讯「游点灵」AI 游戏创作大赛</div>
+        <div class="urgent-line">深圳南山 · 不写代码也能投 · 限 190 席</div>
+        <div class="urgent-prize">总 ¥100 万 · 单项最高 5 万</div>
+      </div>
+    </div>
 
     <div class="section-cards-grid" style="margin-bottom: 26px;">
       <div class="article-card emerald">
@@ -368,23 +445,37 @@
     </div>
 
     <div class="cal-gan-wrap">
-      <div class="cal-gan-title">一眼看全年 <span>2026.12 — 2027.08</span>
+      <div class="cal-gan-title">一眼看全年 <span>2026.12 — 2027.08 · 20 场</span>
         <span class="cal-gan-legend"><i class="lg-reg"></i>报名 / 征稿 <i class="lg-run"></i>比赛 / 评审 <i class="lg-tbd"></i>待定档</span>
       </div>
+      <div class="cal-gan-years"><span>2026</span><span>2027</span></div>
       <div class="cal-gan-head">
         <span></span>
-        <div class="cal-gan-months"><span>12</span><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span></div>
+        <div class="cal-gan-months">
+          <span class="now">12<small>2026</small></span><span>01<small>2027</small></span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span><span>07</span><span>08</span>
+        </div>
       </div>
-      <div class="cal-gan-row"><span class="cal-gan-label">π客松（微派）</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:7%"></i><i class="cal-gan-bar bar-run" style="left:8.8%;width:1.2%"></i></div></div>
-      <div class="cal-gan-row"><span class="cal-gan-label">Tripothon S1.5</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:11%"></i><i class="cal-gan-bar bar-run" style="left:11%;width:11.3%"></i><i class="cal-gan-bar bar-run" style="left:22.3%;width:6.3%;opacity:.55"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">锦衣黑客松</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:1.5%"></i><i class="cal-gan-bar bar-run" style="left:6.1%;width:1.4%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">知乎黑客松 S3</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:1.5%"></i><i class="cal-gan-bar bar-run" style="left:5.9%;width:0.7%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">VIVERSE Spark</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:1.5%"></i><i class="cal-gan-bar bar-run" style="left:2.2%;width:3.9%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">重庆小游戏</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:2.1%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">游点灵 AI 游戏</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:2.9%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">2027 蓝桥杯</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:6.5%"></i><i class="cal-gan-bar bar-run" style="left:44.4%;width:4%"></i><i class="cal-gan-bar bar-run" style="left:66.7%;width:4%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">π客松（微派）</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:7.2%"></i><i class="cal-gan-bar bar-run" style="left:8.6%;width:1.1%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">Tripothon S1.5</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:11%"></i><i class="cal-gan-bar bar-run" style="left:11%;width:11.3%"></i><i class="cal-gan-bar bar-run" style="left:22.3%;width:6.3%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">YCMA 词元燃烧</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:22.2%"></i></div></div>
       <div class="cal-gan-row"><span class="cal-gan-label">GGJ 2027</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:20.1%"></i><i class="cal-gan-bar bar-run" style="left:20.1%;width:2.2%"></i></div></div>
-      <div class="cal-gan-row"><span class="cal-gan-label">游点灵 / 重庆小游戏</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:2.6%"></i></div></div>
-      <div class="cal-gan-row"><span class="cal-gan-label">蓝桥杯 2027</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:6.2%"></i><i class="cal-gan-bar bar-run" style="left:40%;width:4%"></i></div></div>
-      <div class="cal-gan-row"><span class="cal-gan-label">3D 大赛 19 周年</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:36.3%"></i><i class="cal-gan-bar bar-run" style="left:55%;width:8%"></i><i class="cal-gan-bar bar-run" style="left:77%;width:3%;opacity:.55"></i></div></div>
-      <div class="cal-gan-row"><span class="cal-gan-label">4C 第 20 届</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:55.3%"></i><i class="cal-gan-bar bar-run" style="left:77%;width:20.8%"></i></div></div>
-      <div class="cal-gan-row"><span class="cal-gan-label">NCDA 第 15 届</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:73.6%"></i><i class="cal-gan-bar bar-run" style="left:94%;width:4%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">华灿奖 · 定向</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:35.1%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">CUSGA 2027</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:35.1%;width:27.6%"></i><i class="cal-gan-bar bar-run" style="left:88.9%;width:11%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">3D 大赛 19 周年</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:36.3%"></i><i class="cal-gan-bar bar-run" style="left:55%;width:8%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">米兰设计周</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:44.4%"></i></div></div>
       <div class="cal-gan-row"><span class="cal-gan-label">腾讯创作大赛 2027</span><div class="cal-gan-track"><i class="cal-gan-bar bar-tbd" style="left:55%;width:42%"></i></div></div>
-      <div class="cal-gan-note">条越长窗口越宽；同一行里浅蓝是报名/征稿，深蓝是比赛/评审。暑期后的档期还没公布，等官方通知再补。</div>
+      <div class="cal-gan-row"><span class="cal-gan-label">4C 第 20 届</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:55.3%"></i><i class="cal-gan-bar bar-run" style="left:77%;width:20.8%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">中国好创意</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:55.5%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">NCDA 第 15 届</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:0%;width:73.6%"></i><i class="cal-gan-bar bar-run" style="left:94%;width:4%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">CiGA Game Jam</span><div class="cal-gan-track"><i class="cal-gan-bar bar-run" style="left:72.2%;width:7.4%"></i></div></div>
+      <div class="cal-gan-row"><span class="cal-gan-label">indiePlay 2027</span><div class="cal-gan-track"><i class="cal-gan-bar bar-reg" style="left:55.5%;width:28.5%"></i></div></div>
+      <div class="cal-gan-note">竖线是月份分界，浅底是单数月份。条越长窗口越宽；浅蓝是报名 / 征稿，深蓝是比赛 / 评审，斜纹是待定档。暑期后的档期还没公布，等官方通知再补。</div>
     </div>
 
     <div class="cal-toolbar" id="cal-toolbar">
