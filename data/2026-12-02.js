@@ -11,7 +11,7 @@ window.DAILY_NEWS_DATA = {
       "11 月游戏版号 212 款过审，国产 205 款、进口 7 款，全年累计 1978 款",
       "Godot 4.8 起 XR 项目原生跑上 Apple Vision Pro，可切换 RealityKit 渲染",
       "腾讯 ARC Lab 用世界模型 GAE/WorldCrafter 攻游戏场景一致性与可玩性",
-      "OROCHI5 引擎 12 月 15 日公开 Windows 开发环境，日本国产引擎转开源"
+      "OROCHI5 12 月 15 日开放 Windows 开发环境免费下载，支持 MCP"
     ],
     "engineStatus": [
       {
@@ -38,7 +38,7 @@ window.DAILY_NEWS_DATA = {
       {
         "name": "Defold / Others",
         "type": "引擎",
-        "status": "OROCHI5 12/15 公开 Windows 环境，Cog 用 Go 写高并发引擎",
+        "status": "OROCHI5 12/15 开放 Windows 开发环境免费下载，Cog 用 Go 写高并发引擎",
         "badge": "生态更新",
         "color": "#ff9800"
       }
@@ -312,22 +312,22 @@ window.DAILY_NEWS_DATA = {
     {
       "id": "en-orochi5",
       "category": "engine",
-      "subcategory": "引擎开源",
+      "subcategory": "引擎发布",
       "badge": "OROCHI5",
       "badgeType": "engine",
       "tag": "OROCHI5",
-      "title": "日本国产 OROCHI5 引擎 12 月 15 日公开 Windows 开发环境，带源码与 MCP",
-      "summary": "AHIRU 于 12 月 1 日宣布，OROCHI5 游戏引擎的 Windows 开发环境将从 12 月 15 日起免费公开。该引擎源自 Silicon Studio 2011 年的 OROCHI，曾用于《枪神斯托拉塔斯》《高达破坏者》，AHIRU 2021 年取得开发销售权，并在日本经产省 IP360 补贴支持下开源。",
+      "title": "OROCHI5 12 月 15 日开放 Windows 版免费下载，支持 MCP",
+      "summary": "AHIRU 公布，OROCHI5 的 Windows 开发环境将于 12 月 15 日开放，注册后可免费下载，支持个人和商业使用。免费的是开发环境，不包含引擎源码；源码原则上不公开，仅可能通过单独付费协议披露。",
       "image": "https://www.gdpudev.cn/gamedev/assets/news/2026-12-02-orochi5.jpg",
-      "source": "Yomimono（Automaton 线索）",
+      "source": "AHIRU 官方产品页及使用条款",
       "date": "2026-12-02",
-      "url": "https://yomimono.id/orochi5-engine-opens-to-public-on-december-15",
+      "url": "https://orochi.ahiru.co.jp/",
       "readTime": 6,
       "hotScore": 92,
       "tags": [
         "OROCHI5",
         "日本引擎",
-        "开源",
+        "免费下载",
         "MCP"
       ],
       "content": [
@@ -335,15 +335,15 @@ window.DAILY_NEWS_DATA = {
           "title": "要点速览",
           "type": "list",
           "items": [
-            "OROCHI5 的 Windows 开发环境自 12 月 15 日起免费公开，含源码访问。",
-            "引擎源自 Silicon Studio 2011 年的 OROCHI，用于《枪神斯托拉塔斯》《高达破坏者》等作品。",
-            "基于 C++ 与 Visual Studio，支持 Windows 与 Nintendo Switch，内置 MCP 服务器连接外部 AI 服务。"
+            "Windows 开发环境自 12 月 15 日起开放免费下载，注册后可用于个人和商业项目。",
+            "引擎源码默认不公开，非 Windows 平台需要另行授权。",
+            "内置 MCP 服务器，可连接外部 AI 服务辅助开发。"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "一个在商业主机开发里打磨过的老引擎带着源码和 MCP 接口转向免费，给独立开发者提供了 Unity/UE 之外的第三条路——尤其对想读引擎源码做定制的人来说价值很高。"
+          "text": "如果想体验引擎编辑器和 MCP 工作流，可以用 Windows 版做个小原型。如果目标是阅读或修改引擎源码，应选明确开放源码的引擎，例如 Godot。"
         }
       ]
     },
