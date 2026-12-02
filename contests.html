@@ -82,6 +82,20 @@
   .cal-event.run { border-left-color: #0891b2; }
   .cal-event.closed { border-left-color: var(--border-strong); background: var(--bg-subtle); }
   .cal-event.closed .cal-ev-name { color: var(--text-muted); }
+  /* —— 同一赛事的后续节点：一行式，不再重复报名/奖金/官网 —— */
+  .cal-event.mini {
+    background: transparent; border: 0; border-left: 2px dotted var(--border-strong);
+    padding: 1px 0 1px 12px; border-radius: 0;
+  }
+  .cal-event.mini .cal-ev-head { gap: 4px 10px; }
+  .cal-event.mini .cal-ev-name { font-size: 12.5px; font-weight: 700; color: var(--text-secondary); }
+  .cal-event.mini .cal-status { font-size: 10px; padding: 1px 6px; }
+  .cal-event.mini .cal-mini-note { font-size: 11.5px; color: var(--text-muted); }
+  .cal-mini-group { margin-top: 2px; padding-top: 8px; border-top: 1px dashed var(--border-light); display: flex; flex-direction: column; gap: 6px; }
+  .cal-mini-label {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+    letter-spacing: .08em; color: var(--text-subtle); text-transform: uppercase;
+  }
   .cal-ev-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
   .cal-ev-name { font-size: 14px; font-weight: 800; color: var(--text-primary); letter-spacing: -.1px; }
   .cal-ev-meta {
@@ -125,47 +139,7 @@
   .cal-ev-link::after, .cal-facts-link::after { content: "↗"; font-size: 10px; }
   .cal-ev-foot { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .cal-ev-site { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-subtle); }
-  /* 总表补充 */
-  .tbl-sub {
-    display: block; font-family: var(--font-mono); font-size: 10px;
-    color: var(--text-subtle); margin-top: 2px; font-weight: 500;
-  }
   .data-table td b { font-family: var(--font-mono); font-weight: 700; color: var(--text-primary); }
-  /* —— 总览网格表（替代 <table>，避免横向溢出） —— */
-  .cal-list {
-    margin-top: 22px; border: 1px solid var(--border-strong); border-radius: 2px;
-    background: var(--bg-surface); overflow: hidden;
-  }
-  .cal-row {
-    display: grid; grid-template-columns: 1.05fr 1fr 1.2fr .85fr;
-    gap: 0; border-top: 1px solid var(--border-light);
-  }
-  .cal-row:first-child { border-top: 0; }
-  .cal-row > span {
-    padding: 9px 11px; font-size: 11.5px; line-height: 1.6;
-    color: var(--text-secondary); border-left: 1px solid var(--border-light);
-    word-break: break-word;
-  }
-  .cal-row > span:first-child { border-left: 0; }
-  .cal-row.head { background: var(--bg-dark); }
-  .cal-row.head > span {
-    color: #fff; font-family: var(--font-mono); font-size: 10.5px;
-    font-weight: 800; letter-spacing: .05em; border-color: var(--border-dark);
-  }
-  .cal-row:nth-child(odd):not(.head) > span { background: var(--bg-subtle); }
-  .cal-row .cname {
-    font-size: 12px; font-weight: 800; color: var(--text-primary);
-  }
-  .cal-row .cname a { color: var(--accent-blue); text-decoration: none; }
-  .cal-row .cname a:hover { text-decoration: underline; }
-  .cal-row .cprize { color: #b45309; font-weight: 700; }
-  .cal-row b { font-family: var(--font-mono); font-weight: 700; color: var(--text-primary); }
-  @media (max-width: 760px) {
-    .cal-row { grid-template-columns: 1fr; }
-    .cal-row > span { border-left: 0; border-top: 1px dotted var(--border-light); }
-    .cal-row.head { display: none; }
-    .cal-row > span:first-child { background: var(--bg-subtle); }
-  }
 
   /* —— 三张主推卡的信息条 —— */
   .card-facts {
@@ -318,38 +292,21 @@
       <table class="data-table">
         <thead>
           <tr>
-            <th>赛事</th><th>主办方</th><th>校内硬奖</th><th>行业价值</th><th>适合年级</th><th>关键时间</th>
+            <th>赛事</th><th>主办方</th><th>校内硬奖</th><th>行业价值</th><th>适合年级</th>
           </tr>
         </thead>
-        <tbody>
-          <tr><td class="name">4C 计算机设计大赛</td><td>教育部竞赛目录</td><td class="yes">✅ 强</td><td>良好</td><td>大二起</td><td>省赛 3~5 月 · 暑期国赛</td></tr>
-          <tr><td class="name">NCDA 未来设计师</td><td>学科竞赛排行榜赛事</td><td class="yes">✅ 强·设计向</td><td>良好</td><td>大二起</td><td>上半年提交</td></tr>
-          <tr><td class="name">CMIT 数媒科技作品竞赛</td><td>中国人工智能学会</td><td class="yes">✅ 强</td><td>良好</td><td>大二起</td><td>9 月校赛 · 年底总决赛</td></tr>
-          <tr><td class="name">CUSGA 大学生游戏赛</td><td>UGDAP + CiGA</td><td class="no">视校内政策</td><td class="yes">✅ 业内曝光</td><td>大二~研究生</td><td>2~3 月报名</td></tr>
-          <tr><td class="name">网易 聚光灯/MINI-GAME</td><td>网易游戏学堂</td><td class="no">✗</td><td class="yes">✅ 面试直通</td><td>大二下~大三</td><td>年初~年中报名</td></tr>
-          <tr><td class="name">腾讯游戏创作大赛</td><td>腾讯游戏学堂</td><td class="no">✗</td><td class="yes">✅ 绿通/青训</td><td>大二下~大三</td><td>4~11 月长周期</td></tr>
-          <tr><td class="name">CiGA Game Jam / GGJ</td><td>CiGA</td><td class="no">✗</td><td>练手 + 人脉</td><td class="yes">大一就能打</td><td>1 月末 / 暑期 7 月</td></tr>
-          <tr><td class="name">indiePlay 独立游戏大赛</td><td>CiGA</td><td class="no">✗</td><td class="yes">✅ 成品评奖</td><td>大三起</td><td>5 月报名 · 年底颁奖</td></tr>
-          <tr><td class="name"><a class="inline-link" href="https://indienova.com/" target="_blank" rel="noopener">indienova</a> 线上活动</td><td>indienova</td><td class="no">✗</td><td>练手</td><td>全年级</td><td>常年</td></tr>
+<tbody>
+          <tr><td class="name">4C 计算机设计大赛</td><td>教育部竞赛目录</td><td class="yes">✅ 强</td><td>良好</td><td>大二起</td></tr>
+          <tr><td class="name">NCDA 未来设计师</td><td>学科竞赛排行榜赛事</td><td class="yes">✅ 强·设计向</td><td>良好</td><td>大二起</td></tr>
+          <tr><td class="name">CMIT 数媒科技作品竞赛</td><td>中国人工智能学会</td><td class="yes">✅ 强</td><td>良好</td><td>大二起</td></tr>
+          <tr><td class="name">CUSGA 大学生游戏赛</td><td>UGDAP + CiGA</td><td class="no">视校内政策</td><td class="yes">✅ 业内曝光</td><td>大二~研究生</td></tr>
+          <tr><td class="name">网易 聚光灯/MINI-GAME</td><td>网易游戏学堂</td><td class="no">✗</td><td class="yes">✅ 面试直通</td><td>大二下~大三</td></tr>
+          <tr><td class="name">腾讯游戏创作大赛</td><td>腾讯游戏学堂</td><td class="no">✗</td><td class="yes">✅ 绿通/青训</td><td>大二下~大三</td></tr>
+          <tr><td class="name">CiGA Game Jam / GGJ</td><td>CiGA</td><td class="no">✗</td><td>练手 + 人脉</td><td class="yes">大一就能打</td></tr>
+          <tr><td class="name">indiePlay 独立游戏大赛</td><td>CiGA</td><td class="no">✗</td><td class="yes">✅ 成品评奖</td><td>大三起</td></tr>
+          <tr><td class="name"><a class="inline-link" href="https://indienova.com/" target="_blank" rel="noopener">indienova</a> 线上活动</td><td>indienova</td><td class="no">✗</td><td>练手</td><td>全年级</td></tr>
         </tbody>
       </table>
-    </div>
-
-    <div class="year-timeline">
-      <div class="yt-months">
-        <span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span><span>6月</span>
-        <span>7月</span><span>8月</span><span>9月</span><span>10月</span><span>11月</span><span>12月</span>
-      </div>
-      <div class="yt-row"><span class="yt-label">GGJ 中国区</span><div class="yt-track"><div class="yt-bar b-cyan" style="left:0%; width:8.3%;"></div></div></div>
-      <div class="yt-row"><span class="yt-label">CUSGA 报名</span><div class="yt-track"><div class="yt-bar b-purple" style="left:8.3%; width:16.7%;"></div></div></div>
-      <div class="yt-row"><span class="yt-label">4C 省赛</span><div class="yt-track"><div class="yt-bar b-emerald" style="left:16.7%; width:25%;"></div></div></div>
-      <div class="yt-row"><span class="yt-label">NCDA 提交</span><div class="yt-track"><div class="yt-bar b-emerald" style="left:16.7%; width:33.3%; opacity:0.55;"></div></div></div>
-      <div class="yt-row"><span class="yt-label">CMIT 校赛→总决赛</span><div class="yt-track"><div class="yt-bar b-emerald" style="left:66.7%; width:33.3%; opacity:0.75;"></div></div></div>
-      <div class="yt-row"><span class="yt-label">网易高校赛报名</span><div class="yt-track"><div class="yt-bar b-rose" style="left:0%; width:41.7%;"></div></div></div>
-      <div class="yt-row"><span class="yt-label">腾讯创作大赛</span><div class="yt-track"><div class="yt-bar b-blue" style="left:25%; width:66.6%;"></div></div></div>
-      <div class="yt-row"><span class="yt-label">CiGA Game Jam</span><div class="yt-track"><div class="yt-bar b-amber" style="left:50%; width:8.3%;"></div></div></div>
-      <div class="yt-row"><span class="yt-label">indiePlay</span><div class="yt-track"><div class="yt-bar b-amber" style="left:33.3%; width:66.7%; opacity:0.55;"></div></div></div>
-      <div class="yt-note">⚠ 时间为近年惯例（约数），每年以各官网当届通知为准。</div>
     </div>
   </div>
 
@@ -509,16 +466,6 @@
             <div class="cal-ev-foot"><a class="cal-ev-link" href="https://awards.craft.qq.com" target="_blank" rel="noopener">官网赛事页</a><span class="cal-ev-site">awards.craft.qq.com</span></div>
           </div>
 
-          <div class="cal-event run" data-kind="ai">
-            <div class="cal-ev-head"><span class="cal-ev-name">第二届高校 AI GameJam（网易星匣）</span><span class="cal-status s-run">创作中</span></div>
-            <div class="cal-facts">
-              <div class="cal-fact"><span class="fk">报名</span><span class="fv">即日 — <b>2026/11/26</b>（已截止，不再收新报名）</span></div>
-              <div class="cal-fact"><span class="fk">提交</span><span class="fv"><b>2026/12/13 23:59</b>；评审与闭幕 12/14 — 12/25</span></div>
-              <div class="cal-fact prize"><span class="fk">奖金</span><span class="fv">总 <b>¥10,000+</b>：TOP1 ¥1,500 · TOP2 ¥1,200 · TOP3 ¥800；五赛道优秀奖各 ¥500</span></div>
-            </div>
-            <div class="cal-ev-note">作品须为 Web 形式，五大赛道：互动文游 / 悬疑解谜 / 角色模拟 / 经营策略 / 休闲益智；主题「错位」。</div>
-            <div class="cal-ev-foot"><span class="cal-ev-site">星匣平台提交 · 公众号「星匣AI游戏」</span></div>
-          </div>
 
           <div class="cal-event urgent" data-kind="acad">
             <div class="cal-ev-head"><span class="cal-ev-name">2027 蓝桥杯（软件 / 电子 / AI 赛）</span><span class="cal-status s-urgent">12/18 14:00 报名截止</span></div>
@@ -531,16 +478,6 @@
             <div class="cal-ev-foot"><a class="cal-ev-link" href="https://dasai.lanqiao.cn" target="_blank" rel="noopener">官网报名</a><span class="cal-ev-site">dasai.lanqiao.cn</span></div>
           </div>
 
-          <div class="cal-event urgent" data-kind="game">
-            <div class="cal-ev-head"><span class="cal-ev-name">2026 π客松 · 微派极限创意开发挑战赛</span><span class="cal-status s-urgent">12/20 报名截止</span></div>
-            <div class="cal-facts">
-              <div class="cal-fact"><span class="fk">报名</span><span class="fv">即日 — <b>2026/12/20</b>；12/21–22 发参赛邀请函</span></div>
-              <div class="cal-fact"><span class="fk">提交</span><span class="fv"><b>12/27 16:00</b>（12/25 17:00 现场揭题，48h 开发）</span></div>
-              <div class="cal-fact prize"><span class="fk">奖金</span><span class="fv">冠军 <b>¥10,000</b> · 亚军 ¥5,000×2 · 季军 ¥3,000×3（合计 ¥1.6 万）</span></div>
-            </div>
-            <div class="cal-ev-note">武汉线下，1–2 人组队，在校大学生；冠军另附实习 / 校招绿色通道。</div>
-            <div class="cal-ev-foot"><a class="cal-ev-link" href="https://mp.weixin.qq.com/s/cHmBdbg8A2EyTVtY82UFmQ" target="_blank" rel="noopener">赛事原文 / 报名码</a></div>
-          </div>
 
           <div class="cal-event closed" data-kind="ai">
             <div class="cal-ev-head"><span class="cal-ev-name">「文脉新生」AI 黑客松（北京昌平）</span><span class="cal-status s-closed">决赛进行中</span></div>
@@ -564,16 +501,6 @@
             <div class="cal-ev-foot"><span class="cal-ev-site">无独立官网，走杭州 / 网易赛事公告</span></div>
           </div>
 
-          <div class="cal-event open" data-kind="jam">
-            <div class="cal-ev-head"><span class="cal-ev-name">Tripothon S1.5 Game Jam（Tripo 全球）</span><span class="cal-status s-open">创作中</span></div>
-            <div class="cal-facts">
-              <div class="cal-fact"><span class="fk">报名</span><span class="fv"><b>2026/12/01</b> 起（报名即创作，无单独截止）</span></div>
-              <div class="cal-fact"><span class="fk">提交</span><span class="fv">2027/01/01 — <b>01/31 23:59</b></span></div>
-              <div class="cal-fact prize"><span class="fk">奖金</span><span class="fv">总 <b>$100,000</b>：冠 $10,000 / 亚 $8,000 / 季 $5,000；四赛道各 $2,000 起</span></div>
-            </div>
-            <div class="cal-ev-note">必须用 Tripo Studio 或 API 并提交使用证明；四赛道（动作冒险 / 叙事沉浸 / 休闲模拟 / 解谜策略）。</div>
-            <div class="cal-ev-foot"><a class="cal-ev-link" href="https://developers.tripo3d.com/zh/events" target="_blank" rel="noopener">官网活动页</a><span class="cal-ev-site">developers.tripo3d.com</span></div>
-          </div>
 
           <div class="cal-event open" data-kind="jam">
             <div class="cal-ev-head"><span class="cal-ev-name">Global Game Jam 2027（GGJ · 中国区由 CiGA 承办）</span><span class="cal-status s-open">报名中</span></div>
@@ -586,30 +513,32 @@
             <div class="cal-ev-foot"><a class="cal-ev-link" href="https://globalgamejam.org" target="_blank" rel="noopener">官网选站点</a><a class="cal-ev-link" href="https://www.ciga.me" target="_blank" rel="noopener">CiGA 中国区</a></div>
           </div>
 
+          <div class="cal-mini-group">
+            <span class="cal-mini-label">三张卡已在上方展开 · 这里只留时间点</span>
+            <div class="cal-event mini" data-kind="ai">
+            <div class="cal-ev-head"><span class="cal-ev-name">第二届高校 AI GameJam（星匣）</span><span class="cal-status s-run">12/13 提交截止</span><span class="cal-mini-note">报名 11/26 已止 · 详见上方卡片</span></div>
+            </div>
+            <div class="cal-event mini" data-kind="game">
+            <div class="cal-ev-head"><span class="cal-ev-name">2026 π客松（微派）</span><span class="cal-status s-run">12/20 报名截止</span><span class="cal-mini-note">12/25 14:00 签到 · 17:00 揭题 · 12/27 16:00 提交 · 详见上方卡片</span></div>
+            </div>
+            <div class="cal-event mini" data-kind="jam">
+            <div class="cal-ev-head"><span class="cal-ev-name">Tripothon S1.5（Tripo 全球）</span><span class="cal-status s-run">创作中</span><span class="cal-mini-note">报名 12/01 起 · 提交 2027/01/01 — 01/31 · 详见上方卡片</span></div>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="cal-month">
         <div class="cal-month-label"><span class="cal-month-num">01</span><span class="cal-month-year">2027</span></div>
         <div class="cal-events">
-          <div class="cal-event open" data-kind="jam">
-            <div class="cal-ev-head"><span class="cal-ev-name">GGJ 2027 全球同步创作周</span><span class="cal-status s-open">1/25 开赛</span></div>
-            <div class="cal-facts">
-              <div class="cal-fact"><span class="fk">报名</span><span class="fv">2026/12/01 起官网选所在城市站点 — <b>活动前</b>截止</span></div>
-              <div class="cal-fact"><span class="fk">提交</span><span class="fv"><b>2027/01/25 — 01/31</b>，全球统一主题，48h 现场开发</span></div>
-              <div class="cal-fact prize"><span class="fk">奖金</span><span class="fv"><b>无奖金</b>，产出可当作品集第一件完整作品</span></div>
+          <div class="cal-mini-group">
+            <span class="cal-mini-label">同一赛事的后续节点</span>
+            <div class="cal-event mini" data-kind="jam">
+            <div class="cal-ev-head"><span class="cal-ev-name">GGJ 2027 全球同步创作周</span><span class="cal-status s-run">01/25 开赛</span><span class="cal-mini-note">站点已于 12 月选定 · 01/25 — 01/31 全球 48h 现场开发</span></div>
             </div>
-            <div class="cal-ev-foot"><a class="cal-ev-link" href="https://globalgamejam.org" target="_blank" rel="noopener">官网</a><span class="cal-ev-site">globalgamejam.org</span></div>
-          </div>
-          <div class="cal-event urgent" data-kind="jam">
-            <div class="cal-ev-head"><span class="cal-ev-name">Tripothon S1.5 作品提交截止</span><span class="cal-status s-urgent">1/31 截止</span></div>
-            <div class="cal-facts">
-              <div class="cal-fact"><span class="fk">报名</span><span class="fv">2026/12/01 起（仍在窗口内，可随时注册）</span></div>
-              <div class="cal-fact"><span class="fk">提交</span><span class="fv">01/01 — <b>01/31 23:59</b>，逾期不收</span></div>
-              <div class="cal-fact prize"><span class="fk">奖金</span><span class="fv">总 <b>$100,000</b>，同场竞逐</span></div>
+            <div class="cal-event mini" data-kind="jam">
+            <div class="cal-ev-head"><span class="cal-ev-name">Tripothon · 作品提交截止</span><span class="cal-status s-run">01/31 23:59</span><span class="cal-mini-note">逾期不收 · 需 Demo + 文档 + Tripo 使用证明 + Devlog + 预告片</span></div>
             </div>
-            <div class="cal-ev-note">需交：可运行 Web Demo + 概念文档 + Tripo 使用证明 + Devlog + 30–90 秒预告片。</div>
-            <div class="cal-ev-foot"><a class="cal-ev-link" href="https://developers.tripo3d.com/zh/events" target="_blank" rel="noopener">提交入口</a></div>
           </div>
         </div>
       </div>
@@ -617,15 +546,6 @@
       <div class="cal-month">
         <div class="cal-month-label"><span class="cal-month-num">02</span><span class="cal-month-year">2027</span></div>
         <div class="cal-events">
-          <div class="cal-event run" data-kind="jam">
-            <div class="cal-ev-head"><span class="cal-ev-name">Tripothon 评审与全球试玩</span><span class="cal-status s-run">评审期</span></div>
-            <div class="cal-facts">
-              <div class="cal-fact"><span class="fk">报名</span><span class="fv">已结束（S1.5 报名 2026/12/01 起）</span></div>
-              <div class="cal-fact"><span class="fk">提交</span><span class="fv">已截止 01/31；资格审核 <b>02/01 — 02/03</b></span></div>
-              <div class="cal-fact prize"><span class="fk">奖金</span><span class="fv">互评 + 评委评审 <b>02/04 — 02/17</b>，02/18 起公布</span></div>
-            </div>
-            <div class="cal-ev-foot"><a class="cal-ev-link" href="https://developers.tripo3d.com/zh/events" target="_blank" rel="noopener">官网</a></div>
-          </div>
           <div class="cal-event open" data-kind="game">
             <div class="cal-ev-head"><span class="cal-ev-name">CUSGA 中国大学生游戏开发创作大赛 2027</span><span class="cal-status s-open">3/5 报名（惯例）</span></div>
             <div class="cal-facts">
@@ -636,21 +556,18 @@
             <div class="cal-ev-note">主办 UGDAP + CiGA；接受两年内完成的学生作品，队 ≤8 人，是学生作品最对口的一场。</div>
             <div class="cal-ev-foot"><a class="cal-ev-link" href="https://www.ugdap.com" target="_blank" rel="noopener">官网报名</a><span class="cal-ev-site">ugdap.com</span></div>
           </div>
+          <div class="cal-mini-group">
+            <span class="cal-mini-label">同一赛事的后续节点</span>
+            <div class="cal-event mini" data-kind="jam">
+            <div class="cal-ev-head"><span class="cal-ev-name">Tripothon · 评审与全球试玩</span><span class="cal-status s-run">02/01 — 02/17</span><span class="cal-mini-note">资格审核 02/01–02/03 · 互评 + 评委/发行商评审 02/04–02/17</span></div>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="cal-month">
         <div class="cal-month-label"><span class="cal-month-num">03</span><span class="cal-month-year">2027</span></div>
         <div class="cal-events">
-          <div class="cal-event run" data-kind="jam">
-            <div class="cal-ev-head"><span class="cal-ev-name">Tripothon 结果公布 + GDC 2027 展示</span><span class="cal-status s-run">收官</span></div>
-            <div class="cal-facts">
-              <div class="cal-fact"><span class="fk">报名</span><span class="fv">已结束</span></div>
-              <div class="cal-fact"><span class="fk">提交</span><span class="fv">已截止；<b>GDC 展示 03/01 — 03/04</b></span></div>
-              <div class="cal-fact prize"><span class="fk">奖金</span><span class="fv">获奖公布 / 发行对接 <b>02/18 — 03/15</b></span></div>
-            </div>
-            <div class="cal-ev-foot"><a class="cal-ev-link" href="https://developers.tripo3d.com/zh/events" target="_blank" rel="noopener">官网</a></div>
-          </div>
           <div class="cal-event urgent" data-kind="acad">
             <div class="cal-ev-head"><span class="cal-ev-name">华灿奖（两岸新锐设计竞赛）定向主题赛道</span><span class="cal-status s-urgent">3/05 17:00 截止</span></div>
             <div class="cal-facts">
@@ -671,21 +588,18 @@
             <div class="cal-ev-note">主题 Ai3D 数实融合 · 全民共创；设本科生组 / 研究生组。</div>
             <div class="cal-ev-foot"><a class="cal-ev-link" href="https://ds.3ddl.net" target="_blank" rel="noopener">官网报名</a><span class="cal-ev-site">ds.3ddl.net</span></div>
           </div>
+          <div class="cal-mini-group">
+            <span class="cal-mini-label">同一赛事的后续节点</span>
+            <div class="cal-event mini" data-kind="jam">
+            <div class="cal-ev-head"><span class="cal-ev-name">Tripothon · 公布与 GDC</span><span class="cal-status s-run">02/18 — 03/15</span><span class="cal-mini-note">GDC 2027 线下展示 03/01 — 03/04</span></div>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="cal-month">
         <div class="cal-month-label"><span class="cal-month-num">04</span><span class="cal-month-year">2027</span></div>
         <div class="cal-events">
-          <div class="cal-event run" data-kind="acad">
-            <div class="cal-ev-head"><span class="cal-ev-name">2027 蓝桥杯省赛 / 全国选拔赛</span><span class="cal-status s-run">4 月开赛</span></div>
-            <div class="cal-facts">
-              <div class="cal-fact"><span class="fk">报名</span><span class="fv">已于 <b>2026/12/18 14:00</b> 截止</span></div>
-              <div class="cal-fact"><span class="fk">提交</span><span class="fv">省赛 <b>2027/04</b>；视觉艺术设计 / 数字科技创新赛可延至 <b>04/26</b></span></div>
-              <div class="cal-fact prize"><span class="fk">奖金</span><span class="fv"><b>无现金奖</b>，证书 + 院校配套奖励</span></div>
-            </div>
-            <div class="cal-ev-foot"><a class="cal-ev-link" href="https://dasai.lanqiao.cn" target="_blank" rel="noopener">官网</a></div>
-          </div>
           <div class="cal-event urgent" data-kind="acad">
             <div class="cal-ev-head"><span class="cal-ev-name">第 20 届中国大学生计算机设计大赛（4C）校赛收口</span><span class="cal-status s-urgent">4 月中截止</span></div>
             <div class="cal-facts">
@@ -706,21 +620,18 @@
             <div class="cal-ev-note">在校生 / 毕业 3 年内 / 行业团队均可；获奖可进面试与孵化通道。</div>
             <div class="cal-ev-foot"><a class="cal-ev-link" href="https://gameinstitute.qq.com/awards2026" target="_blank" rel="noopener">官网（2026 届）</a><span class="cal-ev-site">gameinstitute.qq.com</span></div>
           </div>
+          <div class="cal-mini-group">
+            <span class="cal-mini-label">同一赛事的后续节点</span>
+            <div class="cal-event mini" data-kind="acad">
+            <div class="cal-ev-head"><span class="cal-ev-name">2027 蓝桥杯 · 省赛</span><span class="cal-status s-run">04 月开赛</span><span class="cal-mini-note">报名已止 12/18 14:00 · 决赛 06 月 · 视觉艺术/数字科技创新赛可延至 04/26</span></div>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="cal-month">
         <div class="cal-month-label"><span class="cal-month-num">05</span><span class="cal-month-year">2027</span></div>
         <div class="cal-events">
-          <div class="cal-event urgent" data-kind="acad">
-            <div class="cal-ev-head"><span class="cal-ev-name">4C 省赛作品提交截止</span><span class="cal-status s-urgent">5/01 截止</span></div>
-            <div class="cal-facts">
-              <div class="cal-fact"><span class="fk">报名</span><span class="fv">随校赛同步（<b>校内推荐制</b>，不接受个人直报）</span></div>
-              <div class="cal-fact"><span class="fk">提交</span><span class="fv">— <b>2027/05/01</b>；省赛结果 06 — 07 月上旬</span></div>
-              <div class="cal-fact prize"><span class="fk">奖金</span><span class="fv"><b>无奖金</b>，国赛 07 月中 — 08 月下旬</span></div>
-            </div>
-            <div class="cal-ev-foot"><a class="cal-ev-link" href="https://jsjds.blcu.edu.cn" target="_blank" rel="noopener">官网</a></div>
-          </div>
           <div class="cal-event urgent" data-kind="acad">
             <div class="cal-ev-head"><span class="cal-ev-name">NCDA 未来设计师大赛 · 第一单元</span><span class="cal-status s-urgent">5/05 23:59 截稿</span></div>
             <div class="cal-facts">
@@ -750,22 +661,18 @@
             <div class="cal-ev-note">适合有完整成品的团队，PC / 主机 / 移动 / VR 均可报；2026 届新增 AI 游戏专题赛道。</div>
             <div class="cal-ev-foot"><a class="cal-ev-link" href="https://www.indieplay.cn" target="_blank" rel="noopener">官网报名</a><span class="cal-ev-site">indieplay.cn</span></div>
           </div>
+          <div class="cal-mini-group">
+            <span class="cal-mini-label">同一赛事的后续节点</span>
+            <div class="cal-event mini" data-kind="acad">
+            <div class="cal-ev-head"><span class="cal-ev-name">4C 第 20 届 · 省赛提交</span><span class="cal-status s-run">05/01 截止</span><span class="cal-mini-note">校赛 4 月中收口 · 国赛 07 月中 — 08 月下旬</span></div>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="cal-month">
         <div class="cal-month-label"><span class="cal-month-num">06</span><span class="cal-month-year">2027</span></div>
         <div class="cal-events">
-          <div class="cal-event urgent" data-kind="acad">
-            <div class="cal-ev-head"><span class="cal-ev-name">NCDA 第二单元（含游戏艺术设计 1G）</span><span class="cal-status s-urgent">6/20 23:59 截稿</span></div>
-            <div class="cal-facts">
-              <div class="cal-fact"><span class="fk">报名</span><span class="fv">随征稿同步，校内报送 — <b>2027/06/20 23:59</b></span></div>
-              <div class="cal-fact"><span class="fk">提交</span><span class="fv">作品截稿 <b>06/20 23:59</b>；省赛 08/08 · 国赛 08/25</span></div>
-              <div class="cal-fact prize"><span class="fk">奖金</span><span class="fv"><b>无奖金</b>，证书；正好赶在秋季综测前拿到</span></div>
-            </div>
-            <div class="cal-ev-note">覆盖视觉传达、动画与数字媒体、交互设计（含 UI）、<b>游戏艺术设计（1G）</b>、工业设计、智能设计等。</div>
-            <div class="cal-ev-foot"><a class="cal-ev-link" href="https://www.ncda.org.cn" target="_blank" rel="noopener">官网</a></div>
-          </div>
           <div class="cal-event open" data-kind="jam">
             <div class="cal-ev-head"><span class="cal-ev-name">CiGA Game Jam 2027（华语圈最大线下 48h）</span><span class="cal-status s-open">6 月底 — 7 月初</span></div>
             <div class="cal-facts">
@@ -775,21 +682,23 @@
             </div>
             <div class="cal-ev-foot"><a class="cal-ev-link" href="https://www.ciga.me" target="_blank" rel="noopener">官网 / 站点列表</a></div>
           </div>
+          <div class="cal-mini-group">
+            <span class="cal-mini-label">同一赛事的后续节点</span>
+            <div class="cal-event mini" data-kind="acad">
+            <div class="cal-ev-head"><span class="cal-ev-name">NCDA 第 15 届 · 第二单元</span><span class="cal-status s-run">06/20 23:59</span><span class="cal-mini-note">含游戏艺术设计 1G · 省赛 08/08 · 国赛 08/25</span></div>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="cal-month">
         <div class="cal-month-label"><span class="cal-month-num">07</span><span class="cal-month-year">2027</span></div>
         <div class="cal-events">
-          <div class="cal-event run" data-kind="acad">
-            <div class="cal-ev-head"><span class="cal-ev-name">4C 国赛决赛 + 3D 大赛全国总决赛</span><span class="cal-status s-run">7 月 — 8 月</span></div>
-            <div class="cal-facts">
-              <div class="cal-fact"><span class="fk">报名</span><span class="fv">已随校赛 / 省赛完成（晋级制，不再单独报名）</span></div>
-              <div class="cal-fact"><span class="fk">提交</span><span class="fv">4C 国赛 <b>07 月中 — 08 月下旬</b>（六个决赛区）· 3D 总决赛 <b>2027/07</b></span></div>
-              <div class="cal-fact prize"><span class="fk">奖金</span><span class="fv">以证书为主；国赛一等奖需初评 + 现场答辩</span></div>
+          <div class="cal-mini-group">
+            <span class="cal-mini-label">同一赛事的后续节点</span>
+            <div class="cal-event mini" data-kind="acad">
+            <div class="cal-ev-head"><span class="cal-ev-name">4C 国赛决赛 + 3D 大赛总决赛</span><span class="cal-status s-run">07 — 08 月</span><span class="cal-mini-note">均为晋级制，不再单独报名 · 现场答辩占 5–10 分钟</span></div>
             </div>
-            <div class="cal-ev-note">暑期留出答辩档期，现场答辩通常占 5–10 分钟。</div>
-            <div class="cal-ev-foot"><a class="cal-ev-link" href="https://jsjds.blcu.edu.cn" target="_blank" rel="noopener">4C 官网</a><a class="cal-ev-link" href="https://ds.3ddl.net" target="_blank" rel="noopener">3D 大赛官网</a></div>
           </div>
         </div>
       </div>
@@ -797,14 +706,11 @@
       <div class="cal-month">
         <div class="cal-month-label"><span class="cal-month-num">08</span><span class="cal-month-year">2027</span></div>
         <div class="cal-events">
-          <div class="cal-event run" data-kind="acad">
-            <div class="cal-ev-head"><span class="cal-ev-name">NCDA 省赛 / 国赛成绩公布</span><span class="cal-status s-run">8 月收尾</span></div>
-            <div class="cal-facts">
-              <div class="cal-fact"><span class="fk">报名</span><span class="fv">已结束（05/05 / 06/20 两单元）</span></div>
-              <div class="cal-fact"><span class="fk">提交</span><span class="fv">省赛成绩 <b>2027/08/08</b> · 国赛成绩 <b>2027/08/25</b></span></div>
-              <div class="cal-fact prize"><span class="fk">奖金</span><span class="fv">证书下载 + 综测 / 保研材料认定</span></div>
+          <div class="cal-mini-group">
+            <span class="cal-mini-label">同一赛事的后续节点</span>
+            <div class="cal-event mini" data-kind="acad">
+            <div class="cal-ev-head"><span class="cal-ev-name">NCDA 成绩公布</span><span class="cal-status s-run">08/08 · 08/25</span><span class="cal-mini-note">证书下载 + 综测 / 保研材料认定</span></div>
             </div>
-            <div class="cal-ev-foot"><a class="cal-ev-link" href="https://www.ncda.org.cn" target="_blank" rel="noopener">官网查成绩</a></div>
           </div>
         </div>
       </div>
@@ -812,27 +718,10 @@
     </div>
 
     <div class="cal-footnote">
-      <strong>还没定档、但值得盯的</strong>：腾讯全球游戏创作大赛 2027（惯例 4 月开幕）、CUSGA 2027（2–3 月）、indiePlay 2027（5 月）、CiGA Game Jam 2027（6 月底）、网易聚光灯 / MINI-GAME（年初起滚动）、米哈游与莉莉丝校园赛（多在春秋两季）。
-      线上常驻的 <a class="inline-link" href="https://ldjam.com/" target="_blank" rel="noopener">Ludum Dare</a> 与 <a class="inline-link" href="https://itch.io/jams" target="_blank" rel="noopener">itch.io Game Jams</a> 全年滚动开赛，无奖金但节奏最密，适合补手感。
+      <strong>常驻、不排进日历的</strong>：<a class="inline-link" href="https://ldjam.com/" target="_blank" rel="noopener">Ludum Dare</a> 与 <a class="inline-link" href="https://itch.io/jams" target="_blank" rel="noopener">itch.io Game Jams</a> 全年滚动开赛，无奖金但节奏最密，适合补手感；
+      网易聚光灯 / MINI-GAME 年初起滚动招作品，米哈游、莉莉丝校园赛多在春秋两季——都不在固定档期，盯官网即可。
     </div>
 
-    <div class="cal-list" id="cal-table">
-  <div class="cal-row head"><span>赛事 / 状态</span><span>报名（→ 截止）</span><span>提交（→ 截止）</span><span>奖金</span></div>
-  <div class="cal-row"><span class="cname"><a class="inline-link" href="https://mp.weixin.qq.com/s/cHmBdbg8A2EyTVtY82UFmQ" target="_blank" rel="noopener">2026 π客松（微派）</a><span class="tbl-sub">游戏开发 · 武汉线下 · 报名中</span></span><span>即日 — <b>2026/12/20</b></span><span>12/25 17:00 揭题 — <b>12/27 16:00</b></span><span class="cprize"><b>¥1.6 万</b>（冠 1 万）</span></div>
-  <div class="cal-row"><span class="cname"><a class="inline-link" href="https://developers.tripo3d.com/zh/events" target="_blank" rel="noopener">Tripothon S1.5（Tripo）</a><span class="tbl-sub">线上 Jam · 全球 · 创作中</span></span><span>2026/12/01 起（报名即创作）</span><span>2027/01/01 — <b>01/31</b></span><span class="cprize"><b>$100,000</b></span></div>
-  <div class="cal-row"><span class="cname">第二届高校 AI GameJam（星匣）<span class="tbl-sub">AI 创作 · 高校 · 创作中</span></span><span>— <b>2026/11/26</b>（已止）</span><span>11/26 — <b>12/13</b></span><span class="cprize"><b>¥1 万+</b></span></div>
-  <div class="cal-row"><span class="cname"><a class="inline-link" href="https://awards.craft.qq.com" target="_blank" rel="noopener">游点灵全国 AI 游戏创作大赛</a><span class="tbl-sub">AI 创作 · 全国 · 报名中</span></span><span>11/24 — <b>2026/12/08 17:00</b></span><span>与报名同截止</span><span class="cprize"><b>¥100 万</b>（单项最高 5 万）</span></div>
-  <div class="cal-row"><span class="cname">重庆首届小游戏创新创业大赛<span class="tbl-sub">小游戏 · 全国 · 即将截止</span></span><span>2026/10/26 — <b>12/06</b></span><span>与报名同截止（邮件投稿）</span><span class="cprize">万元级（未公开）</span></div>
-  <div class="cal-row"><span class="cname"><a class="inline-link" href="https://globalgamejam.org" target="_blank" rel="noopener">GGJ 2027（CiGA 中国区）</a><span class="tbl-sub">线上 Jam · 全球 · 报名中</span></span><span>2026/12/01 起 — 活动前</span><span><b>2027/01/25 — 01/31</b></span><span class="cprize">无奖金</span></div>
-  <div class="cal-row"><span class="cname"><a class="inline-link" href="https://www.ugdap.com" target="_blank" rel="noopener">CUSGA 2027</a><span class="tbl-sub">学生游戏赛 · 待公布</span></span><span><b>2027/03/05</b> 启动（惯例）</span><span>— <b>2027/05/20</b>；8 月决赛</span><span class="cprize">专项奖金 + 证书</span></div>
-  <div class="cal-row"><span class="cname"><a class="inline-link" href="https://ds.3ddl.net" target="_blank" rel="noopener">3D 大赛 19 周年精英联赛</a><span class="tbl-sub">学科竞赛 · 报名中</span></span><span>— <b>2027/03/10</b></span><span>— <b>03/22</b>；决赛 07</span><span class="cprize">证书 + 奖品</span></div>
-  <div class="cal-row"><span class="cname"><a class="inline-link" href="https://www.huacanjiang.com" target="_blank" rel="noopener">华灿奖（定向主题赛道）</a><span class="tbl-sub">学科竞赛 · 设计 · 定向征稿中</span></span><span>创意赛道 <b>2026/11/27</b> 已止；定向 — <b>2027/03/05 17:00</b></span><span>校赛 12/29 · 赛区赛 2027/01/29</span><span class="cprize">特等 <b>¥2 万</b> · 路演 <b>¥1 万</b></span></div>
-  <div class="cal-row"><span class="cname"><a class="inline-link" href="https://jsjds.blcu.edu.cn" target="_blank" rel="noopener">4C 第 20 届</a><span class="tbl-sub">学科竞赛 · A 类 · 校赛中</span></span><span>校赛 2026/11 — 2027/04（多校 4/15）</span><span>省赛 — <b>05/01</b>；国赛 07—08</span><span class="cprize">无奖金 · 保研加分</span></div>
-  <div class="cal-row"><span class="cname"><a class="inline-link" href="https://www.ncda.org.cn" target="_blank" rel="noopener">NCDA 第 15 届</a><span class="tbl-sub">学科竞赛 · 设计 · 征稿中</span></span><span>随单元截稿，校内报送</span><span><b>05/05 23:59</b> / <b>06/20 23:59</b></span><span class="cprize">无奖金 · 综测认可</span></div>
-  <div class="cal-row"><span class="cname"><a class="inline-link" href="https://www.indieplay.cn" target="_blank" rel="noopener">indiePlay 2027</a><span class="tbl-sub">独立游戏评奖 · 待公布</span></span><span><b>2027/05</b> 启动 — <b>07/17 24:00</b>（惯例）</span><span>9–10 月入围；11 月 WePlay 颁奖</span><span class="cprize">最佳学生作品 <b>¥5,000</b> 起</span></div>
-  <div class="cal-row"><span class="cname"><a class="inline-link" href="https://gameinstitute.qq.com/awards2026" target="_blank" rel="noopener">腾讯全球游戏创作大赛 2027</a><span class="tbl-sub">企业赛 · 待公布</span></span><span><b>2027/04/18</b> — <b>09/15</b>（惯例）</span><span>报名期内同步提交；11 月颁奖</span><span class="cprize">2026 届 <b>¥400 万+</b></span></div>
-  <div class="cal-row"><span class="cname"><a class="inline-link" href="https://www.ciga.me" target="_blank" rel="noopener">CiGA Game Jam 2027</a><span class="tbl-sub">线上 Jam · 线下站点 · 待公布</span></span><span><b>2027/06 中</b>（惯例）</span><span>06 月底 — 07 月初周末 48h</span><span class="cprize">无奖金</span></div>
-</div>
   </div>
 
   <!-- ================= 按年级路线 ================= -->
