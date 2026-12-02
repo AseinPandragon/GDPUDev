@@ -98,6 +98,49 @@
     .cal-row > span:first-child { background: var(--bg-subtle); }
   }
 
+  /* —— 主推卡：标签行 + 赛程时间线 —— */
+  .card-dl { margin: 2px 0 12px; }
+  .card-dl .dl-row {
+    display: grid; grid-template-columns: 34px 1fr; gap: 10px;
+    padding: 6px 0; border-top: 1px dotted var(--border-light);
+    font-size: 12px; line-height: 1.6;
+  }
+  .card-dl .dl-row:first-child { border-top: 0; padding-top: 2px; }
+  .card-dl .dl-k {
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 800;
+    letter-spacing: .06em; color: var(--text-subtle); padding-top: 2px;
+  }
+  .card-dl .dl-v { color: var(--text-secondary); }
+  .card-dl .dl-v strong { color: var(--text-primary); font-weight: 700; }
+  .card-steps-label {
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 800;
+    letter-spacing: .08em; color: var(--text-subtle);
+    margin: 0 0 5px; padding-top: 9px; border-top: 1px solid var(--border-light);
+  }
+  .card-tl { margin-bottom: 12px; }
+  .card-tl .tl-row {
+    display: grid; grid-template-columns: 82px 1fr; gap: 10px;
+    padding: 4px 0; font-size: 11.5px; line-height: 1.6;
+  }
+  .card-tl .tl-d {
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 800;
+    color: var(--accent-blue); padding-top: 1px;
+  }
+  .card-tl .tl-x { color: var(--text-secondary); }
+  .card-tl .tl-x strong { color: var(--text-primary); font-weight: 700; }
+  .card-prize-note {
+    font-size: 11px; line-height: 1.65; color: var(--text-muted);
+    background: var(--bg-subtle); border-left: 2px solid #fcd34d;
+    padding: 8px 10px; margin-bottom: 12px; border-radius: 1px;
+  }
+  .card-prize-note b {
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 800;
+    letter-spacing: .06em; color: #b45309; margin-right: 4px;
+  }
+  @media (max-width: 720px) {
+    .card-dl .dl-row { grid-template-columns: 30px 1fr; gap: 8px; }
+    .card-tl .tl-row { grid-template-columns: 74px 1fr; gap: 8px; }
+  }
   /* —— 三张主推卡的信息条 —— */
   .card-facts {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -112,6 +155,7 @@
   }
   .card-facts .fv { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-primary); line-height: 1.5; }
   .card-facts .fv small { display: block; font-size: 11px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
+  .card-facts small { display: block; font-size: 10.5px; font-weight: 500; color: var(--text-muted); margin-top: 1px; line-height: 1.45; }
   .card-facts > div.prize .fv { color: #b45309; }
   @media (max-width: 720px) {
     .card-facts { grid-template-columns: 1fr; }
@@ -240,7 +284,7 @@
     </div>
 
     <p class="cal-lead">
-      两场正在招的放在上面（卡面写全报名与赛程），往下就是一张表看完其余所有还能报的赛事——报名窗、提交窗、奖池各占一列，按最近截止日排。
+      两场正在招的放在上面（卡面写全报名与赛程），往下就是一张表看完其余所有还能报的赛事——报名窗、提交窗、奖金各占一列，按最近截止日排。
       时间以各赛事官方公告为准，标「惯例」的是往年节奏，不是今年的承诺。
     </p>
 
@@ -252,23 +296,33 @@
         </div>
         <div class="card-headline">2026 π客松 · 微派极限创意开发挑战赛</div>
         <div class="card-facts">
-          <div><span class="fk">报名截止</span><span class="fv">2026/12/20</span><small>12/21–22 发参赛邀请函</small></div>
-          <div><span class="fk">提交截止</span><span class="fv">12/27 16:00</span><small>12/25 17:00 现场揭题</small></div>
-          <div class="prize"><span class="fk">奖金</span><span class="fv">冠军 ¥10,000</span><small>亚军 ¥5,000×2 · 季军 ¥3,000×3</small></div>
+          <div><span class="fk">报名截止</span><span class="fv">2026/12/20</span><small>12/21–22 发邀请函</small></div>
+          <div><span class="fk">提交截止</span><span class="fv">12/27 16:00</span><small>12/25 17:00 揭题</small></div>
+          <div class="prize"><span class="fk">奖金</span><span class="fv">冠军 ¥10,000</span><small>亚军 ¥5,000×2</small><small>季军 ¥3,000×3</small></div>
         </div>
-        <div class="card-summary">
-          <ul>
-            <li><strong>主办 / 形式</strong>：微派网络，面向在校大学生的 48 小时线下极限开发；1–2 人自由组队，现场揭题。</li>
-            <li><strong>赛程细节</strong>：12/25 14:00 签到 → 16:30 开场 → <strong>17:00 公布赛题</strong> → 18:00 开写；12/26 全天开发；12/27 16:00 提交截止 → 16:30 路演评审 → 18:30 颁奖 → 19:00 After Party。</li>
-            <li><strong>奖金说明</strong>：冠军另附实习 / 校招绿色通道 + 孵化邀约，各奖均配奖杯。</li>
-            <li><strong>现场支持</strong>：48 小时供电供暖、免费能量补给、周边放送、大咖面对面。</li>
-          </ul>
+
+        <div class="card-dl">
+          <div class="dl-row"><span class="dl-k">主办</span><span class="dl-v">微派网络 · 面向<strong>在校大学生</strong></span></div>
+          <div class="dl-row"><span class="dl-k">形式</span><span class="dl-v">武汉线下 48 小时极限开发 · <strong>1–2 人</strong>自由组队 · 现场揭题</span></div>
+          <div class="dl-row"><span class="dl-k">奖金</span><span class="dl-v">冠军另附<strong>实习 / 校招绿色通道</strong> + 孵化邀约，各奖均配奖杯</span></div>
+          <div class="dl-row"><span class="dl-k">现场</span><span class="dl-v">48h 供电供暖 · 免费能量补给 · 周边放送 · 大咖面对面</span></div>
         </div>
+
+        <div class="card-steps-label">赛程</div>
+        <div class="card-tl">
+          <div class="tl-row"><span class="tl-d">12/25</span><span class="tl-x">14:00 签到 / 16:30 开场 / <strong>17:00 揭题</strong> / 18:00 开写</span></div>
+          <div class="tl-row"><span class="tl-d">12/26</span><span class="tl-x">全天开发</span></div>
+          <div class="tl-row"><span class="tl-d">12/27</span><span class="tl-x"><strong>16:00 截稿</strong> / 16:30 路演 / 18:30 颁奖 / 19:00 Party</span></div>
+        </div>
+
+        <div class="card-prize-note">
+          <b>报名</b> 微信原文内填表提交，12/21—12/22 收到官方邀请函即视为拿到席位；决赛需 12/25—12/27 三天全程在武汉现场。
+        </div>
+
         <div class="tag-cluster">
           <a class="tag-pill em res-link" href="https://mp.weixin.qq.com/s/cHmBdbg8A2EyTVtY82UFmQ" target="_blank" rel="noopener">赛事原文（含报名码）</a>
-          <span class="tag-pill gold">在校大学生</span>
-          <span class="tag-pill good">48h 线下 · 1-2 人</span>
-          <span class="tag-pill warn">12/20 报名截止</span>
+          <span class="tag-pill good">48h 线下</span>
+          <span class="tag-pill warn">12/20 前报名</span>
         </div>
       </div>
 
@@ -279,22 +333,33 @@
         </div>
         <div class="card-headline">Tripothon S1.5 Game Jam · Chapter Zero</div>
         <div class="card-facts">
-          <div><span class="fk">报名 / 启动</span><span class="fv">2026/12/01</span><small>报名即创作，无单独截止</small></div>
-          <div><span class="fk">提交截止</span><span class="fv">2027/01/31</span><small>窗口 01/01 起 · 逾期不收</small></div>
-          <div class="prize"><span class="fk">奖池</span><span class="fv">$100,000</span><small>全球冠军 $10,000</small></div>
+          <div><span class="fk">报名 / 启动</span><span class="fv">2026/12/01</span><small>报名即创作</small></div>
+          <div><span class="fk">提交截止</span><span class="fv">2027/01/31</span><small>01/01 起 · 逾期不收</small></div>
+          <div class="prize"><span class="fk">奖金</span><span class="fv">$100,000</span><small>全球冠军 $10,000</small></div>
         </div>
-        <div class="card-summary">
-          <ul>
-            <li><strong>主办 / 形式</strong>：Tripo AI 全球赛；个人或 1–5 人，四大赛道（动作冒险 / 叙事沉浸 / 休闲模拟 / 解谜策略），Web / PC，Demo 3–15 分钟。</li>
-            <li><strong>提交材料</strong>：须用 Tripo Studio 或 API，并提交可运行 Web Demo + 概念文档 + Tripo 使用证明 + Devlog + 30–90 秒预告片。</li>
-            <li><strong>赛程细节</strong>：01/01–02/17 First Play Fest 全球试玩节 → 02/01–02/03 资格审核 → 02/04–02/17 开发者互评 + 评委/发行商评审 → 02/18–03/15 公布与发行对接 → 03/01–03/04 GDC 2027 线下展示。</li>
-            <li><strong>奖金拆分</strong>：冠 $10,000 / 亚 $8,000 / 季 $5,000；四赛道各 $2,000 / $1,800 / $1,500；八大特别奖 $1,000–$2,000；杰出游戏奖 $1,000（≤20 席）；社媒 UGC 激励 $10/条（上限 $200）。</li>
-            <li><strong>资源</strong>：东映游戏、SAPSTAR、Totally Human、iDreamSky 等发行商对接，Unity 中国引擎支持。</li>
-          </ul>
+
+        <div class="card-dl">
+          <div class="dl-row"><span class="dl-k">主办</span><span class="dl-v">Tripo AI 全球赛 · 个人或 <strong>1–5 人</strong></span></div>
+          <div class="dl-row"><span class="dl-k">赛道</span><span class="dl-v">动作冒险 / 叙事沉浸 / 休闲模拟 / 解谜策略 · Web / PC · Demo 3–15 分钟</span></div>
+          <div class="dl-row"><span class="dl-k">交付</span><span class="dl-v">可运行 Web Demo + 概念文档 + <strong>Tripo 使用证明</strong> + Devlog + 30–90 秒预告片</span></div>
+          <div class="dl-row"><span class="dl-k">资源</span><span class="dl-v">东映游戏、SAPSTAR、Totally Human、iDreamSky 发行商对接 · Unity 中国引擎支持</span></div>
         </div>
+
+        <div class="card-steps-label">赛程</div>
+        <div class="card-tl">
+          <div class="tl-row"><span class="tl-d">01/01–02/17</span><span class="tl-x">First Play Fest 全球试玩节</span></div>
+          <div class="tl-row"><span class="tl-d">02/01–02/03</span><span class="tl-x">资格审核</span></div>
+          <div class="tl-row"><span class="tl-d">02/04–02/17</span><span class="tl-x">开发者互评 + 评委 / 发行商评审</span></div>
+          <div class="tl-row"><span class="tl-d">02/18–03/15</span><span class="tl-x">公布结果 · 发行对接</span></div>
+          <div class="tl-row"><span class="tl-d">03/01–03/04</span><span class="tl-x">GDC 2027 线下展示</span></div>
+        </div>
+
+        <div class="card-prize-note">
+          <b>奖金拆分</b> 冠 $10,000 / 亚 $8,000 / 季 $5,000；四赛道各 $2,000 / $1,800 / $1,500；八大特别奖 $1,000–2,000；杰出游戏奖 $1,000（≤20 席）；社媒 UGC $10/条（上限 $200）。
+        </div>
+
         <div class="tag-cluster">
           <a class="tag-pill em res-link" href="https://mp.weixin.qq.com/s/QB3vCVv6jrKUWIy25tPN2Q" target="_blank" rel="noopener">赛事原文</a>
-          <span class="tag-pill gold">$100,000 奖池</span>
           <span class="tag-pill good">线上 · 全球</span>
           <span class="tag-pill warn">必须使用 Tripo</span>
         </div>
