@@ -87,30 +87,30 @@
     .cal-gan-label { font-size: 10.5px; }
     .cal-gan-months span { font-size: 10.5px; }
   }
-  /* —— 本周截止：速览小卡 —— */
+  /* —— 本周截止：速览卡（复用 article-card 画风，仅缩放尺寸） —— */
   .urgent-head {
     font-family: var(--font-mono); font-size: 10px; font-weight: 800;
     letter-spacing: .07em; color: var(--accent-rose);
-    margin: 18px 0 8px; display: flex; align-items: baseline; gap: 10px;
+    margin: 18px 0 10px; display: flex; align-items: baseline; gap: 10px;
   }
   .urgent-head span { color: var(--text-subtle); font-weight: 600; letter-spacing: .02em; }
-  .urgent-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
-  .urgent-card {
-    border: 1px solid var(--border-light); border-top: 2px solid var(--accent-rose);
-    background: var(--bg-surface); border-radius: 2px; padding: 10px 12px 11px;
+  .urgent-strip {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px; margin-bottom: 20px; align-items: stretch;
   }
-  .urgent-due {
-    display: inline-block; font-family: var(--font-mono); font-size: 10px; font-weight: 800;
-    color: #e11d48; background: #fff1f2; border: 1px solid #fecdd3;
-    padding: 1px 6px; border-radius: 2px; margin-bottom: 6px;
-  }
-  .urgent-name { font-size: 12.5px; font-weight: 800; color: var(--text-primary); line-height: 1.45; }
-  .urgent-line { font-size: 11px; color: var(--text-muted); line-height: 1.6; margin-top: 3px; }
-  .urgent-prize {
-    font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
-    color: #b45309; margin-top: 5px;
-  }
-  @media (max-width: 860px) { .urgent-strip { grid-template-columns: 1fr; } }
+  .urgent-card { padding: 14px 15px 13px; }
+  .urgent-card .card-tactical-header { margin-bottom: 9px; padding-bottom: 5px; font-size: 10.5px; }
+  .urgent-card .card-headline { font-size: 14px; margin-bottom: 10px; min-height: 41px; }
+  .urgent-card .card-facts { margin: 0 0 11px; }
+  .urgent-card .card-facts > div { padding: 7px 9px; }
+  .urgent-card .card-facts .fk { font-size: 9px; letter-spacing: .04em; }
+  .urgent-card .card-facts .fv { font-size: 12px; }
+  .urgent-card .card-facts small { font-size: 9.5px; }
+  .urgent-card .tag-cluster { margin-top: auto; margin-bottom: 0; }
+  @media (max-width: 1100px) { .urgent-strip { grid-template-columns: 1fr; } .urgent-card .card-headline { min-height: 0; } }
+  /* 两张主推卡：显式两列，撑满整行 */
+  .section-cards-grid.grid-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 900px) { .section-cards-grid.grid-duo { grid-template-columns: 1fr; } }
 
   /* 总表补充 */
   .tbl-sub {
@@ -345,31 +345,61 @@
 
     <div class="urgent-head">本周内截止 · 三场 <span>先看这三条，过期作废</span></div>
     <div class="urgent-strip">
-      <div class="urgent-card">
-        <span class="urgent-due">12/04 晚 截止</span>
-        <div class="urgent-name">锦衣黑客松 ·「文脉新生」</div>
-        <div class="urgent-line">北京昌平线下 48h · 12/18—12/20 决赛（12/19 20:00 交稿）</div>
-        <div class="urgent-prize">¥10 万 · 一等 1.5 万 + 等额算力</div>
+      <div class="article-card rose urgent-card">
+        <div class="card-tactical-header">
+          <span class="card-index-tag">12/04 晚 截止</span>
+          <span class="card-serial-code">JINYI · 48H</span>
+        </div>
+        <div class="card-headline">锦衣黑客松 ·「文脉新生」</div>
+        <div class="card-facts">
+          <div><span class="fk">报名截止</span><span class="fv">12/04</span><small>当晚 24:00</small></div>
+          <div><span class="fk">交稿</span><span class="fv">12/19</span><small>20:00 截止</small></div>
+          <div class="prize"><span class="fk">奖金</span><span class="fv">¥10 万</span><small>一等 1.5 万 + 算力</small></div>
+        </div>
+        <div class="tag-cluster">
+          <span class="tag-pill em">AI 创作</span>
+          <span class="tag-pill warn">12/18—12/20 决赛</span>
+        </div>
       </div>
-      <div class="urgent-card">
-        <span class="urgent-due">12/06 24:00 截止</span>
-        <div class="urgent-name">2026 重庆首届小游戏创新创业大赛</div>
-        <div class="urgent-line">全国 · 邮件投稿，与报名同截止 · 团队 ≤5 人</div>
-        <div class="urgent-prize">万元级 · 各档金额未公开</div>
+      <div class="article-card rose urgent-card">
+        <div class="card-tactical-header">
+          <span class="card-index-tag">12/06 24:00 截止</span>
+          <span class="card-serial-code">CHONGQING · 邮件投稿</span>
+        </div>
+        <div class="card-headline">2026 重庆首届小游戏创新创业大赛</div>
+        <div class="card-facts">
+          <div><span class="fk">报名截止</span><span class="fv">12/06</span><small>24:00 前</small></div>
+          <div><span class="fk">交稿</span><span class="fv">12/06</span><small>与报名同截</small></div>
+          <div class="prize"><span class="fk">奖金</span><span class="fv">万元级</span><small>各档未公开</small></div>
+        </div>
+        <div class="tag-cluster">
+          <span class="tag-pill em">游戏开发</span>
+          <span class="tag-pill good">团队 ≤5 人</span>
+        </div>
       </div>
-      <div class="urgent-card">
-        <span class="urgent-due">12/08 17:00 截止</span>
-        <div class="urgent-name">腾讯「游点灵」AI 游戏创作大赛</div>
-        <div class="urgent-line">深圳南山 · 不写代码也能投 · 限 190 席</div>
-        <div class="urgent-prize">总 ¥100 万 · 单项最高 5 万</div>
+      <div class="article-card rose urgent-card">
+        <div class="card-tactical-header">
+          <span class="card-index-tag">12/08 17:00 截止</span>
+          <span class="card-serial-code">YUEDIANLING · 限 190 席</span>
+        </div>
+        <div class="card-headline">腾讯「游点灵」AI 游戏创作大赛</div>
+        <div class="card-facts">
+          <div><span class="fk">报名截止</span><span class="fv">12/08</span><small>17:00 前</small></div>
+          <div><span class="fk">交稿</span><span class="fv">12/08</span><small>与报名同截</small></div>
+          <div class="prize"><span class="fk">奖金</span><span class="fv">总 ¥100 万</span><small>单项最高 5 万</small></div>
+        </div>
+        <div class="tag-cluster">
+          <a class="tag-pill em res-link" href="https://awards.craft.qq.com" target="_blank" rel="noopener">赛事官网</a>
+          <span class="tag-pill good">不写代码也能投</span>
+        </div>
       </div>
     </div>
 
-    <div class="section-cards-grid" style="margin-bottom: 26px;">
+    <div class="section-cards-grid grid-duo" style="margin-bottom: 26px;">
       <div class="article-card emerald">
         <div class="card-tactical-header">
           <span class="card-index-tag">NOW · 报名至 12/20</span>
-          <span class="card-serial-code">MICROPI · 武汉线下</span>
+          <span class="card-serial-code">MICROPI · 48H</span>
         </div>
         <div class="card-headline">2026 π客松 · 微派极限创意开发挑战赛</div>
         <div class="card-facts">
@@ -380,9 +410,9 @@
 
         <div class="card-dl">
           <div class="dl-row"><span class="dl-k">主办</span><span class="dl-v">微派网络 · 面向<strong>在校大学生</strong></span></div>
-          <div class="dl-row"><span class="dl-k">形式</span><span class="dl-v">武汉线下 48 小时极限开发 · <strong>1–2 人</strong>自由组队 · 现场揭题</span></div>
-          <div class="dl-row"><span class="dl-k">奖金</span><span class="dl-v">冠军另附<strong>实习 / 校招绿色通道</strong> + 孵化邀约，各奖均配奖杯</span></div>
-          <div class="dl-row"><span class="dl-k">现场</span><span class="dl-v">48h 供电供暖 · 免费能量补给 · 周边放送 · 大咖面对面</span></div>
+          <div class="dl-row"><span class="dl-k">形式</span><span class="dl-v">48 小时极限开发 · <strong>1–2 人</strong>自由组队 · 现场揭题</span></div>
+          <div class="dl-row"><span class="dl-k">附加</span><span class="dl-v">冠军另附<strong>实习 / 校招绿色通道</strong> + 孵化邀约，各奖均配奖杯</span></div>
+          <div class="dl-row"><span class="dl-k">补给</span><span class="dl-v">48h 供电供暖 · 免费能量补给 · 周边放送 · 大咖面对面</span></div>
         </div>
 
         <div class="card-steps-label">赛程</div>
@@ -393,12 +423,12 @@
         </div>
 
         <div class="card-prize-note">
-          <b>报名</b> 微信原文内填表提交，12/21—12/22 收到官方邀请函即视为拿到席位；决赛需 12/25—12/27 三天全程在武汉现场。
+          <b>报名</b> 微信原文内填表提交，12/21—12/22 收到官方邀请函即视为拿到席位；决赛需 12/25—12/27 三天全程到场。
         </div>
 
         <div class="tag-cluster">
           <a class="tag-pill em res-link" href="https://mp.weixin.qq.com/s/cHmBdbg8A2EyTVtY82UFmQ" target="_blank" rel="noopener">赛事原文（含报名码）</a>
-          <span class="tag-pill good">48h 线下</span>
+          <span class="tag-pill good">48h 极限开发</span>
           <span class="tag-pill warn">12/20 前报名</span>
         </div>
       </div>
@@ -488,15 +518,15 @@
 
     <div class="cal-list" id="cal-table">
   <div class="cal-row head"><span>赛事 / 状态</span><span>报名（→ 截止）</span><span>提交 / 比赛（→ 截止）</span><span>奖金</span></div>
-  <div class="cal-row" data-kind="ai"><span class="cname">锦衣黑客松 ·「文脉新生」<span class="tbl-sub">AI 创作 · 北京昌平线下 · 12/04 报名截止</span></span><span>即日 — <b>12/04 晚</b></span><span>12/18 — 12/20 现场 48h（12/19 20:00 交稿）</span><span class="cprize"><b>¥10 万</b> 现金 · 一等 1.5 万 + 等额算力</span></div>
+  <div class="cal-row" data-kind="ai"><span class="cname">锦衣黑客松 ·「文脉新生」<span class="tbl-sub">AI 创作 · 12/04 报名截止</span></span><span>即日 — <b>12/04 晚</b></span><span>12/18 — 12/20 现场 48h（12/19 20:00 交稿）</span><span class="cprize"><b>¥10 万</b> 现金 · 一等 1.5 万 + 等额算力</span></div>
   <div class="cal-row" data-kind="ai"><span class="cname">知乎黑客松 S3 · 湾区共创季<span class="tbl-sub">AI 创作 · 线上 · 报名 12/04</span></span><span>即日 — <b>12/04</b></span><span>— <b>12/19</b>（线上提交）</span><span class="cprize">总 <b>¥12 万</b> · 单项最高 3 万</span></div>
   <div class="cal-row" data-kind="jam"><span class="cname"><a class="inline-link" href="https://viverse.com/spark" target="_blank" rel="noopener">HTC VIVERSE Spark 2026</a><span class="tbl-sub">线上 Jam · 全球大学生 · 12/04 截止</span></span><span>2026/11/09 — <b>12/04</b></span><span>与报名同截止 · 评审 12/07 — 12/18</span><span class="cprize">现金奖（金额未公布）</span></div>
   <div class="cal-row" data-kind="game"><span class="cname">2026 重庆首届小游戏创新创业大赛<span class="tbl-sub">游戏开发 · 全国 · 12/06 截止</span></span><span>2026/10/26 — <b>12/06 24:00</b></span><span>与报名同截止（邮件投稿）</span><span class="cprize">万元级 · 各档未公开</span></div>
-  <div class="cal-row" data-kind="ai"><span class="cname"><a class="inline-link" href="https://awards.craft.qq.com" target="_blank" rel="noopener">腾讯「游点灵」AI 游戏创作大赛</a><span class="tbl-sub">AI 创作 · 深圳南山 · 12/08 截止</span></span><span>11/24 — <b>2026/12/08 17:00</b></span><span>与报名同截止</span><span class="cprize">总 <b>¥100 万</b> · 单项最高 5 万</span></div>
+  <div class="cal-row" data-kind="ai"><span class="cname"><a class="inline-link" href="https://awards.craft.qq.com" target="_blank" rel="noopener">腾讯「游点灵」AI 游戏创作大赛</a><span class="tbl-sub">AI 创作 · 12/08 截止</span></span><span>11/24 — <b>2026/12/08 17:00</b></span><span>与报名同截止</span><span class="cprize">总 <b>¥100 万</b> · 单项最高 5 万</span></div>
   <div class="cal-row" data-kind="acad"><span class="cname"><a class="inline-link" href="https://dasai.lanqiao.cn" target="_blank" rel="noopener">2027 蓝桥杯</a><span class="tbl-sub">学科竞赛 · 院校集体 · 12/18 截止</span></span><span>院校统一 — <b>2026/12/18 14:00</b></span><span>省赛 2027/04 · 决赛 06</span><span class="cprize">无现金奖 · 证书 + 加分</span></div>
-  <div class="cal-row" data-kind="game"><span class="cname"><a class="inline-link" href="https://mp.weixin.qq.com/s/cHmBdbg8A2EyTVtY82UFmQ" target="_blank" rel="noopener">2026 π客松（微派）</a><span class="tbl-sub">游戏开发 · 武汉线下 · 12/20 截止</span></span><span>即日 — <b>2026/12/20</b></span><span>12/25 17:00 揭题 — <b>12/27 16:00</b></span><span class="cprize"><b>¥1.6 万</b>（冠 1 万）</span></div>
+  <div class="cal-row" data-kind="game"><span class="cname"><a class="inline-link" href="https://mp.weixin.qq.com/s/cHmBdbg8A2EyTVtY82UFmQ" target="_blank" rel="noopener">2026 π客松（微派）</a><span class="tbl-sub">游戏开发 · 12/20 截止</span></span><span>即日 — <b>2026/12/20</b></span><span>12/25 17:00 揭题 — <b>12/27 16:00</b></span><span class="cprize"><b>¥1.6 万</b>（冠 1 万）</span></div>
   <div class="cal-row" data-kind="jam"><span class="cname"><a class="inline-link" href="https://developers.tripo3d.com/zh/events" target="_blank" rel="noopener">Tripothon S1.5（Tripo）</a><span class="tbl-sub">线上 Jam · 全球 · 创作中</span></span><span>2026/12/01 起（报名即创作）</span><span>2027/01/01 — <b>01/31</b></span><span class="cprize"><b>$100,000</b></span></div>
-  <div class="cal-row" data-kind="ai"><span class="cname"><a class="inline-link" href="https://www.ycma-ai.com" target="_blank" rel="noopener">YCMA 词元燃烧创作大赛</a><span class="tbl-sub">AI 创作 · 北京首钢园 · 截稿 2027/01/31</span></span><span>2026/11/29 10:00 起（开题即开放）</span><span>— <b>2027/01/31 24:00</b>；入围 03/15，颁奖 04 月</span><span class="cprize">总 <b>¥50 万</b> · 游戏赛道 20 万</span></div>
+  <div class="cal-row" data-kind="ai"><span class="cname"><a class="inline-link" href="https://www.ycma-ai.com" target="_blank" rel="noopener">YCMA 词元燃烧创作大赛</a><span class="tbl-sub">AI 创作 · 截稿 2027/01/31</span></span><span>2026/11/29 10:00 起（开题即开放）</span><span>— <b>2027/01/31 24:00</b>；入围 03/15，颁奖 04 月</span><span class="cprize">总 <b>¥50 万</b> · 游戏赛道 20 万</span></div>
   <div class="cal-row" data-kind="jam"><span class="cname"><a class="inline-link" href="https://globalgamejam.org" target="_blank" rel="noopener">GGJ 2027（CiGA 中国区）</a><span class="tbl-sub">线上 Jam · 全球 · 报名中</span></span><span>2026/12/01 起 — 活动前</span><span><b>2027/01/25 — 01/31</b></span><span class="cprize">无奖金</span></div>
   <div class="cal-row" data-kind="acad"><span class="cname"><a class="inline-link" href="https://www.huacanjiang.com" target="_blank" rel="noopener">华灿奖（定向主题赛道）</a><span class="tbl-sub">学科竞赛 · 设计 · 03/05 截止</span></span><span>创意赛道 11/27 已止；定向 — <b>2027/03/05 17:00</b></span><span>校赛 12/29 · 赛区赛 01/29</span><span class="cprize">特等 <b>¥2 万</b> · 路演 <b>¥1 万</b></span></div>
   <div class="cal-row" data-kind="game"><span class="cname"><a class="inline-link" href="https://www.ugdap.com" target="_blank" rel="noopener">CUSGA 2027 大学生游戏赛</a><span class="tbl-sub">学生游戏赛 · 待公布</span></span><span><b>2027/03/05</b> 启动（惯例）</span><span>— <b>2027/05/20</b>；8 月决赛</span><span class="cprize">专项奖金 + 证书</span></div>
