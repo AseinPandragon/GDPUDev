@@ -7,7 +7,7 @@ window.DAILY_NEWS_DATA = {
     "updateTime": "2026-12-08 07:00",
     "editor": "GDPUDev 技术中枢 & CodeBuddy",
     "highlights": [
-      "Rockstar 向法国国家图书馆捐赠 GTA6 八年开发档案，研究人员 2027 年初可查阅",
+      "Rockstar 向法国国家图书馆捐赠《GTA6》开发档案，研究人员须事先申请查阅",
       "四年关停 200 多家工作室；英国议会启动产业调查，2 月 19 日前征集证据",
       "Godot 4.8 RC2 回滚 PackedScene 元数据；Unity 7 将移除 Built-In 管线",
       "Inkle《TR-49》与《Skarven》同周亮相；十人团队用 UE5 打磨《烽火十四》",
@@ -18,8 +18,8 @@ window.DAILY_NEWS_DATA = {
       {
         "name": "Unity",
         "type": "引擎",
-        "status": "Unity 7 规划移除 Built-In；6.7 LTS 支持至 2028 年底，Hub 4.0 移除 headless",
-        "badge": "7 Preview",
+        "status": "Unity 7 规划移除 Built-In；6.7 LTS 支持至 2028 年底；Hub 装机脚本迁往 Unity CLI",
+        "badge": "Unity 7 路线图",
         "color": "#3f51b5"
       },
       {
@@ -57,12 +57,12 @@ window.DAILY_NEWS_DATA = {
     "category": "industry",
     "categoryName": "行业热点",
     "tag": "今日头条",
-    "title": "GTA6 的八年开发档案进驻法国国家图书馆，游戏工程史开始被当作正式文献保存",
-    "summary": "Rockstar 将《GTA6》的文档、草图、音乐与开发材料捐赠给法国国家图书馆，研究对象覆盖这款游戏八年的制作过程。馆方称其为“独特文献集合”，研究人员 2027 年初可查阅。游戏工程过程进入国家级文献体系，对开发者意味着什么值得琢磨。",
+    "title": "Rockstar 向法国国家图书馆捐赠《GTA6》开发档案，研究人员须事先申请查阅",
+    "summary": "法国国家图书馆收录了 Rockstar 为馆方整理的《GTA6》开发档案，包含不同设计与开发阶段的文字和图像材料。档案仅限研究人员经馆方事先批准后查阅。游戏开发过程也可以作为一手资料保存。",
     "image": "https://assetsio.gnwcdn.com/gta6-3_jBREOTl.jpg?width=1200&height=630&fit=crop&enable=upscale",
-    "source": "GamesIndustry.biz（引法国国家图书馆公告）",
+    "source": "法国国家图书馆（BnF）",
     "date": "2026-12-07",
-    "url": "https://www.gamesindustry.biz/rockstar-donates-unique-body-of-gta-6-development-documents-to-national-library-of-france",
+    "url": "https://www.bnf.fr/fr/actualites/la-bnf-accueille-gtavi-dans-ses-collections",
     "readTime": 9,
     "hotScore": 97,
     "tags": [
@@ -77,10 +77,10 @@ window.DAILY_NEWS_DATA = {
         "title": "关键事实",
         "type": "list",
         "items": [
-          "12 月 7 日 GamesIndustry.biz 报道，Rockstar 向法国国家图书馆捐赠 GTA6 文档、草图、音乐与开发材料",
+          "12 月 7 日，法国国家图书馆公告确认收到 Rockstar 捐赠的《GTA6》开发档案",
           "馆藏按多个主题整理，结合文本与图像，呈现大型游戏制作涉及的专业分工与创作决策",
-          "法国组合 Justice 创作的 GTA6 原声也纳入捐赠，研究人员 2027 年初可查阅",
-          "该馆已收藏超过 2.5 万份游戏相关文档，每款游戏保留两份用于保存与查阅"
+          "《GTA6》开发档案仅限研究人员查阅，须事先向馆方申请并获批准",
+          "约 2.5 万指法国国家图书馆多媒体馆藏中的电子游戏数量，并非这次捐赠的文档份数"
         ]
       },
       {
@@ -585,10 +585,10 @@ window.DAILY_NEWS_DATA = {
       "category": "engine",
       "subcategory": "Unity·管线迁移",
       "title": "Unity 7 将移除 Built-In 管线：6.7 LTS 支持到 2028 年底",
-      "summary": "Unity 7 规划移除 Built-In Render Pipeline，HDRP 进入维护并在 7.0 标记弃用；Built-In 在 6.7 LTS 下支持到 2028 年底。Unity Hub 4.0 还移除 --headless 参数，直接影响无人值守构建脚本。",
-      "source": "Unity Developers",
+      "summary": "Unity 7 规划移除 Built-In Render Pipeline，HDRP 进入维护并计划在 7.0 标记弃用；Built-In 在 6.7 LTS 下支持到 2028 年底。Unity Hub 4.0 的旧 --headless 装机命令由 Unity CLI 接替，直接调用 Unity Editor 的 -batchmode 构建并未因此取消。",
+      "source": "Unity 官方路线图",
       "date": "2026-12-08",
-      "url": "https://unitydevelopers.co.uk/unity-hdrp-built-in-deprecation-upgrade-plan",
+      "url": "https://discussions.unity.com/t/the-path-to-a-single-render-pipeline-in-unity-7/1737908",
       "image": "https://unitydevelopers.co.uk/og/unity-hdrp-built-in-deprecation-upgrade-plan.jpg",
       "badge": "路线图",
       "badgeType": "engine",
@@ -608,7 +608,7 @@ window.DAILY_NEWS_DATA = {
             "Built-In 自 Unity 6.5 起弃用，6.7 LTS 支持到 2028 年底，扩展支持可到 2029 年",
             "HDRP 维持修复但不再加新功能，7.0 标记弃用，首个 7 LTS 前仍可用",
             "Unity 7 Preview 预计 2026 年 12 月发布，正式版目标 2027 年第一季度",
-            "Hub 4.0 取消 --headless 命令行模式，构建服务器需要改脚本"
+            "通过旧 Hub --headless 命令安装或管理编辑器的脚本需迁移至 Unity CLI，例如 unity install；直接调用 Unity Editor 的 -batchmode、-quit、-executeMethod 不因 Hub 变更而失效"
           ]
         },
         {
@@ -1452,7 +1452,7 @@ window.DAILY_NEWS_DATA = {
       "category": "contest",
       "subcategory": "赛事·GGJ 站点",
       "title": "GGJ 2027 深圳 SIA 站点细则：非会员 1 月 9 日前完成配套短课报名",
-      "summary": "Global Game Jam 官网 12 月 7 日更新 SIA 深圳站公告：站点于 2027 年 1 月 29—31 日在荣超大厦 7 层举办，限 18 岁以上、最多 50 人。SIA 会员优先，非会员需报名配套短课并在 1 月 9 日前获得确认。",
+      "summary": "Global Game Jam 官网 12 月 7 日更新 SIA 深圳站公告：站点于 2027 年 1 月 29—31 日在荣超大厦 7 层举办，限 18 岁以上、最多 50 人。SIA 会员优先，非会员须在北京时间 1 月 9 日前完成配套短课付费报名，并取得站方确认后方可到场。",
       "source": "Global Game Jam",
       "date": "2026-12-07",
       "url": "https://globalgamejam.org/jam-sites/2027/ggj27-sia-shenzhen-campus",
@@ -1475,7 +1475,7 @@ window.DAILY_NEWS_DATA = {
             "活动时间为 2027 年 1 月 29 日 18:00 至 1 月 31 日 18:00",
             "地点在深圳福田荣超大厦 7 层，仅线下、容量 50 人",
             "SIA 会员可直接参与，非会员须完成配套短课付费报名",
-            "非会员确认截止时间为 2027 年 1 月 9 日（北京时间）"
+            "2027 年 1 月 9 日（北京时间）是非会员短课报名截止日，站方确认须在到场前取得"
           ]
         },
         {
