@@ -1092,6 +1092,84 @@
     border-radius: 3px;
   }
 
+  .profile-contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 16px;
+  }
+
+  .profile-contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  a.profile-contact-item:hover {
+    border-color: #2563eb;
+    color: #2563eb;
+  }
+
+  .profile-contact-item .pc-label {
+    color: #94a3b8;
+  }
+
+  .profile-project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 4px 0 16px;
+  }
+
+  .profile-project {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 5px;
+    padding: 12px 14px;
+  }
+
+  .profile-project-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .profile-project-head strong {
+    color: #0f172a;
+    font-size: 14px;
+    font-weight: 800;
+  }
+
+  .profile-project-head span {
+    color: #64748b;
+    font-size: 11px;
+    font-family: var(--font-mono);
+  }
+
+  .profile-project p {
+    margin: 0;
+    color: #475569;
+    font-size: 12.5px;
+    line-height: 1.75;
+  }
+
+
+
+
+
+
   .about-right-canvas-wrap {
     position: relative;
     width: 100%;
@@ -1428,7 +1506,7 @@
     { id: "contest", en: "MISC", name: "杂项", desc: "比赛 GameJam / 大厂中厂招聘（校招·社招）/ 其他观察" },
     { id: "engine", en: "ENGINE", name: "引擎前沿", desc: "Unity / 团结引擎 / 虚幻引擎 / Godot / 图形渲染技术" },
     { id: "bookmarks", en: "ARCHIVE", name: "战术收藏", desc: "我星标的技术文章与重点情报" },
-    { id: "about", en: "ABOUT", name: "关于我们", desc: "GDPUDev个人数字创作展示 · 公益宗旨与点阵全息设定" }
+    { id: "about", en: "ABOUT", name: "关于我们", desc: "站长介绍与联系方式 · 公益宗旨与点阵全息设定" }
   ];
 
   const KNOWN_SUBTAGS = [
@@ -1469,6 +1547,13 @@
   }
 
   const ABOUT_DOSSIER_DATA = {
+    profile: {
+      title: "站长 · 廖中钰",
+      en: "SITE OWNER // LIAO ZHONGYU",
+      desc: "广东药科大学数字媒体技术专业（2023.09–2027.06），Unity 全栈开发：C# 程序、UI 交互、Shader 特效与美术视觉均可独立完成。2026.06–2026.12 在 3K 游戏任 Unity 开发实习生，参与小游戏从立项到上线的全流程；持 PMP 项目管理专业人士认证（2026.09 授予，有效期至 2029.09）。",
+      points: [],
+      tags: ["#Unity全栈", "#数字媒体技术", "#PMP", "#独立游戏开发"]
+    },
     welfare: {
       title: "公益性质 · 零商业化初心",
       en: "PUBLIC WELFARE // ZERO MONETIZATION",
@@ -1515,7 +1600,7 @@
     }
   };
 
-  let activeAboutTab = "welfare";
+  let activeAboutTab = "profile";
 
   function switchAboutTab(tabKey) {
     activeAboutTab = tabKey;
@@ -1526,7 +1611,34 @@
     if (!d) return;
 
     const panel = document.getElementById("aboutDossierPanel");
-    if (panel) {
+    if (panel && tabKey === "profile") {
+      panel.innerHTML = `
+        <div class="about-dossier-card">
+          <div style="font-family: var(--font-mono); font-size: 11px; color: #2563eb; font-weight: 700; margin-bottom: 4px;">// ${d.en}</div>
+          <h3>■ ${d.title}</h3>
+          <p>${d.desc}</p>
+          <div class="profile-contact-list">
+            <a class="profile-contact-item" href="tel:18565180481"><span class="pc-label">手机</span>18565180481</a>
+            <a class="profile-contact-item" href="mailto:assein@qq.com"><span class="pc-label">邮箱</span>assein@qq.com</a>
+            <span class="profile-contact-item"><span class="pc-label">B站</span>@中钰a</span>
+            <a class="profile-contact-item" href="https://www.taptap.cn/app/783117" target="_blank" rel="noopener noreferrer"><span class="pc-label">TapTap</span>白坠</a>
+          </div>
+          <div class="profile-project-list">
+            <div class="profile-project">
+              <div class="profile-project-head"><strong>白坠</strong><span>2025.10 – 至今 · 程序 / PM</span></div>
+              <p>实现核心玩法、剧情架构与交互逻辑，搭建多结局分支与叙事演出；统筹程序、特效、镜头与系统整合，完成 5 个版本迭代与上线优化。上线至今累计下载 2.6w+，TapTap 试玩评分 9.0。</p>
+            </div>
+            <div class="profile-project">
+              <div class="profile-project-head"><strong>圣诞帽大作战</strong><span>像素风多人对战小游戏</span></div>
+              <p>在飘雪的夜晚冲进对方基地，把圣诞帽背回己方雪屋。包含乱斗、单挑、AI 对战、排位赛等多种模式，一局约 90 秒；10 位原创像素角色可自由搭配，支持实时多人对战与天梯排行。</p>
+            </div>
+          </div>
+          <div class="about-feature-pills">
+            ${(d.tags || []).map(t => `<span class="about-pill">${t}</span>`).join("")}
+          </div>
+        </div>
+      `;
+    } else if (panel) {
       panel.innerHTML = `
         <div class="about-dossier-card">
           <div style="font-family: var(--font-mono); font-size: 11px; color: #2563eb; font-weight: 700; margin-bottom: 4px;">// ${d.en}</div>
@@ -2256,6 +2368,10 @@
         <div class="ark-about-view">
           <div class="about-left-panel">
             <div class="about-tab-list">
+              <div class="about-tab-item ${activeAboutTab === 'profile' ? 'active' : ''}" data-tab="profile" onclick="switchAboutTab('profile')">
+                <span class="tab-zh-title">站长介绍</span>
+                <span class="tab-en-title">SITE OWNER // PROFILE</span>
+              </div>
               <div class="about-tab-item ${activeAboutTab === 'welfare' ? 'active' : ''}" data-tab="welfare" onclick="switchAboutTab('welfare')">
                 <span class="tab-zh-title">公益宗旨</span>
                 <span class="tab-en-title">PUBLIC WELFARE</span>
