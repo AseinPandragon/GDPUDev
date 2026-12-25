@@ -1598,9 +1598,9 @@
     homage: {
       title: "设计美学 · GDPUDev 双斜杠标",
       en: "TACTICAL AESTHETICS // DOUBLE SLASH MARK",
-      desc: "品牌标志由两条 45° 平行粗斜杠与上下两条细横杠构成：斜杠线宽 28、横杠线宽 16，粗细节奏分明；斜杠两端水平平切、横杠两端沿 45° 斜切，像被同一把刀削过。四条笔画各带一条尾巴（沿笔画轴向、从被穿过笔画的外沿量起）——左斜杠向上、右斜杠向下各 L_V=140，上横杠向左、下横杠向右各 L_H=104（左右略短一截），另一端与外沿齐平；整体 180° 中心对称，通体初音绿单色（#39C5BB），整标由参数函数 buildMark() 一次算出，SVG 与点阵同源。",
+      desc: "品牌标志由两条 45° 平行粗斜杠与上下两条细横杠构成：斜杠线宽 28、横杠线宽 16，粗细节奏分明；斜杠两端水平平切、横杠两端沿 45° 斜切，像被同一把刀削过。四条笔画各带一条尾巴（沿笔画轴向、从被穿过笔画的外沿量起）——左斜杠向上、右斜杠向下各 L_V=140，上横杠向左、下横杠向右各 L_H=52（左右只留一小截），另一端与外沿齐平；整体 180° 中心对称，通体初音绿单色（#39C5BB），整标由参数函数 buildMark() 一次算出，SVG 与点阵同源。",
       points: [
-        "尾巴分组定长：斜杠上下 L_V=140 · 横杠左右 L_H=104，左右略收一截",
+        "尾巴分组定长：斜杠上下 L_V=140 · 横杠左右 L_H=52，左右只留一小截",
         "函数出图：buildMark(L_V, L_H, h, tb, k, ts) 一组参数算出全部四个四边形",
         "切角端头：斜杠平切、横杠 45° 斜切，齐平端与外沿共线",
         "初音绿单色 #39C5BB：页头 SVG 与关于页点阵同构"
@@ -1715,10 +1715,10 @@
 
     // 标志几何由函数生成（与 scripts/build_logo.py 的 build_mark() 同构，坐标逐一对应）：
     // 两条 45° 平行粗斜杠 + 上下两条水平细横杠；四条笔画各带一条尾巴，
-    // 沿各自笔画轴向、从被穿过笔画的外沿量起：斜杠尾巴 L_V=140（上/下）、横杠尾巴 L_H=104（左/右，略短）；
+    // 沿各自笔画轴向、从被穿过笔画的外沿量起：斜杠尾巴 L_V=140（上/下）、横杠尾巴 L_H=52（左/右，只留一小截）；
     // 另一端与该外沿齐平。整体 180° 中心对称。
     function buildMark() {
-      const cx = 256, cy = 256, h = 48, tb = 16, k = 72, ts = 28, L_V = 140, L_H = 104, FIT = 452;
+      const cx = 256, cy = 256, h = 48, tb = 16, k = 72, ts = 28, L_V = 140, L_H = 52, FIT = 452;
       const e = ts / Math.SQRT2;
       const yT = cy - h - tb / 2, yB = cy + h + tb / 2;        // 上/下横杠外沿
       const sA = cx + cy - k, sB = cx + cy + k;                 // 左/右斜杠中心线 x+y
@@ -2430,7 +2430,7 @@
           
           <div class="about-right-canvas-wrap">
             <canvas id="arknightsDotMatrixCanvas"></canvas>
-            <div class="dot-matrix-hint">DOT-MATRIX // DOUBLE SLASH MARK · L_V 140 / L_H 104 · CLICK TO BURST</div>
+            <div class="dot-matrix-hint">DOT-MATRIX // DOUBLE SLASH MARK · L_V 140 / L_H 52 · CLICK TO BURST</div>
           </div>
         </div>
       `;
