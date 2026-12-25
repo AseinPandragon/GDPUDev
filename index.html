@@ -122,10 +122,18 @@
     box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
     transform: translateY(-1px);
   }
-  .brand-logo-canvas-wrap canvas {
+  .brand-logo-canvas-wrap canvas,
+  .brand-logo-canvas-wrap img {
     width: 40px;
     height: 40px;
     display: block;
+  }
+  .brand-logo-canvas-wrap img {
+    object-fit: contain;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .brand-logo-canvas-wrap:hover img {
+    transform: rotate(-6deg) scale(1.06);
   }
 
   .brand-text h1 {
@@ -1187,8 +1195,8 @@
   #arknightsDotMatrixCanvas {
     width: 100%;
     height: 100%;
-    max-width: 620px;
-    max-height: 520px;
+    max-width: 640px;
+    max-height: 560px;
     display: block;
     cursor: crosshair;
     touch-action: none;
@@ -1430,8 +1438,8 @@
 <div class="container">
   <header class="top-navbar magic-border-beam">
     <div class="brand-group">
-      <div class="brand-logo-canvas-wrap" id="brandLogoWrap" title="GDPUDev Glimmer Digital Poetry Universe · 四象菱形点阵核心">
-        <canvas id="dynamicArknightsLogo" width="88" height="88"></canvas>
+      <div class="brand-logo-canvas-wrap" id="brandLogoWrap" title="GDPUDev · 双斜杠标">
+        <img src="gdpu_gamedev_hub_logo.svg" alt="GDPUDev Logo">
       </div>
       <div class="brand-text">
         <h1>GDPUDev</h1>
@@ -1506,7 +1514,7 @@
     { id: "contest", en: "MISC", name: "杂项", desc: "比赛 GameJam / 大厂中厂招聘（校招·社招）/ 其他观察" },
     { id: "engine", en: "ENGINE", name: "引擎前沿", desc: "Unity / 团结引擎 / 虚幻引擎 / Godot / 图形渲染技术" },
     { id: "bookmarks", en: "ARCHIVE", name: "战术收藏", desc: "我星标的技术文章与重点情报" },
-    { id: "about", en: "ABOUT", name: "关于我们", desc: "站长介绍与联系方式 · 公益宗旨与点阵全息设定" }
+    { id: "about", en: "ABOUT", name: "关于我们", desc: "站长介绍与联系方式 · 公益宗旨与品牌设定" }
   ];
 
   const KNOWN_SUBTAGS = [
@@ -1588,15 +1596,16 @@
       tags: ["#开源精神", "#零依赖", "#WebGL着色器", "#极速响应"]
     },
     homage: {
-      title: "设计美学 · GDPUDev 四象菱形点阵核心",
-      en: "TACTICAL AESTHETICS // FOUR-DIAMOND MATRIX",
-      desc: "本平台的交互与视觉设计采用「外圆环 + 四象源石橙菱形星阵（Four-Diamond Tactical Star Array）」。在圆环内战术十字四象（北、东、南、西）布置四颗严谨的 45度菱形细胞群，中心汇聚为晶核微星，并支持多阶有丝分裂与自主物理律动。",
+      title: "设计美学 · GDPUDev 双斜杠标",
+      en: "TACTICAL AESTHETICS // DOUBLE SLASH MARK",
+      desc: "品牌标志由两条 45° 平行粗斜杠与上下两条细横杠构成：斜杠线宽 28、横杠线宽 16，粗细节奏分明；斜杠两端水平平切、横杠两端沿 45° 斜切，像被同一把刀削过。四条笔画各带一条等长尾巴（L=140，沿笔画轴向、从被穿过笔画的外沿量起）——左斜杠向上、上横杠向左、右斜杠向下、下横杠向右，另一端与外沿齐平；整体 180° 中心对称，通体初音绿单色（#39C5BB），整标由参数函数 buildMark() 一次算出，SVG 与点阵同源。",
       points: [
-        "四象菱形矩阵：圆环内十字分布四颗源石橙菱形，格局庄严大气",
-        "多阶点分裂与自主游弋：每颗菱形内部粒子自发 1分2 再分4 并游弋聚变",
-        "官方 512x512 高清矢量 SVG 资产 100% 同步配套"
+        "四条尾巴等长：L=140，四个方向各伸出一截，长短完全一致",
+        "函数出图：buildMark(L, h, tb, k, ts) 一组参数算出全部四个四边形",
+        "切角端头：斜杠平切、横杠 45° 斜切，齐平端与外沿共线",
+        "初音绿单色 #39C5BB：页头 SVG 与关于页点阵同构"
       ],
-      tags: ["#四象菱形星阵", "#战术十字美学", "#高清矢量SVG", "#自主细胞群"]
+      tags: ["#双斜杠标", "#四尾等长", "#函数生成", "#初音绿"]
     }
   };
 
@@ -1651,325 +1660,436 @@
             ${d.tags.map(t => `<span class="about-pill">${t}</span>`).join("")}
           </div>
           <div style="margin-top: 18px; padding-top: 14px; border-top: 1px dashed #e2e8f0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
-            <span style="font-size: 12px; color: #64748b; font-family: var(--font-mono);">🎯 官方四菱矢量资产 (512x512):</span>
+            <span style="font-size: 12px; color: #64748b; font-family: var(--font-mono);">🎯 官方矢量 Logo (512x512):</span>
             <a href="gdpu_gamedev_hub_logo.svg" target="_blank" download="gdpu_gamedev_hub_logo.svg" style="background: #0f172a; color: #ffffff; padding: 5px 12px; border-radius: 4px; font-size: 11.5px; font-weight: 800; font-family: var(--font-mono); text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">⬇️ 下载官方 SVG Logo</a>
           </div>
         </div>
       `;
     }
-
-    if (window.triggerDotMatrixPulse) {
-      window.triggerDotMatrixPulse();
-    }
+    const cmEl = document.getElementById("arknightsDotMatrixCanvas");
+    if (cmEl && !cmEl.dataset.matrixReady) setTimeout(initArknightsDotMatrixEngine, 40);
   }
 
   function initArknightsDotMatrixEngine() {
     const canvas = document.getElementById("arknightsDotMatrixCanvas");
-    if (!canvas) return;
+    if (!canvas || canvas.dataset.matrixReady === "1") return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    canvas.dataset.matrixReady = "1";
 
-    const dpr = window.devicePixelRatio || 1;
-    const rect = canvas.getBoundingClientRect();
-    canvas.width = (rect.width || 600) * dpr;
-    canvas.height = (rect.height || 500) * dpr;
+    if (window.__dotMatrixCleanup) {
+      try { window.__dotMatrixCleanup(); } catch (e) {}
+    }
 
-    let width = canvas.width;
-    let height = canvas.height;
+    const dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+    let W = 0, H = 0, cx = 0, cy = 0, R = 0, U = 1;
 
-    let mouseX = -9999;
-    let mouseY = -9999;
+    function layout() {
+      const rect = canvas.getBoundingClientRect();
+      W = Math.max(320, Math.round((rect.width || 600) * dpr));
+      H = Math.max(360, Math.round((rect.height || 520) * dpr));
+      canvas.width = W;
+      canvas.height = H;
+      cx = W / 2;
+      cy = H / 2;
+      R = Math.min(W, H) * 0.42;
+      U = (R * 0.76) / 226;   // 226 = FIT(452)/2：图形放大后的最大半边长
+    }
+    layout();
 
-    function updatePointerPos(clientX, clientY) {
+    // single-hue Miku teal glow sprite (#39c5bb family)
+    function makeGlowSprite(rgb0, rgb1, rgb2) {
+      const cv = document.createElement("canvas");
+      cv.width = 64; cv.height = 64;
+      const sc = cv.getContext("2d");
+      const g = sc.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, "rgba(" + rgb0 + ",1)");
+      g.addColorStop(0.22, "rgba(" + rgb1 + ",0.88)");
+      g.addColorStop(0.5, "rgba(" + rgb2 + ",0.40)");
+      g.addColorStop(1, "rgba(" + rgb2 + ",0)");
+      sc.fillStyle = g;
+      sc.fillRect(0, 0, 64, 64);
+      return cv;
+    }
+    const sprite = makeGlowSprite("240,255,253", "143,243,234", "57,197,187");
+
+    // 标志几何由函数生成（与 scripts/build_logo.py 的 build_mark() 同构，坐标逐一对应）：
+    // 两条 45° 平行粗斜杠 + 上下两条水平细横杠；四条笔画各带一条等长尾巴 L，
+    // 沿各自笔画轴向、从被穿过笔画的外沿量起；另一端与该外沿齐平。整体 180° 中心对称。
+    function buildMark() {
+      const cx = 256, cy = 256, h = 48, tb = 16, k = 72, ts = 28, L = 140, FIT = 452;
+      const e = ts / Math.SQRT2;
+      const yT = cy - h - tb / 2, yB = cy + h + tb / 2;        // 上/下横杠外沿
+      const sA = cx + cy - k, sB = cx + cy + k;                 // 左/右斜杠中心线 x+y
+      const sLoA = sA - e, sHiA = sA + e, sLoB = sB - e, sHiB = sB + e;
+      const d = L / Math.SQRT2;                                 // 斜杠尾巴竖直投影
+      const slashA = [[sLoA - (yT - d), yT - d], [sHiA - (yT - d), yT - d], [sHiA - yB, yB], [sLoA - yB, yB]];
+      const slashB = [[sLoB - yT, yT], [sHiB - yT, yT], [sHiB - (yB + d), yB + d], [sLoB - (yB + d), yB + d]];
+      const bar = (y0, cL, cR) => [[cL - y0, y0], [cR - y0, y0], [cR - (y0 + tb), y0 + tb], [cL - (y0 + tb), y0 + tb]];
+      const barTop = bar(yT, sLoA - L, sHiB);
+      const barBot = bar(yB - tb, sLoA, sHiB + L);
+      const yt = cy - h, yb = cy + h;
+      const core = [[sA - yt, yt], [sB - yt, yt], [sB - yb, yb], [sA - yb, yb]];
+      const raw = [slashA, slashB, barTop, barBot];
+      let x0 = 1e9, y0m = 1e9, x1 = -1e9, y1m = -1e9;
+      raw.forEach(poly => poly.forEach(p => {
+        if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0];
+        if (p[1] < y0m) y0m = p[1]; if (p[1] > y1m) y1m = p[1];
+      }));
+      const S = FIT / Math.max(x1 - x0, y1m - y0m);             // 与 SVG 同比例放大到 512 画布
+      const sc = poly => poly.map(p => [
+        Math.round((cx + (p[0] - cx) * S) * 10) / 10,
+        Math.round((cy + (p[1] - cy) * S) * 10) / 10
+      ]);
+      const polys = raw.map(sc);
+      const ys = [];
+      polys.forEach(poly => poly.forEach(p => ys.push(p[1])));
+      return { polys: polys, core: sc(core), top: Math.min.apply(null, ys), bottom: Math.max.apply(null, ys) };
+    }
+    const markGeo = buildMark();
+    const strokePolys = markGeo.polys;
+    const corePoly = markGeo.core;
+    const Y0 = markGeo.top, YR = markGeo.bottom - markGeo.top;  // 自上而下凝实的行程
+
+    function inPoly(px, py, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+        if (((yi > py) !== (yj > py)) && (px < (xj - xi) * (py - yi) / (yj - yi) + xi)) inside = !inside;
+      }
+      return inside;
+    }
+    function inStroke(px, py) {
+      for (let i = 0; i < strokePolys.length; i++) if (inPoly(px, py, strokePolys[i])) return true;
+      return false;
+    }
+
+    // 蜂窝点阵铺满笔画形状：外沿一圈为亮边点（rim，带辉光），内部芯点为暗点；
+    // 中间平行四边形内核铺更小、更淡的点阵面
+    const PITCH = 9.0, ROW = 7.8;
+    const points = [];
+    let rowIdx = 0;
+    for (let gy = 0; gy <= 512; gy += ROW) {
+      const xoff = (rowIdx % 2) * PITCH * 0.5;
+      for (let gx = xoff; gx <= 512; gx += PITCH) {
+        const strokeHit = inStroke(gx, gy);
+        const coreHit = !strokeHit && inPoly(gx, gy, corePoly);
+        if (!strokeHit && !coreHit) continue;
+        const rim = strokeHit && (
+          !inStroke(gx + PITCH, gy) || !inStroke(gx - PITCH, gy) ||
+          !inStroke(gx + PITCH * 0.5, gy + ROW) || !inStroke(gx - PITCH * 0.5, gy + ROW) ||
+          !inStroke(gx + PITCH * 0.5, gy - ROW) || !inStroke(gx - PITCH * 0.5, gy - ROW)
+        );
+        const ang = Math.random() * Math.PI * 2;
+        const lx = gx - 256, ly = gy - 256;
+        const u = Math.max(-1, Math.min(1, (lx + ly) / 72));
+        points.push({
+          dx: lx,
+          dy: ly,
+          a: (gy - Y0) / YR,               // 0=最上端，1=最下端
+          corner: rim && (gy < Y0 + 14 || gy > Y0 + YR - 14),
+          edge: rim,
+          inner: coreHit,
+          shade: coreHit ? Math.max(0, Math.min(1, 0.5 + (ly / 48) * 0.24 + u * 0.14)) : 0.5,
+          phase: Math.random() * Math.PI * 2,
+          bx: Math.cos(ang),
+          by: Math.sin(ang),
+          spread: 0.55 + Math.random() * 0.6,
+          swirl: (Math.random() - 0.5) * 2.6,
+          r: (coreHit ? 1.75 : (rim ? 2.5 : 2.2)) * dpr
+        });
+      }
+      rowIdx++;
+    }
+
+    const ringDots = [];
+    for (let i = 0; i < 72; i++) {
+      ringDots.push({ ang: (i / 72) * Math.PI * 2, big: i % 18 === 0 });
+    }
+
+    // ---- timeline: build (top -> bottom) -> hold -> burst -> rebuild
+    const T_BUILD = 2.6, T_HOLD = 0.55, T_BURST = 1.55;
+    const CYCLE = T_BUILD + T_HOLD + T_BURST;
+    let cycleT = 0;
+
+    let mouseX = -9999, mouseY = -9999;
+    function setPointer(e) {
       const r = canvas.getBoundingClientRect();
-      mouseX = (clientX - r.left) * dpr;
-      mouseY = (clientY - r.top) * dpr;
+      mouseX = (e.clientX - r.left) * dpr;
+      mouseY = (e.clientY - r.top) * dpr;
+    }
+    function clearPointer() { mouseX = -9999; mouseY = -9999; }
+    function burstNow() {
+      if (cycleT < T_BUILD + T_HOLD) cycleT = T_BUILD + T_HOLD;
+      else if (cycleT < T_BUILD + T_HOLD + T_BURST) cycleT = 0;
     }
 
-    canvas.addEventListener("mousemove", (e) => {
-      updatePointerPos(e.clientX, e.clientY);
-    });
+    const ac = new AbortController();
+    canvas.addEventListener("mousemove", setPointer, { signal: ac.signal });
+    canvas.addEventListener("mouseleave", clearPointer, { signal: ac.signal });
+    canvas.addEventListener("touchstart", (e) => { if (e.touches[0]) setPointer(e.touches[0]); }, { passive: true, signal: ac.signal });
+    canvas.addEventListener("touchmove", (e) => { if (e.touches[0]) setPointer(e.touches[0]); }, { passive: true, signal: ac.signal });
+    canvas.addEventListener("touchend", clearPointer, { passive: true, signal: ac.signal });
+    canvas.addEventListener("click", burstNow, { signal: ac.signal });
+    window.addEventListener("resize", layout, { signal: ac.signal });
 
-    canvas.addEventListener("mouseleave", () => {
-      mouseX = -9999;
-      mouseY = -9999;
-    });
-
-    canvas.addEventListener("touchstart", (e) => {
-      if (e.touches && e.touches.length > 0) {
-        updatePointerPos(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    }, { passive: true });
-
-    canvas.addEventListener("touchmove", (e) => {
-      if (e.touches && e.touches.length > 0) {
-        updatePointerPos(e.touches[0].clientX, e.touches[0].clientY);
-      }
-    }, { passive: true });
-
-    canvas.addEventListener("touchend", () => {
-      mouseX = -9999;
-      mouseY = -9999;
-    }, { passive: true });
-
-    const particles = [];
-    const scale = Math.min(width / 600, height / 500) * 0.95;
-    const cx = width / 2;
-    const cy = height / 2;
-
-    const circleR = 160;
-    const circleCount = 64;
-    for (let i = 0; i < circleCount; i++) {
-      const rad = (i / circleCount) * Math.PI * 2;
-      const x = Math.cos(rad) * circleR;
-      const y = Math.sin(rad) * circleR;
-      particles.push({
-        isCircle: true,
-        baseRelX: x * scale,
-        baseRelY: y * scale,
-        x: cx + x * scale,
-        y: cy + y * scale,
-        vx: 0,
-        vy: 0,
-        size: 1.85 * dpr,
-        styleType: "circle",
-        alpha: 0.85
-      });
+    let ro = null;
+    if (window.ResizeObserver) {
+      ro = new ResizeObserver(() => layout());
+      ro.observe(canvas);
     }
-
-    const diamondCenters = [
-      { name: "North", cx: 0, cy: -56 },
-      { name: "East",  cx: +56, cy: 0 },
-      { name: "South", cx: 0, cy: +56 },
-      { name: "West",  cx: -56, cy: 0 }
-    ];
-
-    const dGridM = 2;
-    const dStep = 10.5;
-    const rotCos = 1.0 / Math.SQRT2;
-
-    diamondCenters.forEach((dc, dIdx) => {
-      for (let u = -dGridM; u <= dGridM; u++) {
-        for (let v = -dGridM; v <= dGridM; v++) {
-          if (Math.abs(u) + Math.abs(v) <= dGridM + 1) {
-            const rx = dc.cx + (u - v) * rotCos * dStep;
-            const ry = dc.cy + (u + v) * rotCos * dStep;
-            const isCenter = (u === 0 && v === 0);
-
-            const family = {
-              homeX: rx * scale,
-              homeY: ry * scale,
-              phaseOffset: (dIdx * Math.PI * 0.5) + Math.random() * 0.8,
-              cycleSpeed: 0.45 + Math.random() * 0.35,
-              splitAngle1: (Math.random() - 0.5) * 0.6,
-              splitDist1: (14 + Math.random() * 10) * scale,
-              splitAngle2: Math.PI / 2 + (Math.random() - 0.5) * 0.5,
-              splitDist2: (8 + Math.random() * 8) * scale,
-              wanderSeed: Math.random() * 100,
-              wanderAmp: (3 + Math.random() * 4) * scale,
-              isCenter: isCenter
-            };
-
-            const signPairs = [
-              { s1: -1, s2: -1 },
-              { s1: -1, s2: +1 },
-              { s1: +1, s2: -1 },
-              { s1: +1, s2: +1 }
-            ];
-
-            signPairs.forEach((sp, idx) => {
-              particles.push({
-                isCircle: false,
-                family: family,
-                s1: sp.s1,
-                s2: sp.s2,
-                subIndex: idx,
-                x: cx + family.homeX,
-                y: cy + family.homeY,
-                vx: 0,
-                vy: 0,
-                size: (isCenter ? 1.6 : 1.15) * dpr,
-                styleType: isCenter ? "core" : "pupil-edge",
-                alpha: isCenter ? 1.0 : 0.88
-              });
-            });
-          }
-        }
-      }
-    });
-
-    particles.push({
-      isCenterCore: true,
-      x: cx,
-      y: cy,
-      baseRelX: 0,
-      baseRelY: 0,
-      vx: 0,
-      vy: 0,
-      size: 2.4 * dpr,
-      styleType: "center-spark",
-      alpha: 1.0
-    });
-
-    for (let i = 0; i < 16; i++) {
-      particles.push({
-        isFloatingEnv: true,
-        x: cx + (Math.random() - 0.5) * 480 * scale,
-        y: cy + (Math.random() - 0.5) * 400 * scale,
-        vx: (Math.random() - 0.5) * 0.2,
-        vy: (Math.random() - 0.5) * 0.2,
-        size: (0.9 + Math.random() * 1.0) * dpr,
-        styleType: "floating",
-        alpha: 0.15 + Math.random() * 0.2
-      });
-    }
-
-    let pulseTime = 0;
-    window.triggerDotMatrixPulse = function() {
-      pulseTime = 1.0;
+    window.__dotMatrixCleanup = () => {
+      ac.abort();
+      if (ro) ro.disconnect();
     };
+    window.triggerDotMatrixPulse = burstNow;
 
-    let globalTime = 0;
+    // ---- dust drifting in the background
+    const dust = [];
+    for (let i = 0; i < 22; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const dist = (0.35 + Math.random() * 0.85) * R;
+      dust.push({
+        bx: Math.cos(ang) * dist,
+        by: Math.sin(ang) * dist,
+        r: (0.8 + Math.random() * 1.2) * dpr,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.22 + Math.random() * 0.4,
+        amp: (4 + Math.random() * 8) * dpr,
+        alpha: 0.14 + Math.random() * 0.18
+      });
+    }
 
-    function renderMatrix() {
-      globalTime += 0.024;
-      if (pulseTime > 0) pulseTime = Math.max(0, pulseTime - 0.02);
+    const t0 = performance.now();
+    let lastNow = 0;
 
-      ctx.clearRect(0, 0, width, height);
+    function render(now) {
+      if (!canvas.isConnected) return;
+      if (!lastNow) lastNow = now;
+      const dt = Math.min(0.05, (now - lastNow) / 1000);
+      lastNow = now;
+      cycleT += dt;
+      if (cycleT >= CYCLE) cycleT -= CYCLE;
 
-      ctx.strokeStyle = "rgba(203, 213, 225, 0.45)";
-      ctx.lineWidth = 1;
-      const gridStepPx = 40 * dpr;
+      const tSec = (now - t0) / 1000;
+      const inBuild = cycleT < T_BUILD;
+      const inHold = cycleT >= T_BUILD && cycleT < T_BUILD + T_HOLD;
+      const inBurst = cycleT >= T_BUILD + T_HOLD;
+      const q = inBuild ? cycleT / T_BUILD : 1;
+      const tau = inBurst ? (cycleT - T_BUILD - T_HOLD) / T_BURST : 0;
+      const tauE = 1 - Math.pow(1 - tau, 3);
+      const flash = inBurst ? Math.exp(-tau * 9) : 0;
+
+      ctx.clearRect(0, 0, W, H);
+
+      // 1) drafting grid
+      const grid = 40 * dpr;
+      ctx.strokeStyle = "rgba(203, 213, 225, 0.36)";
+      ctx.lineWidth = 1 * dpr;
       ctx.beginPath();
-      for (let x = 0; x < width; x += gridStepPx) {
-        ctx.moveTo(x, 0); ctx.lineTo(x, height);
-      }
-      for (let y = 0; y < height; y += gridStepPx) {
-        ctx.moveTo(0, y); ctx.lineTo(width, y);
-      }
+      for (let x = cx % grid; x < W; x += grid) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+      for (let y = cy % grid; y < H; y += grid) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
       ctx.stroke();
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      // 2) soft spotlight
+      const spot = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.6);
+      spot.addColorStop(0, "rgba(248, 250, 252, 0.96)");
+      spot.addColorStop(0.62, "rgba(248, 250, 252, 0.78)");
+      spot.addColorStop(1, "rgba(248, 250, 252, 0)");
+      ctx.fillStyle = spot;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 1.6, 0, Math.PI * 2);
+      ctx.fill();
 
-        if (p.isFloatingEnv) {
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.x < 0 || p.x > width) p.vx *= -1;
-          if (p.y < 0 || p.y > height) p.vy *= -1;
-        } else if (p.isCircle || p.isCenterCore) {
-          const targetX = cx + p.baseRelX;
-          const targetY = cy + p.baseRelY;
-          
-          const dx = p.x - mouseX;
-          const dy = p.y - mouseY;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const maxDist = 90 * dpr;
-          if (dist < maxDist && dist > 0) {
-            const force = (1 - dist / maxDist) * 14 * dpr;
-            p.vx += (dx / dist) * force;
-            p.vy += (dy / dist) * force;
-          }
-          p.vx += (targetX - p.x) * 0.095;
-          p.vy += (targetY - p.y) * 0.095;
-          p.vx *= 0.76;
-          p.vy *= 0.76;
-          p.x += p.vx;
-          p.y += p.vy;
+      // 3) outer dot ring
+      const ringK = inBurst ? Math.sin(Math.min(1, tau * 1.1) * Math.PI) : 0;
+      const ringR = R * (1 + 0.06 * ringK);
+      ctx.beginPath();
+      ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(100, 116, 139, " + (0.34 + 0.18 * ringK).toFixed(3) + ")";
+      ctx.lineWidth = 1 * dpr;
+      ctx.stroke();
+      const ringRot = tSec * 0.07;
+      for (let i = 0; i < ringDots.length; i++) {
+        const d = ringDots[i];
+        const ra = d.ang + ringRot;
+        const px = cx + Math.cos(ra) * ringR;
+        const py = cy + Math.sin(ra) * ringR;
+        if (d.big) {
+          ctx.beginPath();
+          ctx.arc(px, py, 3.1 * dpr, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(57, 197, 187, 0.95)";
+          ctx.fill();
+          ctx.globalAlpha = 0.34 + 0.5 * ringK;
+          ctx.drawImage(sprite, px - 12 * dpr, py - 12 * dpr, 24 * dpr, 24 * dpr);
+          ctx.globalAlpha = 1;
         } else {
-          const fam = p.family;
-          const localPhase = (globalTime * fam.cycleSpeed + fam.phaseOffset) % (Math.PI * 2);
-          const normPhase = localPhase / (Math.PI * 2);
-
-          let split1 = 0;
-          let split2 = 0;
-          let wanderFactor = 0;
-
-          if (normPhase < 0.20) {
-            split1 = 0; split2 = 0; wanderFactor = 0;
-          } else if (normPhase < 0.45) {
-            const t = (normPhase - 0.20) / 0.25;
-            split1 = 0.5 - 0.5 * Math.cos(t * Math.PI);
-            split2 = 0;
-            wanderFactor = t * 0.3;
-          } else if (normPhase < 0.70) {
-            split1 = 1;
-            const t = (normPhase - 0.45) / 0.25;
-            split2 = 0.5 - 0.5 * Math.cos(t * Math.PI);
-            wanderFactor = 0.3 + t * 0.7;
-          } else if (normPhase < 0.85) {
-            split1 = 1; split2 = 1; wanderFactor = 1.0;
-          } else {
-            const t = (normPhase - 0.85) / 0.15;
-            const collapse = 0.5 + 0.5 * Math.cos(t * Math.PI);
-            split1 = collapse; split2 = collapse; wanderFactor = collapse;
-          }
-
-          const dx1 = p.s1 * Math.cos(fam.splitAngle1) * fam.splitDist1 * split1;
-          const dy1 = p.s1 * Math.sin(fam.splitAngle1) * fam.splitDist1 * split1;
-
-          const dx2 = p.s2 * Math.cos(fam.splitAngle2) * fam.splitDist2 * split2;
-          const dy2 = p.s2 * Math.sin(fam.splitAngle2) * fam.splitDist2 * split2;
-
-          const wx = Math.sin(globalTime * 1.5 + fam.wanderSeed + p.subIndex) * fam.wanderAmp * wanderFactor;
-          const wy = Math.cos(globalTime * 1.3 + fam.wanderSeed + p.subIndex) * fam.wanderAmp * wanderFactor;
-
-          const targetX = cx + fam.homeX + dx1 + dx2 + wx;
-          const targetY = cy + fam.homeY + dy1 + dy2 + wy;
-
-          const dx = p.x - mouseX;
-          const dy = p.y - mouseY;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          const maxDist = 90 * dpr;
-
-          if (dist < maxDist && dist > 0) {
-            const force = (1 - dist / maxDist) * 14 * dpr;
-            p.vx += (dx / dist) * force;
-            p.vy += (dy / dist) * force;
-          }
-
-          p.vx += (targetX - p.x) * 0.105;
-          p.vy += (targetY - p.y) * 0.105;
-          p.vx *= 0.75;
-          p.vy *= 0.75;
-
-          p.x += p.vx;
-          p.y += p.vy;
+          ctx.beginPath();
+          ctx.arc(px, py, 1.55 * dpr, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(15, 23, 42, 0.42)";
+          ctx.fill();
         }
+      }
 
-        const currentAlpha = Math.min(1.0, p.alpha + pulseTime * 0.3);
-        
-        if (p.styleType === "center-spark" || p.styleType === "core") {
-          ctx.fillStyle = `rgba(255, 255, 255, ${currentAlpha})`;
-        } else if (p.styleType === "pupil-edge") {
-          ctx.fillStyle = `rgba(249, 115, 22, ${currentAlpha})`;
-        } else if (p.styleType === "circle") {
-          ctx.fillStyle = `rgba(15, 23, 42, ${currentAlpha * 0.85})`;
-        } else {
-          ctx.fillStyle = `rgba(148, 163, 184, ${currentAlpha * 0.5})`;
-        }
-
-        let dotSize = p.size;
-        if (!p.isCircle && !p.isFloatingEnv && !p.isCenterCore) {
-          const fam = p.family;
-          const localPhase = (globalTime * fam.cycleSpeed + fam.phaseOffset) % (Math.PI * 2);
-          const normPhase = localPhase / (Math.PI * 2);
-          if (normPhase < 0.20 || normPhase > 0.95) {
-            dotSize = p.size * 1.25;
-          } else {
-            dotSize = p.size * 0.95;
-          }
-        }
-
+      // 4) drifting dust
+      for (let i = 0; i < dust.length; i++) {
+        const d = dust[i];
+        const ang = tSec * d.speed + d.phase;
+        const dxp = cx + d.bx + Math.cos(ang) * d.amp;
+        const dyp = cy + d.by + Math.sin(ang * 0.9) * d.amp;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, dotSize, 0, Math.PI * 2);
+        ctx.arc(dxp, dyp, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(57, 197, 187, " + (d.alpha * (0.65 + 0.35 * Math.sin(ang * 1.6))).toFixed(3) + ")";
         ctx.fill();
       }
 
-      requestAnimationFrame(renderMatrix);
+      // 5) soft core glow
+      const coreA = 0.08 + 0.04 * Math.sin(tSec * 1.3) + (inBurst ? 0.18 * Math.pow(1 - tau, 2) : (inBuild ? 0.10 * q : 0.03));
+      const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.52);
+      cg.addColorStop(0, "rgba(57, 197, 187, " + coreA.toFixed(3) + ")");
+      cg.addColorStop(1, "rgba(57, 197, 187, 0)");
+      ctx.fillStyle = cg;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 0.52, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 6) dot-matrix mark
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        const hx = cx + p.dx * U;
+        const hy = cy + p.dy * U;
+        let x, y, alpha, sr, sg, sb, size, glowA;
+
+        if (inBurst) {
+          const swirlA = p.swirl * tau;
+          const cs = Math.cos(swirlA), sn = Math.sin(swirlA);
+          const dirx = (p.bx * cs - p.by * sn) * p.spread;
+          const diry = (p.bx * sn + p.by * cs) * p.spread;
+          const dist = R * 0.88 * tauE;
+          x = hx + dirx * dist;
+          y = hy + diry * dist;
+          const fade = Math.pow(1 - tau, 1.25);
+          alpha = 0.12 + 0.88 * fade;
+          const br = Math.min(1, fade + flash);
+          if (p.inner) {
+            const ir = Math.round(33 + (95 - 33) * p.shade);
+            const ig = Math.round(177 + (222 - 177) * p.shade);
+            const ib = Math.round(167 + (212 - 167) * p.shade);
+            sr = Math.round(ir + (215 - ir) * br * 0.85);
+            sg = Math.round(ig + (255 - ig) * br * 0.85);
+            sb = Math.round(ib + (250 - ib) * br * 0.85);
+          } else {
+            sr = Math.round(57 + 158 * br);
+            sg = Math.round(197 + 58 * br);
+            sb = Math.round(187 + 63 * br);
+          }
+          size = p.r * (0.5 + 0.5 * fade + 0.6 * flash);
+          glowA = (p.inner ? 0.28 : 0.45) * fade + 0.85 * flash;
+        } else {
+          // build: 自顶向下逐个凝实
+          const sRaw = Math.min(1, Math.max(0, (q - p.a) / 0.11));
+          const solid = sRaw * sRaw * (3 - 2 * sRaw);
+          const unsolid = 1 - solid;
+          const loose = 1 - solid;
+          const scatter = (0.055 + 0.125 * Math.pow(1 - q, 0.8)) * R * p.spread * loose;
+          const orbit = 1 + 0.04 * Math.sin(tSec * 1.4 + p.phase);
+          const wobX = Math.cos(p.phase + tSec * 0.55) * 3.2 * dpr;
+          const wobY = Math.sin(p.phase + tSec * 0.65) * 3.2 * dpr;
+          x = hx + p.bx * scatter * orbit + wobX * loose;
+          y = hy + p.by * scatter * orbit + wobY * loose;
+
+          // pointer gentle repulsion
+          const mdx = x - mouseX, mdy = y - mouseY;
+          const md = Math.sqrt(mdx * mdx + mdy * mdy);
+          const mR = 62 * dpr;
+          if (md < mR && md > 1) {
+            const f = (1 - md / mR) * 9 * dpr;
+            x += (mdx / md) * f;
+            y += (mdy / md) * f;
+          }
+
+          const front = inBuild ? Math.exp(-Math.pow((p.a - q) / 0.05, 2)) : 0;
+          const shimmer = 0.5 + 0.5 * Math.sin(tSec * 2.1 + p.phase * 2.0);
+
+          if (p.inner) {
+            // gem facets: deep teal -> light teal (single hue)
+            const r0 = Math.round(33 + (95 - 33) * p.shade);
+            const g0 = Math.round(177 + (222 - 177) * p.shade);
+            const b0 = Math.round(167 + (212 - 167) * p.shade);
+            sr = Math.round(r0 + (215 - r0) * front * 0.85);
+            sg = Math.round(g0 + (255 - g0) * front * 0.85);
+            sb = Math.round(b0 + (250 - b0) * front * 0.85);
+            alpha = unsolid * 0.16 + solid * (0.44 + 0.16 * shimmer) + front * 0.55;
+            glowA = (solid * (0.05 + 0.08 * shimmer) + front * 0.8) * 0.5;
+            size = p.r * (0.56 + 0.4 * solid + 0.55 * front + 0.08 * shimmer * solid);
+          } else {
+            // gray dust -> miku teal, front turns bright mint
+            sr = Math.round(116 * unsolid + 57 * solid);
+            sg = Math.round(184 * unsolid + 197 * solid);
+            sb = Math.round(182 * unsolid + 187 * solid);
+            sr = Math.round(sr + (217 - sr) * front * 0.85);
+            sg = Math.round(sg + (255 - sg) * front * 0.85);
+            sb = Math.round(sb + (250 - sb) * front * 0.85);
+            alpha = unsolid * 0.44 + solid * (0.78 + 0.22 * shimmer) + front * 0.4;
+            glowA = (solid * (0.16 + 0.20 * shimmer) + front * 0.85) * (p.edge || p.corner ? 1 : 0.3);
+            size = p.r * (0.52 + 0.48 * solid + 0.55 * front + 0.08 * shimmer * solid);
+          }
+        }
+
+        if (glowA > 0.02) {
+          const gs = size * 8.6;
+          ctx.globalAlpha = Math.min(0.95, glowA);
+          ctx.drawImage(sprite, x - gs / 2, y - gs / 2, gs, gs);
+          ctx.globalAlpha = 1;
+        }
+        ctx.beginPath();
+        ctx.arc(x, y, Math.max(0.8, size), 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(" + sr + "," + sg + "," + sb + "," + Math.min(1, alpha).toFixed(3) + ")";
+        ctx.fill();
+      }
+
+      // 7) burst shockwaves + flash
+      if (inBurst) {
+        for (let k = 0; k < 2; k++) {
+          const tk = Math.min(1, Math.max(0, (tau - k * 0.14) / 0.92));
+          if (tk <= 0) continue;
+          const rr = R * (0.22 + tk * 1.08);
+          ctx.beginPath();
+          ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(57, 197, 187, " + (0.5 * (1 - tk) * (1 - tk)).toFixed(3) + ")";
+          ctx.lineWidth = (2.4 - k * 0.8) * dpr;
+          ctx.stroke();
+        }
+        if (tau < 0.34) {
+          const fl = 1 - tau / 0.34;
+          const fg = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.95);
+          fg.addColorStop(0, "rgba(230, 255, 252, " + (0.62 * fl * fl).toFixed(3) + ")");
+          fg.addColorStop(0.5, "rgba(57, 197, 187, " + (0.30 * fl * fl).toFixed(3) + ")");
+          fg.addColorStop(1, "rgba(57, 197, 187, 0)");
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R * 0.95, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 8) pointer reticle
+      if (mouseX > 0 && mouseY > 0) {
+        ctx.strokeStyle = "rgba(57, 197, 187, 0.55)";
+        ctx.lineWidth = 1 * dpr;
+        ctx.beginPath();
+        ctx.arc(mouseX, mouseY, 7 * dpr, 0, Math.PI * 2);
+        ctx.moveTo(mouseX - 13 * dpr, mouseY); ctx.lineTo(mouseX - 9 * dpr, mouseY);
+        ctx.moveTo(mouseX + 9 * dpr, mouseY); ctx.lineTo(mouseX + 13 * dpr, mouseY);
+        ctx.moveTo(mouseX, mouseY - 13 * dpr); ctx.lineTo(mouseX, mouseY - 9 * dpr);
+        ctx.moveTo(mouseX, mouseY + 9 * dpr); ctx.lineTo(mouseX, mouseY + 13 * dpr);
+        ctx.stroke();
+      }
+
+      requestAnimationFrame(render);
     }
 
-    renderMatrix();
+    requestAnimationFrame(render);
   }
 
   function getActiveArticles() {
@@ -2107,92 +2227,6 @@
     render();
   }
 
-  function initDynamicArknightsLogo() {
-    const canvas = document.getElementById("dynamicArknightsLogo");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let time = 0;
-    let hoverState = false;
-
-    const wrap = document.getElementById("brandLogoWrap");
-    if (wrap) {
-      wrap.addEventListener("mouseenter", () => {
-        hoverState = true;
-      });
-      wrap.addEventListener("mouseleave", () => {
-        hoverState = false;
-      });
-    }
-
-    function render() {
-      time += 0.024;
-
-      const w = canvas.width;
-      const h = canvas.height;
-      const cx = w / 2;
-      const cy = h / 2;
-
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.save();
-      ctx.strokeStyle = hoverState ? "#2563eb" : "#0f172a";
-      ctx.lineWidth = 3.0;
-      ctx.beginPath();
-      ctx.arc(cx, cy, 26, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-
-      const dOffset = 11.5;
-      const diaR = 5.2;
-
-      const centers = [
-        { x: 0, y: -dOffset },
-        { x: +dOffset, y: 0 },
-        { x: 0, y: +dOffset },
-        { x: -dOffset, y: 0 }
-      ];
-
-      centers.forEach((c, idx) => {
-        const pulse = 1.0 + Math.sin(time * 3 + idx * 1.2) * 0.08;
-        ctx.save();
-        ctx.translate(cx + c.x, cy + c.y);
-        ctx.scale(pulse, pulse);
-
-        ctx.fillStyle = "#f97316";
-        ctx.shadowColor = "rgba(249, 115, 22, 0.4)";
-        ctx.shadowBlur = hoverState ? 6 : 2;
-
-        ctx.beginPath();
-        ctx.moveTo(0, -diaR);
-        ctx.lineTo(diaR, 0);
-        ctx.lineTo(0, diaR);
-        ctx.lineTo(-diaR, 0);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = "#ffffff";
-        ctx.beginPath();
-        ctx.arc(0, 0, 1.2, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.restore();
-      });
-
-      ctx.save();
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(cx, cy, 1.6, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
-      requestAnimationFrame(render);
-    }
-
-    render();
-  }
-
   function initMagicUISpotlight() {
     document.addEventListener("mousemove", (e) => {
       const cards = document.querySelectorAll(".article-card, .hero-focus-card");
@@ -2280,7 +2314,6 @@
     renderCategoryPills();
     renderSubTags();
     renderArticles();
-    initDynamicArknightsLogo();
     initWebGLBackground();
     initMagicUISpotlight();
   }
@@ -2386,7 +2419,7 @@
               </div>
               <div class="about-tab-item ${activeAboutTab === 'homage' ? 'active' : ''}" data-tab="homage" onclick="switchAboutTab('homage')">
                 <span class="tab-zh-title">战术美学</span>
-                <span class="tab-en-title">FOUR-DIAMOND MATRIX</span>
+                <span class="tab-en-title">DOUBLE SLASH</span>
               </div>
             </div>
             
@@ -2396,12 +2429,11 @@
           
           <div class="about-right-canvas-wrap">
             <canvas id="arknightsDotMatrixCanvas"></canvas>
-            <div class="dot-matrix-hint">INTERACTIVE DOT-MATRIX // FOUR-DIAMOND TACTICAL STAR ARRAY</div>
+            <div class="dot-matrix-hint">DOT-MATRIX // DOUBLE SLASH MARK · 4 EQUAL TAILS · CLICK TO BURST</div>
           </div>
         </div>
       `;
       switchAboutTab(activeAboutTab);
-      setTimeout(initArknightsDotMatrixEngine, 50);
       return;
     }
 
