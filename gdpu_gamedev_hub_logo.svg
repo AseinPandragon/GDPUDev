@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="GDPUDev mark">
   <title>GDPUDev</title>
-  <!-- 初音绿单色 #39C5BB · 双斜杠标 · 由 scripts/build_logo.py 的 build_mark() 生成；四条笔画各带一条等长尾巴 L=140 -->
+  <!-- 初音绿单色 #39C5BB · 双斜杠标 · 由 scripts/build_logo.py 的 build_mark() 生成；斜杠尾巴 L_V=140 · 横杠尾巴 L_H=104 -->
   <g fill="#39C5BB">
-    <path d="M330.5 73.4 L377.1 73.4 L128.5 322 L81.8 322 Z"/>
-    <path d="M383.5 190 L430.2 190 L181.5 438.6 L134.9 438.6 Z"/>
-    <path d="M48.9 190 L430.2 190 L411.3 208.9 L30 208.9 Z"/>
-    <path d="M100.7 303.1 L482 303.1 L463.1 322 L81.8 322 Z"/>
+    <path d="M347.7 31.2 L405.1 31.2 L99 337.2 L41.6 337.2 Z"/>
+    <path d="M413 174.8 L470.4 174.8 L164.3 480.8 L106.9 480.8 Z"/>
+    <path d="M53.2 174.8 L470.4 174.8 L447.2 198 L30 198 Z"/>
+    <path d="M64.8 314 L482 314 L458.8 337.2 L41.6 337.2 Z"/>
   </g>
 </svg>

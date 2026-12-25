@@ -1598,14 +1598,14 @@
     homage: {
       title: "设计美学 · GDPUDev 双斜杠标",
       en: "TACTICAL AESTHETICS // DOUBLE SLASH MARK",
-      desc: "品牌标志由两条 45° 平行粗斜杠与上下两条细横杠构成：斜杠线宽 28、横杠线宽 16，粗细节奏分明；斜杠两端水平平切、横杠两端沿 45° 斜切，像被同一把刀削过。四条笔画各带一条等长尾巴（L=140，沿笔画轴向、从被穿过笔画的外沿量起）——左斜杠向上、上横杠向左、右斜杠向下、下横杠向右，另一端与外沿齐平；整体 180° 中心对称，通体初音绿单色（#39C5BB），整标由参数函数 buildMark() 一次算出，SVG 与点阵同源。",
+      desc: "品牌标志由两条 45° 平行粗斜杠与上下两条细横杠构成：斜杠线宽 28、横杠线宽 16，粗细节奏分明；斜杠两端水平平切、横杠两端沿 45° 斜切，像被同一把刀削过。四条笔画各带一条尾巴（沿笔画轴向、从被穿过笔画的外沿量起）——左斜杠向上、右斜杠向下各 L_V=140，上横杠向左、下横杠向右各 L_H=104（左右略短一截），另一端与外沿齐平；整体 180° 中心对称，通体初音绿单色（#39C5BB），整标由参数函数 buildMark() 一次算出，SVG 与点阵同源。",
       points: [
-        "四条尾巴等长：L=140，四个方向各伸出一截，长短完全一致",
-        "函数出图：buildMark(L, h, tb, k, ts) 一组参数算出全部四个四边形",
+        "尾巴分组定长：斜杠上下 L_V=140 · 横杠左右 L_H=104，左右略收一截",
+        "函数出图：buildMark(L_V, L_H, h, tb, k, ts) 一组参数算出全部四个四边形",
         "切角端头：斜杠平切、横杠 45° 斜切，齐平端与外沿共线",
         "初音绿单色 #39C5BB：页头 SVG 与关于页点阵同构"
       ],
-      tags: ["#双斜杠标", "#四尾等长", "#函数生成", "#初音绿"]
+      tags: ["#双斜杠标", "#函数生成", "#收放有度", "#初音绿"]
     }
   };
 
@@ -1714,20 +1714,21 @@
     const sprite = makeGlowSprite("240,255,253", "143,243,234", "57,197,187");
 
     // 标志几何由函数生成（与 scripts/build_logo.py 的 build_mark() 同构，坐标逐一对应）：
-    // 两条 45° 平行粗斜杠 + 上下两条水平细横杠；四条笔画各带一条等长尾巴 L，
-    // 沿各自笔画轴向、从被穿过笔画的外沿量起；另一端与该外沿齐平。整体 180° 中心对称。
+    // 两条 45° 平行粗斜杠 + 上下两条水平细横杠；四条笔画各带一条尾巴，
+    // 沿各自笔画轴向、从被穿过笔画的外沿量起：斜杠尾巴 L_V=140（上/下）、横杠尾巴 L_H=104（左/右，略短）；
+    // 另一端与该外沿齐平。整体 180° 中心对称。
     function buildMark() {
-      const cx = 256, cy = 256, h = 48, tb = 16, k = 72, ts = 28, L = 140, FIT = 452;
+      const cx = 256, cy = 256, h = 48, tb = 16, k = 72, ts = 28, L_V = 140, L_H = 104, FIT = 452;
       const e = ts / Math.SQRT2;
       const yT = cy - h - tb / 2, yB = cy + h + tb / 2;        // 上/下横杠外沿
       const sA = cx + cy - k, sB = cx + cy + k;                 // 左/右斜杠中心线 x+y
       const sLoA = sA - e, sHiA = sA + e, sLoB = sB - e, sHiB = sB + e;
-      const d = L / Math.SQRT2;                                 // 斜杠尾巴竖直投影
+      const d = L_V / Math.SQRT2;                              // 斜杠尾巴竖直投影
       const slashA = [[sLoA - (yT - d), yT - d], [sHiA - (yT - d), yT - d], [sHiA - yB, yB], [sLoA - yB, yB]];
       const slashB = [[sLoB - yT, yT], [sHiB - yT, yT], [sHiB - (yB + d), yB + d], [sLoB - (yB + d), yB + d]];
       const bar = (y0, cL, cR) => [[cL - y0, y0], [cR - y0, y0], [cR - (y0 + tb), y0 + tb], [cL - (y0 + tb), y0 + tb]];
-      const barTop = bar(yT, sLoA - L, sHiB);
-      const barBot = bar(yB - tb, sLoA, sHiB + L);
+      const barTop = bar(yT, sLoA - L_H, sHiB);
+      const barBot = bar(yB - tb, sLoA, sHiB + L_H);
       const yt = cy - h, yb = cy + h;
       const core = [[sA - yt, yt], [sB - yt, yt], [sB - yb, yb], [sA - yb, yb]];
       const raw = [slashA, slashB, barTop, barBot];
@@ -2429,7 +2430,7 @@
           
           <div class="about-right-canvas-wrap">
             <canvas id="arknightsDotMatrixCanvas"></canvas>
-            <div class="dot-matrix-hint">DOT-MATRIX // DOUBLE SLASH MARK · 4 EQUAL TAILS · CLICK TO BURST</div>
+            <div class="dot-matrix-hint">DOT-MATRIX // DOUBLE SLASH MARK · L_V 140 / L_H 104 · CLICK TO BURST</div>
           </div>
         </div>
       `;
