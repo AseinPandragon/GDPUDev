@@ -1,363 +1,372 @@
 window.DAILY_NEWS_DATA = {
   "meta": {
-    "date": "2026-12-26",
-    "weekday": "星期六",
+    "date": "2026-12-27",
+    "weekday": "星期日",
     "title": "GDPU Dev・每日技术情报",
     "subtitle": "个人学习观察与评述・附参考来源外部链接",
-    "updateTime": "2026-12-26 07:00",
+    "updateTime": "2026-12-27 07:00",
     "editor": "GDPUDev 技术中枢 & CodeBuddy",
     "highlights": [
-      "Steam Replay 2026：新作只占 10% 游玩时长，两年降 33%，往年作品吃掉 88%、2018 年前老游戏占 46%",
-      "TapTap 制造 11 个月催生 2.2 万款 AI 游戏；腾讯领投土耳其厂 Garawell，FTC 向《堡垒之夜》玩家再退超 4800 万美元",
-      "Cygames 五款游戏因托管商遭入侵停服半月，迁 AWS 后《碧蓝幻想》《赛马娘》陆续复服",
-      "Godot 4.9 dev 1 默认开启独立渲染线程；Unreal Fest 教程拆解《堡垒之夜》Shader 削减 68%；NoExcuse-FG 把 6 倍帧生成带到 RX 6800",
-      "商汤开源 SenseNova-Decision-4B 面向 NPC 单次前向决策；3DGameAgentBench 显示 47.2% 通过终检的构建破坏了早期需求",
-      "米哈游《雨之城》定名并放出纱雪 Vlog；Defold × GameMaker Jam 与完美世界/搜狐畅游/波克 27 届校招同步开放"
+      "Bulkhead CEO 谈脱离腾讯独立：做现实尺度的梦，只对玩家负责；GTA 6 发售三周仍占玩家 55% 时长",
+      "50 万条 Steam 评论研究：生成式 AI 游戏好评率比 PCG 低约 18 个百分点；Unity China 发布 TJ Codely 与 TJGenerators",
+      "2026 年 Steam 新游约十分之一带 Incremental 标签（3543 款，去年 2.7 倍）；Cygames《影之诗》要求选手直播手部防 AI 作弊",
+      "Yotsuba Shader 用 C# 编译多引擎着色器；Unity 6.7 LTS URP 加入 Surface Cache GI；UE 5.9 实验性浏览器导出",
+      "Kiln、Agent Sprite Forge、OpenGame 等智能体向开源工具集中出现；Ajian-Motion 与 HD-2D World Builder 补上动画与关卡管线",
+      "GGJ 2027 天津/沈阳站与广州乐牛、无端科技 27 届客户端/引擎岗集中开放，12 月 30—31 日截止"
     ],
-    "engineStatus": [
-      {
-        "name": "Unreal Engine",
-        "type": "引擎",
-        "status": "5.9 稳定版持续演进，Fortnite 着色器削减 68% 教程落地",
-        "badge": "v5.9",
-        "color": "#2563eb"
-      },
-      {
-        "name": "Unity",
-        "type": "引擎",
-        "status": "官方性能系列更新项目配置与高端图形指南，6.7 LTS 为主推版本",
-        "badge": "v6.7 LTS",
-        "color": "#0891b2"
-      },
-      {
-        "name": "Godot",
-        "type": "引擎",
-        "status": "4.8 发布一周多即推进 4.9 dev 1，独立渲染线程默认开启",
-        "badge": "v4.9 dev 1",
-        "color": "#7c3aed"
-      },
-      {
-        "name": "AI 工具",
-        "type": "工具链",
-        "status": "Kimi K3.2 Flash、Hy4.1 flash 与 SenseNova-Decision-4B 并进，本地推理与回归评测同步受关注",
-        "badge": "HOT",
-        "color": "#059669"
-      }
-    ]
+    "engineStatus": "Unity 6.7 LTS / Unity 7 Beta · Unreal 5.9 · Godot 4.9 dev · Three.js r188"
   },
   "hero": {
-    "id": "hero-steam-replay-2026",
+    "id": "hero-bulkhead-independent",
     "category": "industry",
     "categoryName": "行业热点",
     "tag": "行业热点",
-    "title": "Steam Replay 2026：玩家只有 10% 时间给新作，两年下降 33%，老游戏吃掉 88% 时长",
-    "summary": "GameLook 12 月 24 日拆解 Steam 2026 年度回顾数据：2026 年发售新作只拿到玩家总时长的 10%，2025 年为 14%、2024 年为 15%；往年作品合计占 88%，其中 2018 年及以前的老游戏占 46%，比 2024 年的 37% 上涨 24.1%。玩家一年中位只玩 4 款游戏，三年未变。新作供给越密，注意力越集中在少数长青产品上。",
-    "image": "https://www.gdpudev.cn/gamedev/assets/news/2026-12-26-hero-steam-replay.jpg",
-    "source": "GameLook",
-    "date": "2026-12-24",
-    "url": "http://www.gamelook.com.cn/2026/12/609494/",
+    "title": "《Wardogs》工作室 Bulkhead CEO 谈脱离腾讯独立：可以「做现实尺度的梦」，只对玩家负责",
+    "summary": "GamesIndustry.biz 12 月 26 日刊发对 Bulkhead CEO Joe Brammer 的年度回顾专访。该工作室凭《Wardogs》离开腾讯体系独立后，把产品目标收窄到可持续交付与玩家口碑，Brammer 直言「不必去撬动别人的指标，我们的评判者、所有者和投资人都是玩家」。独立带来的约束反而帮团队避开了与 3A 正面拼规模的军备竞赛。",
+    "image": "https://assetsio.gnwcdn.com/Wardogs-screenshot-(4).jpg?width=1200&height=630&fit=crop&enable=upscale",
+    "source": "GamesIndustry.biz",
+    "date": "2026-12-26",
+    "url": "https://www.gamesindustry.biz/joe-brammer-ceo-of-wardogs-studio-bulkhead-on-going-independent-from-tencent-best-of-2026",
     "readTime": 7,
-    "hotScore": 98,
+    "hotScore": 99,
     "tags": [
-      "Steam Replay",
-      "玩家时长",
-      "长青游戏",
-      "新游供给"
+      "Bulkhead",
+      "Wardogs",
+      "独立工作室",
+      "产品定位"
     ],
     "content": [
       {
         "title": "事实要点",
         "type": "list",
         "items": [
-          "Steam 2026 Replay 显示，2026 年新作占玩家总游玩时长 10%，较 2025 年 14%、2024 年 15% 连续下滑，相比 2024 年降幅超过三分之一",
-          "往年作品合计占 88%（2024/2025 年为 84%）；2018 年及以前的老游戏占 46%，比 2024 年的 37% 增长 24.1%，1—7 年次新游戏占比从 47% 降至 42%",
-          "Steam 玩家年度游玩游戏数中位数为 4 款，三年没有变化；平均解锁成就 10 项，低于 2025 年"
+          "GamesIndustry.biz 12 月 26 日把这篇 3 月发布的专访列入「2026 年最佳特稿」，Bulkhead 是《Wardogs》的开发工作室",
+          "Joe Brammer 表示脱离腾讯后团队可以「做现实尺度的梦」，不必承担母公司层面的规模指标，所有者与投资人变成玩家本身",
+          "团队公开预期首日玩家账号快速起量后自然回落，不追求成为 Steam 最大作品，而是稳定迭代与持续积累"
         ]
       },
       {
         "title": "学习观察",
         "type": "text",
-        "text": "供给量与消费时长正在脱钩。对中小团队来说，把全部筹码压在首发曝光上风险越来越高：玩家一年只给四款游戏留位置，留存、社区与长线更新才是进入这四款名单的前提；数据也解释了为什么老产品改版、跨年活动仍值得持续投入。"
+        "text": "脱离大厂并不自动换来成功，但把「谁是我们的评判者」写清楚，能直接决定功能取舍与内容节奏。中小团队尤其值得借鉴这种把预期衰减写进发行计划的诚实：定位收窄之后，留存设计与长线更新才有可执行的尺子。"
       }
     ]
   },
   "items": [
     {
-      "id": "in-taptap-ai-22k",
+      "id": "in-incremental-10pct",
       "category": "industry",
       "subcategory": "行业观察",
-      "title": "TapTap 制造 11 个月产出 2.2 万款 AI 游戏，赵天一：数百款收入破万元",
-      "summary": "GameLook 12 月 25 日报道，心动 TapTap 制造产品负责人赵天一在 2026 年中国游戏产业年会研发创新论坛披露，该平台 11 个月催生 2.2 万款 AI 开发的新游戏，其中数百款收入破万元。工具层补齐的同时，零分成社区与厂商信用体系被用来打通分发。AI 把「做出来」的门槛压低后，竞争焦点转到了「被谁看见、靠什么留住」。",
-      "source": "GameLook",
-      "date": "2026-12-25",
-      "url": "http://www.gamelook.com.cn/2026/12/609630/",
-      "image": "https://www.gdpudev.cn/gamedev/assets/news/2026-12-26-in-taptap.jpg",
-      "badge": "产业年会",
-      "badgeType": "business",
+      "title": "2026 年 Steam 新游约十分之一带 Incremental 标签，数量是去年 2.7 倍",
+      "summary": "Cinevva 12 月 26 日援引 Automaton 统计称，今年 Steam 发行游戏中带 Incremental 标签的有 3543 款，为去年 2.7 倍；Cinevva 同日自行商店搜索得到 3278 款。Valve 在 5 月把该标签由 Clicker 改名，且玩家与开发者都能添加。标签膨胀既反映放置/增量玩法回潮，也让「玩家自建标签」的口径需要谨慎解读。",
+      "source": "Cinevva",
+      "date": "2026-12-26",
+      "url": "https://app.cinevva.com/news/2026-12-26-steam-incremental-tag-one-in-ten",
+      "image": "https://api.cinevva.com/content/media/aa6ec9cc-05a5-43f4-91fd-07a5f74df0a1.jpg",
+      "badge": "数据观察",
+      "badgeType": "data",
       "readTime": 6,
-      "hotScore": 95,
+      "hotScore": 94,
       "tags": [
-        "TapTap 制造",
-        "AI 游戏",
-        "零分成",
-        "内容分发"
+        "Steam",
+        "Incremental 标签",
+        "放置游戏",
+        "商店分类"
       ],
       "content": [
         {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "2026 年中国游戏产业年会「智创游戏，协同提质」论坛上，赵天一以《想到就能做到——TapTap 制造的产品、工具与作品》为题披露数据",
-            "TapTap 制造上线 11 个月催生 2.2 万款 AI 开发的新游戏，数百款收入突破万元",
-            "平台在工具层补齐 AI 研发能力，并依托零分成社区与厂商信用体系连接生产端和消费端"
+            "Automaton 统计 2026 年 Steam 发行中带 Incremental 标签的游戏共 3543 款，是去年的 2.7 倍",
+            "Cinevva 12 月 26 日自行通过 Steam 商店搜索统计到 3278 款，两种口径存在差异",
+            "Valve 于 2026 年 5 月把 Clicker 标签改名为 Incremental，玩家和开发者都可给游戏添加该标签"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "当代码与素材不再稀缺，筛选和信任机制就成了新瓶颈。做 AI 游戏工具或平台，只堆生成能力很快会同质化；能否把真实玩家反馈、结算规则与作者信用沉淀下来，才是长期壁垒。"
+          "text": "同一标签出现 3543 与 3278 两个数字，说明带玩家可编辑属性的标签并不等同于严格分类。做选题或竞品盘点时，最好把平台标签当作线索而非事实基线，再用发行日期与商店页交叉核对。"
         }
       ]
     },
     {
-      "id": "in-garawell-tencent",
+      "id": "in-shadowverse-anticheat",
       "category": "industry",
-      "subcategory": "资本动态",
-      "title": "腾讯领投土耳其手游厂 Garawell 少数股权，Laton Ventures 跟投",
-      "summary": "Mobidictum 12 月 25 日消息，伊斯坦布尔手游工作室 Garawell Games 宣布完成由腾讯领投、Laton Ventures 参与的少数股权投资。该工作室成立于 2017 年，代表作包括《Loop Sort》《Bridge Race》。休闲赛道现金流稳定但获客昂贵，大厂用少数股权绑定成熟买量与产品团队，比自建从零起步更划算。",
-      "source": "Mobidictum",
-      "date": "2026-12-25",
-      "url": "https://mobidictum.com/garawell-games-investment-tencent-laton-ventures/",
-      "image": "https://mobidictum.com/wp-content/uploads/2026/12/Site-Coverlari-1.png",
-      "badge": "投融资",
-      "badgeType": "business",
-      "readTime": 4,
-      "hotScore": 84,
-      "tags": [
-        "腾讯投资",
-        "Garawell",
-        "休闲手游",
-        "出海"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "Garawell Games 由 Nebih Başaran 于 2017 年在伊斯坦布尔创立，代表作有《Loop Sort》《Bridge Race》",
-            "本轮为少数股权投资，由腾讯领投，Laton Ventures 参与，金额未披露",
-            "交易重点在保持工作室独立运营的同时获得发行与资源支持"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "少数股权投资正在替代整建制收购，成为大厂补全球化产品矩阵的常用手法。对中小团队而言，保留创作控制权与拿到渠道资源并非二选一，但条款里对后续融资与 IP 归属的约束值得逐条核对。"
-        }
-      ]
-    },
-    {
-      "id": "in-fortnite-refund",
-      "category": "industry",
-      "subcategory": "合规与监管",
-      "title": "FTC 向《堡垒之夜》美国玩家再发超 4800 万美元退款，源于 2022 年 COPPA 和解",
-      "summary": "PC Gamer 12 月 24 日报道，美国联邦贸易委员会已向《堡垒之夜》玩家发放超过 4800 万美元退款，这是 Epic 与 FTC 2022 年和解协议的最新一轮赔付，涉及 COPPA 违规与「暗黑模式」诱导消费。玩家晒出的单笔退款从约 10 美元到 200 多美元不等。内购合规的账，往往要在数年后一次性结清。",
-      "source": "PC Gamer",
-      "date": "2026-12-24",
-      "url": "https://www.pcgamer.com/games/battle-royale/fortnite-players-get-another-usd48-million-in-refunds-from-the-us-government/",
-      "image": "https://cdn.mos.cms.futurecdn.net/wovx5y8i2dkyKRYRYwnggZ-1920-80.jpg",
-      "badge": "监管",
-      "badgeType": "business",
-      "readTime": 5,
-      "hotScore": 90,
-      "tags": [
-        "FTC",
-        "COPPA",
-        "Epic Games",
-        "退款"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "FTC 本轮向美国《堡垒之夜》玩家支付超过 4800 万美元，reddit 上玩家晒出的金额约 10 至 200 多美元",
-            "款项来自 Epic 与 FTC 于 2022 年达成的和解，指其诱导非自愿内购、允许儿童未经家长同意刷卡并冻结争议账户",
-            "备注信息明确标注赔付来源为 FTC 与 Epic 的和解协议"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "面向未成年人的付费链路与争议处理，值得在项目早期就按最严口径设计：一键退款入口、家长确认、扣费说明与申诉通道缺一项，都可能在几年后变成整笔流水级别的负债。"
-        }
-      ]
-    },
-    {
-      "id": "in-cy-cygames",
-      "category": "industry",
-      "subcategory": "事故复盘",
-      "title": "Cygames 停服半月后恢复两款主力：《碧蓝幻想》停 14 天、《赛马娘》停 16 天",
-      "summary": "GameLook 12 月 24 日报道，因日本托管商 NHN 管理服务器 12 月 6 日遭未授权访问，Cygames 五款游戏紧急维护；12 月 10 日公司决定整体迁移 AWS。12 月 21 日《碧蓝幻想》停服约 14 天后复服，23 日《赛马娘》日服停服约 16 天后复服，另两款仍未定档。补偿合计约 14700 宝晶石加回归交换券。托管单一依赖的代价，是按天计算的。",
+      "subcategory": "电竞与合规",
+      "title": "Cygames《影之诗》防 AI 作弊，要求选手直播身体与手部操作",
+      "summary": "GameLook 12 月 25 日报道，Cygames 为防范线上赛事中的 AI 代打，在《影之诗》比赛里要求选手开启能拍到身体和手部的直播画面。把「可验证的人类操作」搬进竞技规则，说明反作弊已经从 detecting 软件转向验证操作主体本身。",
       "source": "GameLook",
-      "date": "2026-12-24",
-      "url": "http://www.gamelook.com.cn/2026/12/609481/",
-      "image": "https://www.gdpudev.cn/gamedev/assets/news/2026-12-26-in-cy-cygames.jpg",
-      "badge": "停服迁移",
-      "badgeType": "business",
-      "readTime": 7,
-      "hotScore": 92,
+      "date": "2026-12-25",
+      "url": "http://www.gamelook.com.cn/2026/12/609617/",
+      "image": "",
+      "badge": "赛事治理",
+      "badgeType": "event",
+      "readTime": 5,
+      "hotScore": 91,
       "tags": [
         "Cygames",
-        "AWS 迁移",
-        "账号安全",
-        "运营事故"
+        "影之诗",
+        "AI 作弊",
+        "线上电竞"
       ],
       "content": [
         {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "NHN 管理服务器 12 月 6 日傍晚遭未授权访问，12 月 7 日 Cygames 五款游戏进入紧急维护，12 月 8 日确认存在另一条入侵路径",
-            "12 月 10 日 Cygames 宣布五款产品整体迁移 AWS；12 月 21 日《碧蓝幻想》复服，23 日《赛马娘》日服复服",
-            "《碧蓝幻想》向全用户发放 1 万个宝晶石等补偿，叠加活动补偿合计约 14700 石与一张回归交换券；《神击的巴哈姆特》复服时间未定"
+            "GameLook 12 月 25 日报道 Cygames 针对线上电竞中的 AI 作弊风险升级核验",
+            "赛事要求参赛选手直播包含身体与手部的操作画面，以证明对局由本人实时完成",
+            "报道以「AI 摧毁线上电竞？」设问，讨论生成式 AI 对竞技公平性的冲击"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "把登录、支付和数据存进同一家托管商，等于把可用性绑在一个故障域上。备份演练、跨区切换与入侵路径隔离不能只写在灾备文档里，得在平时就跑通真实恢复链路，否则一次事故就是十几天收入和口碑的硬损失。"
+          "text": "当模型能替人打完一整局，传统的进程检测越来越被动。把过程可见性做成赛制一部分会增加选手负担，却是线上竞技重建信任成本最低的一步。"
         }
       ]
     },
     {
-      "id": "in-streamer-megabonk",
+      "id": "in-tianmei-community",
       "category": "industry",
-      "subcategory": "创作与发行",
-      "title": "370 万订阅主播隐姓埋名四年做《Megabonk》，卖 400 万套后才揭晓身份",
-      "summary": "GameLook 12 月 24 日报道，YouTube 游戏开发博主 Dani 停更四年，未动用近 370 万订阅的老账号为新作引流，而是以全新身份做出 Steam 幸存者类肉鸽《Megabonk》，销量达到 400 万套；12 月 18 日他发布《I Secretly Made a Viral Game》揭秘。流量能买到第一波点击，买不到四年的产品打磨。",
+      "subcategory": "研发管理",
+      "title": "天美 J3 总经理姚远：每天花一小时逛社区，核心玩家要认真对待",
+      "summary": "GameLook 12 月 25 日披露天美 J3 总经理姚远谈及《三角洲行动》爆红后的研发方法，强调管理者每天固定一小时浏览玩家社区、认真对待核心玩家反馈。大团队把社区阅读制度化，比单次问卷更接近持续迭代的真实输入。",
       "source": "GameLook",
-      "date": "2026-12-24",
-      "url": "http://www.gamelook.com.cn/2026/12/609438/",
-      "image": "https://www.gdpudev.cn/gamedev/assets/news/2026-12-26-in-streamer.jpg",
-      "badge": "独立发行",
-      "badgeType": "business",
+      "date": "2026-12-25",
+      "url": "http://www.gamelook.com.cn/2026/12/609505/",
+      "image": "",
+      "badge": "团队方法",
+      "badgeType": "method",
+      "readTime": 5,
+      "hotScore": 87,
+      "tags": [
+        "天美 J3",
+        "三角洲行动",
+        "社区反馈",
+        "长线运营"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "GameLook 12 月 25 日刊出天美 J3 总经理姚远的访谈内容",
+            "姚远称自己每天花一小时逛玩家社区，并把核心玩家的意见当作重要输入",
+            "访谈围绕《三角洲行动》热度上升后的研发与运营节奏展开"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "「每天一小时」的价值不在信息量，而在把用户反馈变成固定日程，避免版本讨论时只听到内部口径。小团队同样可以固定一个时段看评论区与工单。"
+        }
+      ]
+    },
+    {
+      "id": "in-korea-tax-credit",
+      "category": "industry",
+      "subcategory": "政策扶持",
+      "title": "韩国向中小游戏公司提供开发费 10% 税收抵免",
+      "summary": "GameLook 12 月 16 日报道，韩国出台面向中小游戏公司的研发扶持政策，可享开发费用 10% 的税收抵免。现金流出直接的税费减免，对现金流紧张的中型团队比对头部厂商更有意义。",
+      "source": "GameLook",
+      "date": "2026-12-16",
+      "url": "http://www.gamelook.com.cn/2026/12/608766/",
+      "image": "",
+      "badge": "政策",
+      "badgeType": "policy",
+      "readTime": 5,
+      "hotScore": 83,
+      "tags": [
+        "韩国",
+        "税收抵免",
+        "中小厂商",
+        "研发成本"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "GameLook 报道韩国针对中小游戏公司推出开发费 10% 税收抵免",
+            "政策目标是降低本土中小团队的研发税负与现金流压力",
+            "与 EU 近期把国家援助规则覆盖到游戏业一道，形成区域政策层面的扶持信号"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "税费抵免不会替代产品力，但能延长试错窗口。对做出海或预算规划的开发团队，把目标市场的研发抵扣口径纳入财务模型，往往比临时找融资更稳。"
+        }
+      ]
+    },
+    {
+      "id": "in-steam-event-rules",
+      "category": "industry",
+      "subcategory": "平台规则",
+      "title": "Steam 拒收 2 月第三方 Demo 节，活动准入与商店曝光进一步绑定",
+      "summary": "Cinevva 12 月 19 日梳理 Valve 更新后的第三方活动规则：过去用于决定是否给予精选展示的标准，现在直接决定 Steam 是否托管活动，且获批活动若无商店可见性资格也拿不到流量。独立发行靠第三方节点引流的空间被明显压缩。",
+      "source": "Cinevva",
+      "date": "2026-12-19",
+      "url": "https://app.cinevva.com/news/2026-12-19-steam-third-party-event-rules",
+      "image": "https://api.cinevva.com/content/media/6a94bdff-3279-4b07-afa6-3baef87bc0b1.png",
+      "badge": "平台规则",
+      "badgeType": "policy",
       "readTime": 6,
       "hotScore": 89,
       "tags": [
-        "Megabonk",
-        "独立游戏",
-        "主播开发",
-        "匿名发布"
+        "Steam",
+        "Demo 节",
+        "第三方活动",
+        "发行"
       ],
       "content": [
         {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "Dani 主频道拥有近 370 万订阅，过去视频播放量常达千万级，2022 年起停更四年",
-            "他换用无人认识的开发者身份推出幸存者类肉鸽《Megabonk》，累计卖出约 400 万套",
-            "2026 年 12 月 18 日发布 40 分钟揭秘视频《I Secretly Made a Viral Game》公开身份"
+            "Valve 收紧第三方 Steam 活动托管规则，2 月 Demo 节被拒",
+            "原先决定精选曝光的规则现在用于判定活动能否在 Steam 举办",
+            "Crowbar 的 Demo Derby 将在没有 Steam 活动页的情况下继续举办"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "对比常见「主播带自家游戏」的打法，反向操作反而剥离了粉丝滤镜，让产品先接受陌生玩家的检验。这对内容创作者转开发者是个提醒：账号流量是放大器，也是偏见源，作品本身能否立住才是分水岭。"
+          "text": "把「能不能办」和「能不能被看见」合并审核，意味着发行计划不能再默认平台会免费给流量。提前准备自建落地页与社区触达，比临期改日程更能扛住规则变化。"
         }
       ]
     },
     {
-      "id": "in-grape-nominees",
+      "id": "in-hogwarts-refund",
       "category": "industry",
-      "subcategory": "国内厂商",
-      "title": "2026 金葡萄奖年度最佳提名六款：《终末地》《异环》《影之刃零》等入围",
-      "summary": "游戏葡萄 12 月 21 日公布 2026 金葡萄奖提名名单，年度最佳游戏入围《明日方舟：终末地》《洛克王国：世界》《异环》《王者万象棋》《星布谷地》《影之刃零》六款；评审团由超百位制作人、公司高管及美术、营销、声音专家组成，参评产品须为 2025 年 12 月 2 日至 2026 年 12 月 7 日上线的华人团队作品。密集上新把年度榜单的竞争推向近年最激烈的一档。",
-      "source": "游戏葡萄（ZAKER）",
-      "date": "2026-12-21",
-      "url": "https://app.myzaker.com/news/article.php?pk=6b292361b15ec02b4070ef7e",
+      "subcategory": "运营与善后",
+      "title": "《哈利波特：魔法觉醒》停服方案提供符合条件星石现金退款",
+      "summary": "GameLook 12 月 21 日前后分析网易《哈利波特：魔法觉醒》停运善后：游戏 2026 年 12 月 21 日 15 时停下载与充值、2027 年 3 月 3 日 15 时正式停服；2026 年 6 月 22 日至 12 月 21 日充值且关服时未消耗的收费星石可申请现金退款，官服与渠道服统一政策。虚拟资产退场处理的透明度正在成为口碑的一部分。",
+      "source": "GameLook",
+      "date": "2026-12-24",
+      "url": "http://www.gamelook.com.cn/2026/12/609141/",
       "image": "",
-      "badge": "年度提名",
-      "badgeType": "business",
-      "readTime": 5,
+      "badge": "停运观察",
+      "badgeType": "event",
+      "readTime": 6,
       "hotScore": 86,
       "tags": [
-        "金葡萄奖",
-        "国产游戏",
-        "年度榜单",
-        "行业评审"
+        "哈利波特：魔法觉醒",
+        "停服",
+        "现金退款",
+        "虚拟资产"
       ],
       "content": [
         {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "年度最佳游戏六款提名：《明日方舟：终末地》《洛克王国：世界》《异环》《王者万象棋》《星布谷地》《影之刃零》",
-            "产品范围为 2025 年 12 月 2 日至 2026 年 12 月 7 日正式上线运营、制作方为华人团队的作品",
-            "邀请超百位资深制作人、高管与美术/营销/声音专家组成评审团"
+            "授权协议到期，游戏于 2026 年 12 月 21 日 15 时停止下载与充值，2027 年 3 月 3 日 15 时正式停服",
+            "2026 年 6 月 22 日至 12 月 21 日充值且关服时未消耗的收费星石可申请现金退款，官服与渠道服统一",
+            "其余未消耗星石按等额折算为网易点数，并另开多款产品成长福利，且福利与点数兑换互不冲突"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "提名名单几乎覆盖了今年几条主要赛道：二游都市大世界、捉宠、自走棋与动作单机。对新项目来说，榜单不是终点而是品类格局的快照——同一年能挤进头部的产品越多，后来者越需要在细分机制或成本结构上找到明确差异。"
+          "text": "停服退费通常被视为成本，却也是长线运营的最后一轮信任结算。把渠道差异由厂商统一兜底，避免玩家在应用商店与官网之间来回跑，比公告措辞更有说服力。"
         }
       ]
     },
     {
-      "id": "in-tencent-invest",
+      "id": "in-gta6-55pct",
       "category": "industry",
-      "subcategory": "出海产品",
-      "title": "点点第四款休闲 SLG《Top Force》进 73 国 iOS 畅销 TOP100，三七转做 3D 消除",
-      "summary": "GameLook 12 月 25 日分析，世纪华通旗下点点互动继《Whiteout Survival》《Kingshot》后推出玩具兵人题材休闲化 SLG《Top Force》，2026 年 10 月上线后进入 73 个国家和地区 iOS 畅销榜 TOP100，位列 11 月出海手游第 19 名；三七互娱则在《Last Asylum: Plague》之外试水餐厅经营题材 3D 消除《Menu Match 3D》。买量大厂正用品类换增长的确定性。",
-      "source": "GameLook",
-      "date": "2026-12-25",
-      "url": "http://www.gamelook.com.cn/2026/12/609528/",
-      "image": "",
-      "badge": "出海观察",
-      "badgeType": "business",
-      "readTime": 6,
-      "hotScore": 85,
+      "subcategory": "市场数据",
+      "title": "发售三周后 GTA 6 仍占玩家总游戏时长 55%",
+      "summary": "GamesIndustry.biz 12 月 18 日援引新数据称，GTA 6 发售三周后仍占据玩家游戏时间的 55%。同级体量产品对年末档期的吸走效应，已经开始改变其他工作室的上线窗口选择。",
+      "source": "GamesIndustry.biz",
+      "date": "2026-12-18",
+      "url": "https://www.gamesindustry.biz/gta-6-still-accounts-for-55-of-players-gaming-time-three-weeks-after-launch-according-to-new-data",
+      "image": "https://assetsio.gnwcdn.com/gta-6-cal-hampton-jason-duval.jpg?width=1200&height=630&fit=crop&enable=upscale",
+      "badge": "市场数据",
+      "badgeType": "data",
+      "readTime": 5,
+      "hotScore": 88,
       "tags": [
-        "点点互动",
-        "三七互娱",
-        "休闲 SLG",
-        "买量"
+        "GTA 6",
+        "玩家时长",
+        "档期",
+        "市场集中度"
       ],
       "content": [
         {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "点点《Top Force》以玩具兵人为题材，10 月上线后进入 73 个国家和地区 iOS 畅销榜 TOP100，11 月出海手游排名第 19",
-            "三七互娱今年海外月流水破亿的 SLG 新作为《Last Asylum: Plague》，另推出餐厅经营题材 3D 消除《Menu Match 3D》",
-            "两家均以买量见长，2026 年 SLG 获客成本上升促使产品向新题材和相邻品类扩展"
+            "GamesIndustry.biz 12 月 18 日报道，发售三周后 GTA 6 仍占玩家总游戏时间的 55%",
+            "同期多项统计显示主机端其他游戏活跃度明显下滑",
+            "报道把该数据用于解释年末档期的注意力集中度"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "成熟品类的方法论可以复用，但题材红利会很快被复制。把买量模型切换到 3D 消除这类更轻的循环时，真正要重算的是 LTV 曲线与素材迭代速度，而不是照搬 SLG 的投放节奏。"
+          "text": "超级大作的时间占用会外溢到所有同期新品。中小团队与其硬碰硬抢首发周曝光，不如把测试、评测与折扣节点错开到注意力回落的窗口。"
         }
       ]
     },
     {
-      "id": "ga-paralives",
+      "id": "ga-world-without-time",
       "category": "games",
-      "subcategory": "生活模拟",
-      "title": "《Paralives》被 PC Gamer 称为多年最打动人的生活模拟，给品类带来新希望",
-      "summary": "PC Gamer 12 月 25 日刊发体验长文，称《Paralives》是编辑多年来第一款真正投入感情的生活模拟作品，其温度与细节让长期由单一产品主导的品类重新出现竞争活力。生活模拟的核心不在系统堆叠，而在玩家愿不愿意把角色当成「自己家的人」来经营。",
-      "source": "PC Gamer",
+      "subcategory": "新游速览",
+      "title": "《World without Time》12 月 25 日上线 Steam：第三人称废墟冒险",
+      "summary": "Steam 商店页显示，第三人称氛围冒险游戏《World without Time》（appid 4219000）于 2026 年 12 月 25 日发售，标为 Action/Adventure/RPG/Simulation 并支持完整手柄。年末档期里，氛围叙事类作品继续用小体量切口争夺停留时间。",
+      "source": "Steam",
       "date": "2026-12-25",
-      "url": "https://www.pcgamer.com/games/life-sim/paralives-is-the-first-life-sim-ive-loved-in-a-long-time-and-feels-like-a-spark-of-hope-for-the-genre/",
-      "image": "https://cdn.mos.cms.futurecdn.net/MQA4eqc5GqrxhkqxKbWsca-1920-80.jpg",
-      "badge": "品类观察",
-      "badgeType": "review",
-      "readTime": 5,
-      "hotScore": 84,
+      "url": "https://store.steampowered.com/app/4219000/World_without_Time/",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4219000/21d0e02edf5d3efd85003a773c59e93b8104e1c8/header.jpg?t=1798206056",
+      "badge": "新游",
+      "badgeType": "new",
+      "readTime": 4,
+      "hotScore": 82,
       "tags": [
-        "Paralives",
-        "生活模拟",
+        "World without Time",
+        "Steam",
+        "第三人称冒险",
+        "手柄支持"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "Steam appdetails 显示 appid 4219000 对应《World without Time》，发行日期 25 Dec, 2026",
+            "商店标签为 Action、Adventure、RPG、Simulation，支持完整手柄",
+            "简介描述为设定在过去与未来之间被冻结的废墟世界中的第三人称氛围冒险"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "「氛围 + 废墟」是独立团队最容易用有限美术资源建立辨识度的方向之一，但能否撑住流程长度仍取决于关卡节奏与交互密度。"
+        }
+      ]
+    },
+    {
+      "id": "ga-lumi-cat",
+      "category": "games",
+      "subcategory": "新游速览",
+      "title": "《Lumi: A Cat in the Mist》12 月 25 日上线 Steam，猫咪题材轻冒险",
+      "summary": "Steam 商店页显示，《Lumi: A Cat in the Mist》（appid 5288740）于 2026 年 12 月 25 日发售，归类 Action/Adventure/Casual/Indie/Simulation，支持完整手柄并附带 DLC 条目。猫主角与低压力节奏的组合，是年末休闲档常见的低门槛切法。",
+      "source": "Steam",
+      "date": "2026-12-25",
+      "url": "https://store.steampowered.com/app/5288740/Lumi_A_Cat_in_the_Mist/",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5288740/d3a7bf672debb52966702a773d1bafe830567f5b/header.jpg?t=1798221888",
+      "badge": "新游",
+      "badgeType": "new",
+      "readTime": 4,
+      "hotScore": 81,
+      "tags": [
+        "Lumi: A Cat in the Mist",
+        "Steam",
+        "休闲冒险",
         "独立游戏"
       ],
       "content": [
@@ -365,733 +374,221 @@ window.DAILY_NEWS_DATA = {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "PC Gamer 12 月 25 日发布《Paralives》体验评论，副标题称其为「多年来第一款让我爱上的生活模拟」",
-            "文章把作品的温度与魅力视作生活模拟品类久违的新火花",
-            "评论发布于 2026 年末，与年度盘点同期"
+            "Steam appdetails 显示 appid 5288740 对应《Lumi: A Cat in the Mist》，发行日期 25 Dec, 2026",
+            "标签为 Action、Adventure、Casual、Indie、Simulation，支持完整手柄",
+            "商店页列出 DLC 条目 5729700"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "长线模拟类产品的护城河往往不是内容量，而是日常动作的反馈质感与空间可塑性。小团队想切入被大作占满的品类，从「居住感」这类具体体验做深，比铺系统清单更容易被玩家记住。"
+          "text": "猫咪题材自带传播友好度，但同类作品密集，首屏镜头语言与手感反馈必须在一分钟内说清差异，否则很难从年末新品列表里被点开。"
         }
       ]
     },
     {
-      "id": "ga-poe2",
+      "id": "ga-rite-of-quellath",
       "category": "games",
-      "subcategory": "ARPG 评测",
-      "title": "《流放之路 2》PC Gamer 评 95 分：12 月 11 日发售后重定义动作 RPG 战斗手感",
-      "summary": "PC Gamer 12 月 24 日给出《流放之路 2》95 分评价，称其以有分量的类魂战斗、美术表现和大量构筑路线重定义了动作 RPG；游戏由 Grinding Gear Games 开发发行，12 月 11 日推出、免费游玩，评测平台为 RTX 5090 与 i9-12900K，并获 Steam Deck 认证。编辑在已有 900 小时游玩时间后仍给出高分，说明重玩价值扛得住检验。",
-      "source": "PC Gamer",
-      "date": "2026-12-24",
-      "url": "https://www.pcgamer.com/games/rpg/path-of-exile-2-review/",
-      "image": "https://cdn.mos.cms.futurecdn.net/HqAr77E6M2ejBJHk72NEeg-1920-80.jpg",
-      "badge": "95 分",
-      "badgeType": "review",
-      "readTime": 7,
-      "hotScore": 91,
-      "tags": [
-        "Path of Exile 2",
-        "ARPG",
-        "战斗手感",
-        "构筑深度"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "发售日 2026 年 12 月 11 日，免费游玩，开发与发行均为 Grinding Gear Games，评测得分 95",
-            "评测硬件为 RTX 5090、Intel Core i9 12900K、32GB RAM，并标注 Steam Deck Verified",
-            "评语称其以厚重战斗、美术与海量创意杀怪构筑「重新定义动作 RPG」"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "把战斗权重做重、把构筑自由度做宽，是刷宝品类少数还能拉开代差的方向。对系统策划来说，900 小时后仍有新组合可试，比首周内容量更能说明数值与技能树的骨架是否立得住。"
-        }
-      ]
-    },
-    {
-      "id": "ga-mortal-shell",
-      "category": "games",
-      "subcategory": "年度评选",
-      "title": "RPS 经 70 票选出《Mortal Shell 2》为 2026 年度最佳 PC 游戏",
-      "summary": "Rock Paper Shotgun 12 月 24 日公布年度读者与编辑投票结果，《Mortal Shell 2》从数十款候选、70 轮投票中胜出，被评为本年度最喜爱的 PC 游戏。高难度动作 RPG 在年末拿下媒体年度榜首，说明「硬核」并非小众自嗨。",
-      "source": "Rock Paper Shotgun",
-      "date": "2026-12-24",
-      "url": "https://www.rockpapershotgun.com/mortal-shell-2-is-a-crushing-action-rpg-triumph-and-our-favourite-game-of-2026",
-      "image": "https://assetsio.gnwcdn.com/Mortal-Shell-2-Advent-Calendar-2026.jpg?width=1200&height=630&fit=crop&enable=upscale&auto=webp",
-      "badge": "年度最佳",
-      "badgeType": "review",
-      "readTime": 4,
-      "hotScore": 87,
-      "tags": [
-        "Mortal Shell 2",
-        "年度游戏",
-        "动作 RPG"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "RPS Advent Calendar 2026 于 12 月 24 日揭晓总投票结果，《Mortal Shell 2》成为年度最爱 PC 游戏",
-            "评选历经 70 次投票、数十个候选，历时约两个月",
-            "发行方为 Playstack"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "高门槛动作游戏能拿到年度票选第一，靠的是手感、关卡与失败成本之间反复校准后的Balance。把难度做成「想再试一次」而不是「劝退」，是这类项目最值得拆解的设计资产。"
-        }
-      ]
-    },
-    {
-      "id": "ga-rain-city",
-      "category": "games",
-      "subcategory": "国产新游",
-      "title": "米哈游 UE5 都市开放世界《Varsapura》定名《雨之城》，公布角色「纱雪」Vlog",
-      "summary": "GameLook 12 月 24 日报道，米哈游 UE5 都市开放世界新作《Varsapura》中文名正式定为《雨之城》，国内各平台官方账号已完成更名，并放出角色纱雪的 Vlog「纱雪的一天」。这是去年 11 月首曝 30 分钟实机后时隔一年首次新动作，中文名落定也意味着版号进程可能临近。",
-      "source": "GameLook",
-      "date": "2026-12-24",
-      "url": "http://www.gamelook.com.cn/2026/12/609400/",
-      "image": "https://www.gdpudev.cn/gamedev/assets/news/2026-12-26-ga-rain-city.jpg",
-      "badge": "新作定名",
-      "badgeType": "game",
-      "readTime": 6,
-      "hotScore": 93,
-      "tags": [
-        "米哈游",
-        "雨之城",
-        "UE5",
-        "都市开放世界"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "12 月 23 日中午，米哈游《Varsapura》中文名确定为《雨之城》，国内社交平台官方账号同步更名",
-            "同步发布角色纱雪的 Vlog 视频，纱雪在去年实机演示中是主角进入控制局后认识的第一位巡警",
-            "距去年 11 月首曝并放出 30 分钟实机演示约一年，实机中展示以亚洲城市为蓝本的开放世界与「里世界」段落"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "都市开放世界最难的从来不是把楼盖高，而是让街道密度、室内动线和 NPC 日常同时经得起自由视角审视。中文名与角色物料先行，通常意味着测试节奏正在靠近，技术侧值得盯紧 UE5 在大城市流式加载上的表现。"
-        }
-      ]
-    },
-    {
-      "id": "ga-fable4",
-      "category": "games",
-      "subcategory": "玩法设计",
-      "title": "《Fable 4》开发者为「只想搞破坏」的玩家留空间：这本来就很好笑",
-      "summary": "PC Gamer 12 月 24 日报道，Playground Games 开发者谈《Fable 4》为何主动支持破坏型玩法，称「这本身就有趣」，并比喻像把《模拟人生》泳池的台阶抽走。游戏将于明年 2 月推出，整体是一次重启。给玩家留自我捣乱的余地，往往比写死正确玩法更能造出传播故事。",
-      "source": "PC Gamer",
-      "date": "2026-12-24",
-      "url": "https://www.pcgamer.com/games/rpg/fable-4-devs-support-players-who-just-want-to-break-shit-because-its-inherently-funny-its-like-taking-away-the-swimming-pool-steps-from-your-sims/",
-      "image": "https://cdn.mos.cms.futurecdn.net/YSjyPZL7dv2CCF7otEJNSQ-2328-80.jpg",
-      "badge": "设计访谈",
-      "badgeType": "game",
-      "readTime": 4,
-      "hotScore": 82,
-      "tags": [
-        "Fable 4",
-        "Playground Games",
-        "涌现玩法"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "Playground Games 开发者表示支持「只想搞破坏」的玩家，理由是「这本身就有趣」",
-            "原文比喻为「像把《模拟人生》泳池台阶拿走」",
-            "报道提到《Fable 4》预计 2027 年 2 月推出，整体为一次重启"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "允许破坏意味着物理、AI 反应与任务容错都要能承接计划外的输入。把「玩家瞎玩」纳入验收用例，比事后打补丁更能保住沙盒的荒诞感。"
-        }
-      ]
-    },
-    {
-      "id": "ga-kotor",
-      "category": "games",
-      "subcategory": "项目复活",
-      "title": "Saber CEO 解释《旧共和国武士》重制搁置五年：原团队「项目太大扛不住」",
-      "summary": "PC Gamer 12 月 24 日报道，Saber Interactive CEO 谈到《星球大战：旧共和国武士》重制版为何沉寂五年才重新露面，称项目规模超出最初开发团队的承载能力；在 TGA 放出新预告后，这款经典 RPG 重制似乎终于进入可见阶段。大体量复刻最易翻车的不是技术，而是范围控制。",
-      "source": "PC Gamer",
-      "date": "2026-12-24",
-      "url": "https://www.pcgamer.com/games/rpg/knights-of-the-old-republic-remake-took-5-years-to-resurface-because-it-was-too-big-for-its-original-devs-saber-ceo-says/",
-      "image": "https://cdn.mos.cms.futurecdn.net/Z93UNS42UNRNDFyW7T7DAN-1920-80.jpg",
-      "badge": "项目复盘",
-      "badgeType": "game",
-      "readTime": 5,
-      "hotScore": 86,
-      "tags": [
-        "KOTOR Remake",
-        "Saber Interactive",
-        "项目范围"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "Saber Interactive CEO 表示，重制版五年后才重新推进，原因是项目对最初开发团队而言「太大」",
-            "TGA 2026 新预告放出后，项目重新回到公众视野",
-            "报道配图来自 Saber Interactive"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "经典 IP 重制常把「忠实还原」误等同于「全部重做」。先把可交付的核心切片锁死、再逐层扩内容，才不会让五年时间消耗在反复推翻架构上。"
-        }
-      ]
-    },
-    {
-      "id": "ga-rps-selection",
-      "category": "games",
-      "subcategory": "年度补遗",
-      "title": "RPS 编辑年度补遗：从《Menace》到《Blood Dungeon》的 2026 遗漏佳作",
-      "summary": "Rock Paper Shotgun 12 月 25 日刊发编辑 Julian Benson 的年度补充榜单，列出未进入本站 Advent Calendar 主榜单的 2026 年作品，包括《Menace》《Blood Dungeon》等。作者提到《Menace》披着太空陆战队科幻外衣，实际更接近《Battle Brothers》式重视士气与队伍规模的策略游戏。年末榜单的「遗漏清单」，常比主榜更能反映小众机制的活跃度。",
-      "source": "Rock Paper Shotgun",
-      "date": "2026-12-25",
-      "url": "https://www.rockpapershotgun.com/the-rps-selection-box-julians-bonus-games-of-the-year-2026",
-      "image": "https://assetsio.gnwcdn.com/Selection-box-jules_mVLExLk.jpg?width=1200&height=630&fit=crop&enable=upscale&auto=webp",
-      "badge": "年度补遗",
-      "badgeType": "review",
-      "readTime": 4,
-      "hotScore": 78,
-      "tags": [
-        "年度榜单",
-        "Menace",
-        "策略游戏"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "编辑 Julian Benson 于 12 月 25 日发布 2026 年度补充游戏清单，与本站 Advent Calendar 主选几乎不重合",
-            "提及《Menace》由 Overhype 开发，主打士气与队伍规模，而非预想中《XCOM》式回合策略",
-            "文中另列《Blood Dungeon》等作品"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "题材包装与真实玩法错位，有时反而是记忆点。做系统时先确认玩家进来的预期，再决定是用熟悉框架承接，还是像《Menace》这样把硬核机制藏在易读皮囊之下。"
-        }
-      ]
-    },
-    {
-      "id": "en-godot49",
-      "category": "engine",
-      "subcategory": "引擎快照",
-      "title": "Godot 4.9 dev 1 放出：新项目默认开启独立渲染线程，编辑器支持底部停靠脚本与游戏",
-      "summary": "Godot 官方 12 月 23 日发布 4.9 首个开发快照，也是 2026 年最后一个构建：新项目默认启用独立渲染线程，让渲染与物理、脚本重叠执行；另加入多节点 3D 碰撞吸附、PopupMenu 搜索子串高亮、脚本与游戏窗口底部停靠，以及 AnimationPlayer 可拖拽滚动条。4.8 发布仅一周多就推进 4.9，节奏明显加快。",
-      "source": "Godot Engine",
-      "date": "2026-12-23",
-      "url": "https://godotengine.org/article/dev-snapshot-godot-4-9-dev-1/",
-      "image": "https://godotengine.org/storage/blog/covers/dev-snapshot-godot-4-9-dev-1.jpg",
-      "badge": "dev 1",
-      "badgeType": "engine",
-      "readTime": 5,
-      "hotScore": 91,
-      "tags": [
-        "Godot 4.9",
-        "独立渲染线程",
-        "编辑器"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "12 月 23 日 Thaddeus Crews 发布 Godot 4.9 dev 1，距 4.8 正式版发布仅一周多，为 2026 年最后一个构建",
-            "新项目默认启用 separate rendering thread，使当前帧渲染与物理、脚本等工作重叠；该功能自 3.1 引入，本次认定适合广泛测试",
-            "另含 GH-106794 多节点 3D 碰撞吸附、PopupMenu 搜索子串高亮、底部停靠 Script/Game、AnimationPlayer 可调整滚动条"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "独立渲染线程从「可用但不稳」走到默认开启，是主循环并行化的关键一步。升级前仍要用自己项目的物理与脚本负载压测帧间同步，别把默认开关直接当成零成本提速。"
-        }
-      ]
-    },
-    {
-      "id": "en-coolgamex",
-      "category": "engine",
-      "subcategory": "平台与 SDK",
-      "title": "Cool GameX 2.8.0 上线增量更新与文件校验，补 Unreal 插件和 Unity SDK 2.1",
-      "summary": "Cool GameX 12 月 25 日发布 2.8.0：更新只下载变更部分、新增无需全量重装的文件校验修复，加入 Shift+Tab 覆盖层、好友加入与邀请卡片；面向开发者提供 Unreal Engine 插件及 Unity SDK 2.1（含 Join、邀请与测试沙盒）。社交与分发层正把引擎 SDK 变成竞争入口。",
-      "source": "Cool GameX",
-      "date": "2026-12-25",
-      "url": "https://coolgamex.com/changelog",
-      "image": "https://coolgamex.com/img/og.jpg",
-      "badge": "v2.8.0",
-      "badgeType": "engine",
+      "subcategory": "新游速览",
+      "title": "《The Rite of Quellath》12 月 26 日上线 Steam：十八世纪伦敦神秘学策略",
+      "summary": "Steam 商店页显示，《The Rite of Quellath》（appid 5789790）于 2026 年 12 月 26 日发售，归类 Indie/Strategy。故事围绕十八世纪伦敦夜间的 Quellath 社团展开，题材氛围与玩法框架高度绑定。",
+      "source": "Steam",
+      "date": "2026-12-26",
+      "url": "https://store.steampowered.com/app/5789790/The_Rite_of_Quellath/",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5789790/48ceb90ce266783333df3531d5a66fcfd57499a0/header.jpg?t=1798282858",
+      "badge": "新游",
+      "badgeType": "new",
       "readTime": 4,
       "hotScore": 80,
       "tags": [
-        "Cool GameX",
-        "增量更新",
-        "Unity SDK",
-        "UE 插件"
+        "The Rite of Quellath",
+        "Steam",
+        "策略",
+        "叙事设定"
       ],
       "content": [
         {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "2.8.0 于 2026 年 12 月 25 日发布，更新仅下载变更内容，一般体积明显缩小",
-            "新增 Check files 修复损坏文件，无需完整重装；加入 Shift+Tab 好友/聊天/成就覆盖层与一键 Join",
-            "推出 Unreal Engine 插件与 Unity SDK 2.1，支持 Join、邀请及沙盒测试"
+            "Steam appdetails 显示 appid 5789790 对应《The Rite of Quellath》，发行日期 26 Dec, 2026",
+            "商店标签为 Indie、Strategy",
+            "简介设定在十八世纪伦敦，玩家的名字被夜间聚会的 Quellath 社团记入名册"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "把「好友一起玩」做成引擎侧 SDK 而不是平台弹窗，能显著降低联机转化率损耗。自研分发或联机中台时，沙盒测试环境比接口文档更决定接入效率。"
+          "text": "强设定题材的难点是把氛围转成可重复决策，而不仅是开场文本；策略机制如果只是换皮的资源账，题材红利会很快耗尽。"
         }
       ]
     },
     {
-      "id": "en-fsr",
-      "category": "engine",
-      "subcategory": "渲染与硬件",
-      "title": "NoExcuse-FG 模组把 6 倍 FSR 帧生成带到 RX 6800，官方上限仍是 2 倍",
-      "summary": "3DM 12 月 25 日编译 TechPowerUp 消息，学生开发者 umutcancill 推出 NoExcuse-FG，把基于机器学习的 FSR 帧生成 4.0.2 扩展到 Radeon RX 6000/7000/9000，提供 2—6 倍档位。AMD 官方目前仅对 RX 9000 开放最高 2 倍帧生成；模组演示中 RX 7800 XT 在 1440p 光追「变态」档开 4 倍从 48 FPS 到 190 FPS，但 6 倍截图换了更低负载场景。倍率数字背后往往藏着条件差异。",
-      "source": "3DM（TechPowerUp）",
+      "id": "ga-wheels-optional",
+      "category": "games",
+      "subcategory": "新游速览",
+      "title": "《Wheels Optional》12 月 25 日上线：用废料拼车下山的物理模拟",
+      "summary": "Steam 商店页显示，《Wheels Optional》（appid 5577700）于 2026 年 12 月 25 日发售，归类 Casual/Indie/Simulation 并支持完整手柄。玩法核心是用废料组装 soapbox 小车冲下山，轮子是否保留交给物理决定。",
+      "source": "Steam",
       "date": "2026-12-25",
-      "url": "https://www.3dmgame.com/news/202612/3964234.html",
-      "image": "",
-      "badge": "帧生成",
-      "badgeType": "engine",
-      "readTime": 6,
-      "hotScore": 88,
-      "tags": [
-        "FSR 4",
-        "帧生成",
-        "RX 6800",
-        "NoExcuse-FG"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "Reddit 用户 umutcancill 发布 NoExcuse-FG，将 FSR 帧生成 4.0.2 带至 RX 6000/7000/9000 系列，支持 2—6 倍或按刷新率自动选档",
-            "AMD 官方最高仅支持 2 倍帧生成且限于 RX 9000 系列；老卡扩展目前不含帧生成",
-            "《赛博朋克 2077》示例中 RX 7800 XT 1440p 光追 Psycho 档开 4 倍由 48 FPS 升至 190 FPS；6 倍示例为 43→259 FPS，但换了场景并启用 50% 负载模式"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "帧生成倍率提升不能直接换算成可玩性：高倍插帧带来的延迟、鬼影与 HUD 抖动，得在真实输入链路里测。做画质档位时，把「帧生成倍数 + 渲染负载比例」一起暴露给玩家，比只标一个倍率更诚实。"
-        }
-      ]
-    },
-    {
-      "id": "en-unity-config",
-      "category": "engine",
-      "subcategory": "官方指南",
-      "title": "Unity 官方性能系列开篇：项目配置与资产设置决定帧率上限",
-      "summary": "Unity 官方「配置 Unity 项目以获得更强性能」更新，作为优化系列第一篇，梳理项目配置与资产导入层面的基础项，并串联高端图形、PC/主机 GPU 管理、代码架构与物理性能等后续章节，同时给出面向 Unity 6 的移动端、XR 与 Web 优化入口。性能优化最先该动的是配置与资产，而不是末端特效。",
-      "source": "Unity",
-      "date": "2026-12-25",
-      "url": "https://unity.com/how-to/project-configuration-and-assets",
-      "image": "https://cdn.sanity.io/images/fuvbjjlp/production/4f9f9fafb382fa2455d3be83def2d39213df7c8f-768x381.jpg",
-      "badge": "官方文档",
-      "badgeType": "engine",
-      "readTime": 5,
-      "hotScore": 82,
-      "tags": [
-        "Unity 6",
-        "性能配置",
-        "资产管线"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "该文为 Unity 项目优化系列第一篇，聚焦配置与资产层面的最佳实践",
-            "系列后续覆盖高端图形性能、PC/主机 GPU 使用、高级编程与代码架构、物理性能",
-            "另提供面向 Unity 6 开发者与美术的移动端、XR、Web 性能优化指南入口"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "许多团队一卡就先降阴影、砍特效，却跳过纹理导入格式、网格读写、着色器变体和 ScriptableObject 引用这些前置成本。先按官方清单做一次配置审计，常常比改渲染代码性价比更高。"
-        }
-      ]
-    },
-    {
-      "id": "en-systemshock",
-      "category": "engine",
-      "subcategory": "技术考古",
-      "title": "《System Shock 2》NPC 持枪姿势怪异：1998 年一次动捕只录了两人共用动作，漏了开火",
-      "summary": "PC Gamer 12 月 24 日报道，Nightdive 访谈中《Thief》制作人 Josh Randall 解释《System Shock 2》混合体单手平端霰弹枪的蹩脚动作：当年仅请一位演员录了一次动作捕捉，同时供《Thief》与《System Shock 2》使用，结果「要么忘了录射击动画，要么录得不够」。1998 年的资产复用坑，今天在 AI 生成动作里换皮重演。",
-      "source": "PC Gamer",
-      "date": "2026-12-24",
-      "url": "https://www.pcgamer.com/games/fps/system-shock-2s-npcs-had-such-unusual-shooting-animations-because-the-developers-forgot-to-record-mocap-for-enemies-with-guns/",
-      "image": "https://cdn.mos.cms.futurecdn.net/e3yvzTeUPzKt7mLYa2G5DE-1920-80.jpg",
-      "badge": "技术考古",
-      "badgeType": "engine",
-      "readTime": 5,
+      "url": "https://store.steampowered.com/app/5577700/Wheels_Optional/",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5577700/39a30d1e7bb2fdd9cc9255edd7f6d549260e5a5e/header.jpg?t=1798256793",
+      "badge": "新游",
+      "badgeType": "new",
+      "readTime": 4,
       "hotScore": 79,
       "tags": [
-        "System Shock 2",
-        "动作捕捉",
-        "资产复用"
+        "Wheels Optional",
+        "Steam",
+        "物理模拟",
+        "载具建造"
       ],
       "content": [
         {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "Randall 在 Nightdive 关于《Thief: The Dark Project》的访谈中谈到《System Shock 2》的射击动画",
-            "1998 年两款游戏共用一次、一位演员的动捕会话，未覆盖全部持枪射击动作",
-            "混合体单手举枪、后坐力姿态怪异由此而来"
+            "Steam appdetails 显示 appid 5577700 对应《Wheels Optional》，发行日期 25 Dec, 2026",
+            "标签为 Casual、Indie、Simulation，支持完整手柄",
+            "简介写明用废料搭 soapbox 小车下山，能跑多远与能留住几个轮子由物理决定"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "动捕排期与动画覆盖表是最容易被压缩的预算项，但缺一个动作就会在玩家反复对峙时无限放大。用程序化补间或 AI 生成填坑前，先把「武器 × 姿态 × 受击」矩阵列全，省下的往往比补录更多。"
+          "text": "把「不可控」做成核心笑点，是物理沙盒最省内容量的设计路径；关键是碰撞反馈要足够可读，否则玩家只会觉得随机而非好笑。"
         }
       ]
     },
     {
-      "id": "en-siggraph",
-      "category": "engine",
-      "subcategory": "图形学前沿",
-      "title": "腾讯游戏公共技术线亮相 SIGGRAPH Asia 2026：角色动画、实时渲染与 AI 原生引擎",
-      "summary": "游戏智库 12 月 4 日报道，SIGGRAPH Asia 2026 于 12 月 2—4 日在吉隆坡举行，腾讯游戏公共技术线通过论坛与展台介绍角色动画、实时渲染、三维表达、场景推演与 AI 原生游戏引擎实践。公共技术线负责人陈冬在 AI Film Frontiers 讨论「从计算画面到计算世界」，ARC Lab 负责人单瀛强调世界模型让智能体预判行动后果。",
-      "source": "游戏智库",
-      "date": "2026-12-04",
-      "url": "http://gamethk.com/news/detail/20928/1.html",
-      "image": "",
-      "badge": "学术会议",
-      "badgeType": "engine",
-      "readTime": 6,
-      "hotScore": 83,
+      "id": "ga-vizza",
+      "category": "games",
+      "subcategory": "新游速览",
+      "title": "音乐可视化工具《VIZZA》12 月 24 日上线 Steam",
+      "summary": "Steam 商店页显示，《VIZZA》（appid 4945920）于 2026 年 12 月 24 日发售，归类 Casual/Indie/Simulation，并已列出 DLC 条目。作品直接以「做一个够劲的音乐可视化引擎」为卖点，工具型娱乐的边界继续模糊。",
+      "source": "Steam",
+      "date": "2026-12-24",
+      "url": "https://store.steampowered.com/app/4945920/VIZZA/",
+      "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4945920/99a1cd36f093653265c09c87e21eeb6b0acab1fc/header.jpg?t=1798170882",
+      "badge": "新游",
+      "badgeType": "new",
+      "readTime": 4,
+      "hotScore": 77,
       "tags": [
-        "SIGGRAPH Asia",
-        "世界模型",
-        "实时渲染",
-        "腾讯游戏"
+        "VIZZA",
+        "Steam",
+        "音乐可视化",
+        "模拟工具"
       ],
       "content": [
         {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "SIGGRAPH Asia 2026 于 12 月 2—4 日在马来西亚吉隆坡会展中心举办，首次落地马来西亚",
-            "腾讯游戏公共技术线分享角色动画、实时渲染、三维表达、场景推演与 AI 原生引擎工程实践",
-            "陈冬在 AI Film Frontiers 演讲谈「计算画面→计算世界」；单瀛提出世界模型是游戏智能跃迁的关键，闫令琪主持「生成时代下的渲染」圆桌"
+            "Steam appdetails 显示 appid 4945920 对应《VIZZA》，发行日期 24 Dec, 2026",
+            "标签为 Casual、Indie、Simulation，商店页列出 DLC 条目 5225370",
+            "简介以反讽口吻把产品定位为音乐可视化「trip engine」"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "世界模型和实时渲染正在同一条生产管线上合流：前者负责可交互的后果推演，后者负责把后果稳定地画出来。工程团队值得关注的不是概念，而是生成结果与确定性物理之间如何划清边界。"
+          "text": "可视化工具做商店发行，成败取决于预设质量与导入音乐的容错，而不只是 shader 数量；能把玩家作品变成传播素材，才有二次扩散。"
         }
       ]
     },
     {
-      "id": "os-alma",
-      "category": "opensource",
-      "subcategory": "AI 工具链",
-      "title": "yetone/alma 开源：把 Claude Code、Codex、pi 智能体统一成跨端聊天界面",
-      "summary": "GitHub 仓库 yetone/alma 是一个 AI agent harness 及 GUI 客户端，覆盖 macOS、Windows、Linux、iPhone 与 Android：把每个 Claude Code、Codex、pi 智能体显示为一条会话，标出哪个需要人工介入，桌面和手机都能回复；自带模型接入、skills、MCP、内置浏览器与本地记忆。桌面端用 Go + Mygo 原生窗口，服务端为 Node.js。",
-      "source": "GitHub · yetone/alma",
+      "id": "ga-replicube",
+      "category": "games",
+      "subcategory": "网页游戏",
+      "title": "《Replicube》用几行 Lua 规则画体素模型",
+      "summary": "Gamedev.js 12 月 25 日介绍《Replicube》：玩家用 Lua 写少量规则去复现给定的体素模型，之后还能比赛谁的代码更短、跑得更快。把「编程」直接做成解谜反馈，比把代码藏在教学关后更有吸引力。",
+      "source": "Gamedev.js",
       "date": "2026-12-25",
-      "url": "https://github.com/yetone/alma",
-      "image": "https://opengraph.githubassets.com/a7a4c4c7e4d47ee1bf5f5b4d245a4cf8b01d96e4446f7dc5236dfd8cf9eaa79f/yetone/alma",
-      "badge": "开源",
-      "badgeType": "opensource",
+      "url": "https://gamedevjs.com/games/replicube/",
+      "image": "",
+      "badge": "玩法拆解",
+      "badgeType": "design",
+      "readTime": 5,
+      "hotScore": 84,
+      "tags": [
+        "Replicube",
+        "Lua",
+        "体素",
+        "编程解谜"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "Gamedev.js 12 月 25 日Games栏目介绍《Replicube》",
+            "玩家通过编写 Lua 规则 recreating 体素模型，例如用单条规则画出空心盒",
+            "通关后鼓励继续压缩代码长度或提升执行速度"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "把代码优劣直接映射为可见的关卡评分，是程序化玩法最干净的正反馈设计；学习动机来自「再短一行」而不是外部证书。"
+        }
+      ]
+    },
+    {
+      "id": "os-kiln",
+      "category": "opensource",
+      "subcategory": "开源引擎",
+      "title": "Kiln 开源：面向智能体的文本场景引擎，核心确定性 + 无头验证",
+      "summary": "GitHub 仓库 SeoJunLee-code/kiln 定位为 agent-first 开源游戏引擎，用文本描述场景，强调确定性核心与无头验证能力。把「可被代理自动跑通」放进引擎设计目标，是 2026 年游戏工具链的新分支。",
+      "source": "GitHub",
+      "date": "2026-12-26",
+      "url": "https://github.com/SeoJunLee-code/kiln",
+      "image": "https://opengraph.githubassets.com/7669ecb96217aa7fe866264423c8ad2aab78eb2862c88676abf97365776ca84e/SeoJunLee-code/kiln",
+      "badge": "开源项目",
+      "badgeType": "oss",
+      "readTime": 5,
+      "hotScore": 88,
+      "tags": [
+        "Kiln",
+        "agent-first",
+        "确定性引擎",
+        "无头验证"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "仓库简介写明 Kiln 是 Agent-first 的开源游戏引擎",
+            "核心特性包括文本场景、确定性核心与 headless verification",
+            "仓库页面 2026-12-26 可正常访问，配图来自 GitHub OpenGraph"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "确定性内核对自动测试与回放极其关键：同一串输入必须得到同一帧结果，编码代理才可能像跑单元测试一样反复验证玩法。"
+        }
+      ]
+    },
+    {
+      "id": "os-agent-sprite-forge",
+      "category": "opensource",
+      "subcategory": "美术管线",
+      "title": "Agent Sprite Forge 开源：把一张角色图变成可进游戏的 2D 精灵与地图",
+      "summary": "GitHub 仓库 0x0funky/agent-sprite-forge 提供面向编码代理的技能包，把需求转成角色、动作、地图等 2D 游戏美术，并可对接 Godot、Aseprite 或网页工程。2D 素材从「画」变成「按规范生成并打包」，中小团队的版本迭代成本会明显下移。",
+      "source": "GitHub",
+      "date": "2026-12-26",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "image": "https://opengraph.githubassets.com/9dd9e6ad1263364acd3f1b9927c383dd6507145c45f2fb80fb980443d63dc856/0x0funky/agent-sprite-forge",
+      "badge": "开源项目",
+      "badgeType": "oss",
       "readTime": 5,
       "hotScore": 87,
       "tags": [
-        "AI Agent",
-        "MCP",
-        "跨平台",
-        "GUI"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "alma 将 Claude Code、Codex、pi 等智能体以聊天形式统一展示，并提示哪一个需要用户回应",
-            "支持桌面与手机跨端回复，内置技能、MCP、浏览器和本地记忆",
-            "desktop-native/ 为 Go + Mygo 原生窗口，electron/ 提供 headless Node.js 后端"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "多智能体并行开发的瓶颈已经从「跑起来」转向「等人确认」。把审批与状态汇总做成跨端入口，是提升多个长任务吞吐的实用方向，值得借鉴其会话状态模型。"
-        }
-      ]
-    },
-    {
-      "id": "os-dormer",
-      "category": "opensource",
-      "subcategory": "渲染引擎",
-      "title": "danielwh2/dormer：Rust 写的确定性渲染引擎，用 WebKit 视图和硬件媒体",
-      "summary": "GitHub 仓库 danielwh2/dormer 是一个早期 alpha 的 Rust 确定性渲染引擎，提供 WebKit 远程页面/嵌入视图与实验性 Rust Scene 后端：后者面向可信本地 HTML，支持可控时钟、可重放分支和无截图布局检查，两者共用 Blood 契约与 SDK。作者明确建议使用 v2.0.0-preview.1 标签。",
-      "source": "GitHub · danielwh2/dormer",
-      "date": "2026-12-25",
-      "url": "https://github.com/danielwh2/dormer",
-      "image": "https://opengraph.githubassets.com/59e7d38c15d084d9f2958be7399c1155a121b727312616f48a66bbd1502fb039/danielwh2/dormer",
-      "badge": "alpha",
-      "badgeType": "opensource",
-      "readTime": 5,
-      "hotScore": 81,
-      "tags": [
-        "Rust",
-        "确定性渲染",
-        "WebKit",
-        "可重放"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "Dormer 用 Rust 实现确定性渲染，macOS 端集成 WebKit 视图与硬件媒体",
-            "实验性 Rust Scene 后端面向本地可信 HTML，提供可控时钟、可重放 forks 与无需截图的布局检查",
-            "项目声明为 early alpha，推荐使用 v2.0.0-preview.1 标签，main 分支较旧"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "「可控时钟 + 可重放」是自动化测试 UI 与录屏回放的关键底座。把渲染输入输出抽象成可验证契约，比靠截图比对更能稳定定位布局回归。"
-        }
-      ]
-    },
-    {
-      "id": "os-dotta",
-      "category": "opensource",
-      "subcategory": "图形与 AI",
-      "title": "aimrdy/dotta-experiments：让 Claude 建真 3D 模型再转成锐利像素风",
-      "summary": "GitHub 仓库 aimrdy/dotta-experiments 是一套 Claude Code skill：按描述生成真实三维模型，从各角度检查并修正，再渲染成高比特像素风，浏览器里用 WebGPU 与 Three.js 运行、任意缩放拖动都保持像素锐利。仓库附带 Katana（三种着色风格）、Pistol（可拆成 80 个零件）、F-35（带僚机、导弹与机载视角）三个可玩样例。",
-      "source": "GitHub · aimrdy/dotta-experiments",
-      "date": "2026-12-24",
-      "url": "https://github.com/aimrdy/dotta-experiments",
-      "image": "https://opengraph.githubassets.com/63c67c988f2ad6dbe0474b117644c26bdb21d3b5f46f0c2212844dccf307dd08/aimrdy/dotta-experiments",
-      "badge": "WebGPU",
-      "badgeType": "opensource",
-      "readTime": 4,
-      "hotScore": 85,
-      "tags": [
-        "像素艺术",
-        "Three.js",
-        "WebGPU",
-        "Claude Skill"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "skill 让 Claude 先构建真实 3D 物体、逐视角检查修正，再输出锐利像素画效果",
-            "内置 Katana、Pistol（拆解 80 个零件）、F-35 三个样例，浏览器端用 WebGPU + Three.js 渲染",
-            "支持拖动旋转与滚轮缩放，像素在任意尺寸与运动下保持清晰"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "「真 3D + 像素化渲染」绕开了像素素材难以换视角的通病，也给 AI 生成资产加了几何一致性约束。做复古风格项目时，这套管线比纯贴图画帧更容易支撑可交互镜头。"
-        }
-      ]
-    },
-    {
-      "id": "os-hometown",
-      "category": "opensource",
-      "subcategory": "三维场景",
-      "title": "gary-hometown-3d 开源：46 秒一镜到底的「江南老家」，5000 多个物体全是 Blender 代码生成",
-      "summary": "GitHub 仓库 garycaogan/gary-hometown-3d 公开整套三维工程：国庆回老屋的一镜到底短片，场景、镜头、声音由 Claude Opus 5.6 写代码生成，未使用生图或生视频模型；老屋与小院含 5000 多个自建物体，对照约 50 张真实照片校光，拆到 9 台云显卡约 3 小时渲完 1380 帧。仓库还附「拿 AI 视频反推相机建可换机位三维场景」的流程。",
-      "source": "GitHub · garycaogan/gary-hometown-3d",
-      "date": "2026-12-25",
-      "url": "https://github.com/garycaogan/gary-hometown-3d",
-      "image": "https://opengraph.githubassets.com/c568741dbf5bb90171c07740d62b26d47ba66b8b284f693c70148aba95782512/garycaogan/gary-hometown-3d",
-      "badge": "Blender",
-      "badgeType": "opensource",
-      "readTime": 6,
-      "hotScore": 90,
-      "tags": [
-        "Blender",
-        "程序化建模",
-        "一镜到底",
-        "AI 编码"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "46 秒一镜到底场景由 Claude Opus 5.6 编写代码生成，无生图/生视频模型参与",
-            "浙江乡下老屋、灶间、小院与柿子树共 5000 多个物体，对照约 50 张真照片校准光照与手机画质后期",
-            "渲染拆到 9 台云显卡，约 3 小时完成 1380 帧，支持断机续渲；另提供 video-to-scene 反推相机流程"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "把「AI 生成视频」换成「AI 生成可重打光的 3D 场景代码」，换来的是任意机位重拍与引擎可导入性。这份仓库最值的不是成片，而是量光记录、云渲染拆帧脚本和盲测复盘。"
-        }
-      ]
-    },
-    {
-      "id": "os-sculta",
-      "category": "opensource",
-      "subcategory": "建模工具",
-      "title": "ShuaixinHuang/sculta-rattle 开源：MCP 驱动的参数化 3D 建模与 STEP 出图",
-      "summary": "GitHub 仓库 ShuaixinHuang/sculta-rattle 是基于 Rattle 的开源三维建模工具，通过 MCP 让 AI 按尺寸生成参数化零件、检查齿轮干涉或制作机构运动动画；指定孔位、槽宽和型腔深度即可一次生成 STEP 实体与 PDF 三视图，并配离线 Studio 查看与格式转换。对比原版，盒体生成吞吐提升 28.1 倍、OBJ 批量导出耗时降 14.9%。",
-      "source": "GitHub · ShuaixinHuang/sculta-rattle",
-      "date": "2026-12-25",
-      "url": "https://github.com/ShuaixinHuang/sculta-rattle",
-      "image": "https://opengraph.githubassets.com/06d1bc8d1e202c941d9f2a36ec282300f14cdf07f5fb59f5eae5ca4712f8e7ec/ShuaixinHuang/sculta-rattle",
-      "badge": "MCP",
-      "badgeType": "opensource",
-      "readTime": 4,
-      "hotScore": 84,
-      "tags": [
-        "参数化建模",
-        "MCP",
-        "STEP",
-        "Rattle"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "通过 MCP 连接 AI 助手，按尺寸生成参数化零件、检查齿轮干涉、制作机构运动动画",
-            "指定孔位、槽宽、型腔深度可一次输出 STEP 实体与 PDF 三视图，Studio 支持离线查看与格式转换",
-            "盒体生成吞吐提升 28.1 倍，OBJ 批量导出耗时降低 14.9%，输出逐字节一致"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "把自然语言转成有尺寸约束的 CAD 参数，再接 STEP/PDF 出图，是 AI 进工业与道具生产链最务实的形态。做游戏道具管线时，「可复现的逐字节输出」比一次性随机生成更便于版本管理。"
-        }
-      ]
-    },
-    {
-      "id": "os-inferrax",
-      "category": "opensource",
-      "subcategory": "推理引擎",
-      "title": "erfanzar/inferrax：纯 Rust + Metal 4.1 的 Apple Silicon 本地 LLM 引擎",
-      "summary": "GitHub 仓库 erfanzar/inferrax 是从零用 Rust 与 Metal 4.1 编写的推理引擎与 OpenAI/Anthropic 兼容服务，直接以只读 mmap 读取 MLX SafeTensors 检查点，不依赖 Python、MLX 运行时或 llama.cpp，可在约 23 GiB 统一内存中托管 95B-A7B MoE 模型；M5 Max 上 Metal 4.1 NAX 矩阵算子自动启用，Metal 3+ 回退。",
-      "source": "GitHub · erfanzar/inferrax",
-      "date": "2026-12-25",
-      "url": "https://github.com/erfanzar/inferrax",
-      "image": "https://opengraph.githubassets.com/0005b6510d88ee8fca3142b23541e89e70dde0538ee6fbe620b971b86f6ea59c/erfanzar/inferrax",
-      "badge": "Rust",
-      "badgeType": "opensource",
-      "readTime": 5,
-      "hotScore": 82,
-      "tags": [
-        "Metal 4.1",
-        "Apple Silicon",
-        "本地推理",
-        "MoE"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "纯 Rust + Metal 4.1 实现的推理引擎与 OpenAI/Anthropic 服务，直接 mmap 读取 MLX SafeTensors",
-            "约 23 GiB 统一内存可托管 95B-A7B MoE 模型，测试平台为 M5 Max 40 核 GPU、64 GiB、macOS 27.3",
-            "仅支持 Apple Silicon，文本推理，M5 上启用 NAX matmul2d 算子，Metal 3+ 干净回退"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "去掉 Python 与中间运行时，本地模型才能塞进游戏工具链的常驻进程。要在 Mac 上做离线 NPC 对话或编辑器内辅助，这类低依赖推理后端比外挂服务更可控。"
-        }
-      ]
-    },
-    {
-      "id": "tu-fortnite-shader",
-      "category": "tutorials",
-      "subcategory": "着色器优化",
-      "title": "Unreal Fest Chicago 2026 教程：Epic 与 Fortnite 技术美术如何把 Shader 数量砍掉 68%",
-      "summary": "Epic 开发者社区 12 月 9 日上线 Unreal Fest Chicago 2026 教程《Systemic Shader Reduction》，由 Unreal Engine 团队与 Fortnite 技术美术团队联合讲解如何系统性地把《堡垒之夜》着色器数量减少 68%。面向大规模项目的变体治理，给出了可复用的流程而非单点技巧。",
-      "source": "Epic Developer Community",
-      "date": "2026-12-09",
-      "url": "https://forums.unrealengine.com/t/tutorial-systemic-shader-reduction-how-we-cut-fortnite-s-shaders-by-68-unreal-fest-chicago-2026/2879699",
-      "image": "https://d3kjluh73b9h9o.cloudfront.net/original/4X/2/9/b/29baba797e2c83ded8d953a8b17e3828436ca428.png",
-      "badge": "68%",
-      "badgeType": "tutorial",
-      "readTime": 7,
-      "hotScore": 93,
-      "tags": [
-        "Unreal Engine",
-        "Shader 变体",
-        "Fortnite",
-        "Unreal Fest"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "Epic Education and Training 于 2026 年 12 月 9 日发布该教程帖，源自 Unreal Fest Chicago 2026",
-            "主题为 Unreal Engine 团队与 Fortnite 技术美术团队协作，系统性削减 68% 着色器数量",
-            "归类为 General Tutorial & Course Discussions，附 Unreal Engine / Epic_EDU 标签"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "着色器膨胀通常不是某一个材质写错，而是平台宏、质量档与特性开关的组合爆炸。治理要先盘点变体来源与编译耗时，再统一收敛材质参数，临时删几个材质解决不了根本问题。"
-        }
-      ]
-    },
-    {
-      "id": "tu-gameassetly",
-      "category": "tutorials",
-      "subcategory": "实战路线",
-      "title": "Gameassetly Level 4：先量帧时间，再给两个目标平台做可重复构建",
-      "summary": "Gameassetly 学习路径 Level 4 设定了 12—24 小时的进阶目标：诊断性能问题、加入一个范围受限的着色器或 VFX 特性，并为两个目标平台产出可重复构建。教程把 Unity、Unreal 与 Godot 三栏并列，第一步统一是先在目标硬件上用 Profiler / stat unit 量 CPU 与 GPU 帧时间，再动 LOD、批处理与光照。",
-      "source": "Gameassetly",
-      "date": "2026-12-20",
-      "url": "https://gameassetly.com/learn/level-4/",
-      "image": "https://gameassetly.com/wp-content/uploads/2026/09/gameassetly-meta-e1789637176654.png",
-      "badge": "进阶路线",
-      "badgeType": "tutorial",
-      "readTime": 6,
-      "hotScore": 80,
-      "tags": [
-        "性能优化",
-        "Profiler",
-        "Unity",
-        "Unreal",
+        "Agent Sprite Forge",
+        "Agent Skills",
+        "2D 精灵",
         "Godot"
       ],
       "content": [
@@ -1099,480 +596,370 @@ window.DAILY_NEWS_DATA = {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "Level 4 目标为 12—24 小时，完成性能诊断、一个有边界的 shader/VFX 特性与两个平台的可重复构建",
-            "Unity 栏用 Profiler、Unreal 栏先 stat unit、Godot 栏用 profiler/monitors 对比 CPU 与 GPU 帧时间",
-            "随后进入 LOD 对比、draw call 分离与批处理策略测试"
+            "仓库简介写明这是一套把请求转为 2D 游戏美术的 agent skills",
+            "覆盖角色、动作、地图与相关资源输出",
+            "AI 游戏日报将其与 Claude Code、Codex、Grok 等编码代理的精灵生成工作流关联"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "把「可重复构建」写进性能进阶目标很关键：一次跑出高帧率不算优化，换台机器或改一处资源还能复现才算。固定摄像机路线做回归样本，比凭手感调参可靠得多。"
+          "text": "2D 项目比 3D 更早吃到代理红利，因为精灵图、帧表与瓦片地图都有清晰格式规范；把格式校验写进技能包，比追求单次生成美观更实用。"
         }
       ]
     },
     {
-      "id": "tu-csdn-pipeline",
-      "category": "tutorials",
-      "subcategory": "渲染管线",
-      "title": "2026 渲染管线岁末风向：硬件光追缓存平民化，ECS 线性场景图替代指针树",
-      "summary": "CSDN 博主 12 月底复盘 2026 渲染架构演进：桌面与主机硬件光追从每帧全路径硬算转向缓存复用，轻量级 Cluster 裁剪回暖，CPU 侧把面向对象指针树拍平进 ECS 线性内存池。作者用 Apple Clang（C++17 -O2）在本机实测 120 帧连续迭代，对比 OOP 场景图与深度分桶 ECS 求值，并模拟 Meshlet 法线锥体剔除率；同时声明缺少 DX12/Vulkan 实机抓帧环境。",
-      "source": "CSDN · rain_sxr",
-      "date": "2026-12-24",
-      "url": "https://blog.csdn.net/rain_sxr/article/details/172428023",
-      "image": "https://www.gdpudev.cn/gamedev/assets/news/2026-12-26-tu-csdn-pipeline.jpg",
-      "badge": "架构复盘",
-      "badgeType": "tutorial",
-      "readTime": 8,
-      "hotScore": 89,
+      "id": "os-proc-three-tree",
+      "category": "opensource",
+      "subcategory": "程序化生成",
+      "title": "ProcThreeTree 开源：Three.js 程序化树木生成器",
+      "summary": "GitHub 仓库 SamG-Coder/ProcThreeTree 提供面向 Three.js 的程序化树木生成能力。树木这类高重复度、强参数化的自然资产，最适合用规则替代手工摆放，也便于在浏览器端即时调参。",
+      "source": "GitHub",
+      "date": "2026-12-26",
+      "url": "https://github.com/SamG-Coder/ProcThreeTree",
+      "image": "https://opengraph.githubassets.com/99064967be25296bc1f9599671a90fe45e36c0e86ded588133ebe9431ced6c15/SamG-Coder/ProcThreeTree",
+      "badge": "开源项目",
+      "badgeType": "oss",
+      "readTime": 4,
+      "hotScore": 80,
       "tags": [
-        "硬件光追",
-        "ECS",
-        "Cluster 裁剪",
-        "场景图"
+        "ProcThreeTree",
+        "Three.js",
+        "程序化生成",
+        "树木资产"
       ],
       "content": [
         {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "文章梳理三条脉络：硬件光追缓存平民化、轻量 Cluster 裁剪回暖、场景图拍平进 ECS 线性内存",
-            "本机以 Apple Clang C++17 -O2 编译并跑 120 帧连续迭代，对比 OOP 指针树与深度分桶 ECS 求值、模拟 Meshlet 法线锥体背面剔除率",
-            "作者明确说明 macOS 桌面机无 DX12/Vulkan 实机抓帧环境，光追缓存部分基于公开架构路线梳理"
+            "仓库 2026-12-26 可正常访问，标题与项目名一致",
+            "项目方向为 Three.js 生态中的程序化树木生成",
+            "仓库配图取自 GitHub OpenGraph 并已验证可加载"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "把「实测」与「推断」分开标注，是技术复盘里最值得学的纪律。场景图数据布局的收益高度依赖物体数量与剔除策略，照搬别人的 120 帧数字前，先在自己的典型镜头上复测。"
+          "text": "程序化资产的真正价值不是「一键出树」，而是把树干分叉、叶簇密度暴露成可调参数，让美术在浏览器里实时收敛到目标风格。"
         }
       ]
     },
     {
-      "id": "tu-qwbw-gpu",
-      "category": "tutorials",
-      "subcategory": "GPU 优化",
-      "title": "GPU 图形渲染优化全指南：从一帧时间流水账到超分、插帧与着色率",
-      "summary": "北京尧图网络科技 12 月 25 日发布长文，从完整渲染链路梳理 GPU 优化：先拆 CPU 提交、GPU 执行与两端同步，解释「显卡占用率不高却卡」常源于命令缓冲与 Fence 等待；再谈几何与光照开销设计、超分辨率/插帧/VRS 等新杠杆，最后落到引擎配置与调优工具。",
-      "source": "尧图网络科技",
-      "date": "2026-12-25",
-      "url": "http://www.qwbw.cn/news/98505",
-      "image": "",
-      "badge": "长文",
-      "badgeType": "tutorial",
-      "readTime": 8,
+      "id": "os-ajian-motion",
+      "category": "opensource",
+      "subcategory": "动画工具",
+      "title": "Ajian-Motion 开源：可编辑手势与姿态重建的程序化人体动画",
+      "summary": "GitHub 仓库 Ajian-Motion/ajian-motion 提供程序化人体动画，支持可编辑手势、从 7/13/21 个关键姿态重建动作，并导出 51 关节 JSON 或 BVH；GitNova 12 月 26 日记录其当日新增约 332 星。离线运行于 Chrome/Edge 的 WebGL2 环境，降低了动作捕捉的硬件门槛。",
+      "source": "GitHub",
+      "date": "2026-12-26",
+      "url": "https://github.com/Ajian-Motion/ajian-motion",
+      "image": "https://opengraph.githubassets.com/413e84b9f239f9d391c076799675498c6632cd94cd2b2d081e8c04e3cd60556f/Ajian-Motion/ajian-motion",
+      "badge": "开源项目",
+      "badgeType": "oss",
+      "readTime": 5,
       "hotScore": 86,
       "tags": [
-        "GPU 优化",
-        "帧时间",
-        "超分",
-        "VRS"
+        "Ajian-Motion",
+        "程序化动画",
+        "BVH",
+        "WebGL2"
       ],
       "content": [
         {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "文章发布于 2026 年 12 月 25 日，按「帧时间流水账→几何与光照→超分/插帧/着色率→引擎配置」组织",
-            "一帧拆成 CPU 提交、GPU 执行、CPU/GPU 同步三段，指出占用率低仍卡顿多由提交或 Fence 等待导致",
-            "面向图形程序、自研引擎团队与希望理解画质设置原理的读者"
+            "仓库简介写明支持可编辑手势、姿态重建与离线校验",
+            "GitNova 12 月 26 日榜单记录其新增 332 星（00:07—18:48 UTC，傍晚约 410 星）",
+            "可从 7、13 或 21 个关键姿态重建并导出 51 关节 JSON 或 BVH"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "先分清是 CPU 提交瓶颈还是 GPU 执行瓶颈，再决定要不要上超分或插帧，顺序反了就容易「调了一圈画质，帧率纹丝不动」。帧时间分项表应成为每次版本对比的固定附录。"
+          "text": "用少量关键姿态约束动作、再由程序补足中间帧，是缺动捕预算团队最现实的折中；能导出 BVH 意味着可直接接进现有动画状态机。"
         }
       ]
     },
     {
-      "id": "tu-baidu-action",
-      "category": "tutorials",
-      "subcategory": "动作游戏渲染",
-      "title": "高画质动作游戏实时渲染优化实践：先立 16.6 ms 帧预算，再拆光影与后处理",
-      "summary": "百度智能云 11 月 30 日刊发面向动作类项目的渲染优化实践，把画质、帧率与稳定性概括为「性能三角」，建议先按 60 FPS 约 16.6 ms 写出帧时间预算表，再自上而下分配光影、后处理与帧生成开销，并配合监控告警做持续调优闭环。文章声明不针对具体显卡、作品或商业引擎测评。",
-      "source": "百度智能云",
-      "date": "2026-11-30",
-      "url": "https://cloud.baidu.com/article/11270030",
-      "image": "",
-      "badge": "性能预算",
-      "badgeType": "tutorial",
-      "readTime": 7,
-      "hotScore": 81,
-      "tags": [
-        "帧时间预算",
-        "动作游戏",
-        "后处理",
-        "帧生成"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "作者蛮不讲李于 2026 年 11 月 30 日发布，面向高画质动作游戏开发者与性能工程师",
-            "将问题抽象为画质、性能（平均帧时间/1% Low/端到端延迟）、稳定性（帧时间方差与长帧）的「性能三角」",
-            "建议以 60 FPS 总预算约 16.6 ms 为例先写预算表，再分级控制光影与后处理开销"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "预算表最大的价值是让美术与程序在同一张表上争论，而不是各凭感觉调档。把 1% Low 和长帧纳入验收，动作游戏的打击感才不会被偶发卡顿破坏。"
-        }
-      ]
-    },
-    {
-      "id": "tu-unity-high",
-      "category": "tutorials",
-      "subcategory": "官方教程",
-      "title": "Unity 官方高端图形优化：渲染管线选择、着色器变体剥离与反射探针收敛",
-      "summary": "Unity 中文官方高性能图形优化指南系统列出 PC 与主机端要点：按美术方向在 URP、HDRP 或自定义 SRP 之间选管线，移除内置着色器设置并剥离变体，配合光照贴图烘焙、反射探针最小化、阴影开关与 GPU 光照贴图控制开销；同系列另有项目配置与移动端/XR/Web 优化入口。",
-      "source": "Unity",
-      "date": "2026-12-25",
-      "url": "https://unity.com/cn/how-to/performance-optimization-high-end-graphics",
-      "image": "https://cdn.sanity.io/images/fuvbjjlp/production/14bae87c7d2c9165ad9d292568cfd36fa42e4852-1280x720.jpg",
-      "badge": "官方文档",
-      "badgeType": "tutorial",
-      "readTime": 6,
-      "hotScore": 83,
-      "tags": [
-        "URP",
-        "HDRP",
-        "着色器剥离",
-        "反射探针"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "该文为 Unity 项目优化技巧系列第二篇，面向 PC 与游戏主机高端图形",
-            "覆盖渲染管线选择、移除内置着色器设置、剥离着色器变体、抗锯齿与时空后处理",
-            "另列烘焙光照贴图、最小化反射探针、禁用阴影、光照层与 GPU 光照贴图等条目"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "变体剥离与反射探针是最容易被忽略的两项固定成本：它们不随场景规模线性增长，却会长期吃掉内存与帧时间。做多平台打包时，把这两项纳入构建巡检收益最稳定。"
-        }
-      ]
-    },
-    {
-      "id": "ai-kimi32",
-      "category": "ai",
-      "subcategory": "模型发布",
-      "title": "Kimi 发布首款 Flash 模型 K3.2 Flash：1M 上下文、原生图文视频输入，适配昇腾 950DT",
-      "summary": "月之暗面 12 月官方博客发布 Kimi K3.2 Flash，定位日常工作的速度与成本效率：1M 上下文窗口、原生支持图像与视频输入，覆盖编码、推理与智能体任务，已在 Kimi Work、Kimi Code、Kimi.com 与 App 上线，API 与权重将在数周内开放。官方同时说明 K3.1 Pro 在更高难度任务上仍更强，并已在华为昇腾 950DT、平头哥真武 M890 等芯片上适配优化。",
-      "source": "Kimi 官方博客",
-      "date": "2026-12-25",
-      "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
-      "image": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/3ef3e780-1564-4652-bc42-698e775fc476.webp?x-tos-pro",
-      "badge": "Flash",
-      "badgeType": "ai",
-      "readTime": 5,
-      "hotScore": 92,
-      "tags": [
-        "Kimi K3.2 Flash",
-        "1M 上下文",
-        "国产芯片",
-        "Agent"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "K3.2 Flash 为 Kimi 首个面向日常工作的 Flash 模型，强调速度与成本效率，具备 1M 上下文与原生图像/视频输入",
-            "已上线 Kimi Work、Kimi Code、Kimi.com 与 App，API 与模型权重将在未来数周开放",
-            "官方指出 K3.1 Pro 在更高难度任务上仍更强；模型已在华为昇腾 950DT、T-Head 真武 M890 等芯片完成适配优化"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "Flash 档模型的意义在于把高频、低延迟的智能体步骤成本压下来，而不是替代旗舰做复杂规划。做游戏内 NPC 或实时辅助时，按任务难度分层调用，比全链路用单一大模型更实际。"
-        }
-      ]
-    },
-    {
-      "id": "ai-hy41",
-      "category": "ai",
-      "subcategory": "模型速递",
-      "title": "腾讯研究院 AI 速递：混元开源 Hy4.1 flash 电脑操作成功率 74.9%，智谱开放 GLM-5.4 权重",
-      "summary": "腾讯研究院 12 月 25 日 AI 速递汇总多条模型动态：腾讯混元发布并开源 Hy4.1 flash，自动操作电脑任务成功率达 74.9%、较上一代高 6.8 个百分点，内部测试单任务成本较同类低约 83%；智谱在 Hugging Face 开放 7540 亿参数 GLM-5.4 权重，中间 28 层循环两遍使计算深度由 78 层增至 106 层；OpenAI 则展示了 GPT-Ada 参与制作的可改 3D 场景动画短片。",
-      "source": "腾讯研究院（搜狐）",
-      "date": "2026-12-25",
-      "url": "https://www.sohu.com/a/1119451102_455313",
-      "image": "",
-      "badge": "模型速递",
-      "badgeType": "ai",
-      "readTime": 6,
-      "hotScore": 90,
-      "tags": [
-        "Hy4.1 flash",
-        "GLM-5.4",
-        "GPT-Ada",
-        "开源权重"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "腾讯混元发布并开源 Hy4.1 flash，电脑操作任务成功率 74.9%（+6.8 个百分点），内部测试单任务成本低约 83%",
-            "智谱开放 7540 亿参数 GLM-5.4 权重，中间 28 层重复运行两遍，计算深度由 78 层增至 106 层，社区随后推出体积缩小 45.5% 的量化版",
-            "OpenAI 展示 GPT-Ada 参与制作的动画短片，背后 3D 场景可用一句话修改光照、镜头与角色外形，一条围巾拆成 7488 个模拟点"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "一边是低成本操作电脑的 Agent 模型，一边是可本地部署的开源大权重，游戏工具链的自动化门槛正在快速下降。真正要提前设计的是权限边界与可回滚流程，否则成功率每涨一点，误操作代价也同步放大。"
-        }
-      ]
-    },
-    {
-      "id": "ai-sensenova",
-      "category": "ai",
-      "subcategory": "游戏 AI",
-      "title": "商汤开源 SenseNova-Decision-4B：单次前向直接输出动作分布，面向游戏 NPC 与自动测试",
-      "summary": "DigIntoAI 12 月 26 日报道，商汤以 Apache 2.0 开源基于 Qwen3.5-4B 的多模态决策模型 SenseNova-Decision-4B，支持文本/图像/视频与 256K 上下文；专用任务头一次前向即输出 1—255 候选动作概率、布尔标志、1—10 评分、空间框与视频时间戳，而非逐 token 生成再解析 JSON。官方报告 Vision Public Decision Index 79.02（4B 规模第一），截至 12 月 24 日提供 BF16 与 GGUF Q8_0/Q4_K_M 权重。",
-      "source": "DigIntoAI",
+      "id": "os-tequila",
+      "category": "opensource",
+      "subcategory": "图形工具",
+      "title": "Tequila 开源：面向 Windows RTX 的视觉一致性与稳定性启动器",
+      "summary": "GitHub 仓库 recompdev/tequila 定位为 Windows（NVIDIA RTX）上的视觉一致性与稳定性启动器，重点服务于光线追踪重构类项目。把「同一画面在不同驱动/版本下是否一致」做成可复现检查，比肉眼试玩更可靠。",
+      "source": "GitHub",
       "date": "2026-12-26",
-      "url": "https://digintoai.com/en/articles/sensenova-decision-4b-game-npc-testing-gguf-q8-q4-481891379602",
-      "image": "https://digintoai.com/media/8e73ddcf511c2e7c64d512eac70d88299e436e6c88b4689e74c2c16d548117b9.png",
-      "badge": "Apache 2.0",
-      "badgeType": "ai",
-      "readTime": 6,
-      "hotScore": 94,
+      "url": "https://github.com/recompdev/tequila",
+      "image": "https://opengraph.githubassets.com/b713916d7d7c6955973fd262f8cc8e2fafb555782d0e499f44a51d7e03711e99/recompdev/tequila",
+      "badge": "开源项目",
+      "badgeType": "oss",
+      "readTime": 4,
+      "hotScore": 78,
       "tags": [
-        "SenseNova-Decision-4B",
-        "游戏 NPC",
-        "自动 QA",
-        "GGUF"
+        "Tequila",
+        "RTX",
+        "光追",
+        "视觉回归"
       ],
       "content": [
         {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "模型基于 Qwen3.5-4B，Apache 2.0 开源，支持文本/图像/视频输入与 256K 上下文",
-            "专用任务头单次前向输出结构化决策：1—255 动作概率分布、布尔值、1—10 序数评分、空间框与视频事件时间戳",
-            "官方 Vision Public Decision Index 79.02（4B 规模第一）、Text Public 75.80；GGUF Q8_0/Q4_K_M 含共享视觉投影分别约 5.174 GB 与 3.435 GB"
+            "仓库简介写明 Tequila 是 Windows NVIDIA RTX 上的 visual-parity 与 stability 启动器",
+            "项目与旗舰光线追踪重构工作相关",
+            "仓库 2026-12-26 可访问，配图已通过带本站 Referer 校验"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "把「聊天模型 + JSON 解析」换成「固定动作空间的单次决策」，是实时游戏循环里降低延迟与不确定性的正解。NPC 行为与自动试玩巡检都能套这个结构，动作集设计反而成了新的核心工作。"
+          "text": "光追与重构链路对驱动、超分版本极敏感，视觉回归工具相当于给渲染管线加了一层自动化测试，长期维护收益高于一次性手工截图对比。"
         }
       ]
     },
     {
-      "id": "ai-3dbench",
-      "category": "ai",
-      "subcategory": "智能体评测",
-      "title": "3DGameAgentBench 测 65 款浏览器游戏：53 个通过终检的构建中，25 个破坏了早期需求",
-      "summary": "DigIntoAI 12 月 26 日解读 arXiv:2612.41291：3DGameAgentBench 用 25 种编程智能体配置、529 次请求构建 65 款浏览器游戏，每款 5—11 轮；在 1525 个同时跑过两套测试的构建中，53 个通过全部终检，但其中 25 个（47.2%）至少违反了一条仍然有效的早期需求。GPT-6.3 Astra + Codex 以 68.27% 综合分列第一。",
-      "source": "DigIntoAI",
+      "id": "os-hd2d-world-builder",
+      "category": "opensource",
+      "subcategory": "关卡工具",
+      "title": "HD-2D World Builder 开源：从一句话到可试走的 HD-2D 地图",
+      "summary": "GitHub 仓库 Return7-T/hd2d-world-builder 用中文说明其流程：从一句话出发，用 AI 比较布局、试走白模、制作模型与贴图，再检查角色通行和镜头效果。把「白模试走 + 通行校验」显式纳入流程，切中了 HD-2D 俯视视角最易翻车的点。",
+      "source": "GitHub",
       "date": "2026-12-26",
-      "url": "https://digintoai.com/en/articles/3dgameagentbench-coding-agents-earlier-requirements-7e40074f6f86",
-      "image": "https://digintoai.com/media/1ca635553c4161c0c84a1f7df79ac8d625971f4e7f2592d21f0cd518d0fc28d4.png",
-      "badge": "评测",
-      "badgeType": "ai",
-      "readTime": 6,
-      "hotScore": 91,
-      "tags": [
-        "3DGameAgentBench",
-        "回归测试",
-        "编程智能体",
-        "浏览器游戏"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "测试覆盖 65 款浏览器游戏、529 次请求、25 种智能体配置，每款游戏 5—11 轮，含 491 项早期检查与 580 项终轮检查",
-            "1525 个同时具备两套测试结果的构建中，53 个通过全部终检；其中 25 个（47.2%）未通过至少一项仍有效的早期需求",
-            "GPT-6.2 Astra 在终轮模块领先 GPT-6.3 Astra，但 GPT-6.3 Astra 搭配 Codex 以 68.27% 拿下综合第一"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "「最后一眼能跑」不等于「一路没 regress」。把需求拆成跨轮次持续生效的回归断言，才是把智能体接进多周项目的前提；只做终检，等于给隐蔽破坏开绿灯。"
-        }
-      ]
-    },
-    {
-      "id": "ai-hf-lfm3",
-      "category": "ai",
-      "subcategory": "端侧推理",
-      "title": "LiquidAI 发布 LFM3-DFlash2 推测解码草稿模型：笔记本与手机最高提速 4.5 倍",
-      "summary": "Hugging Face 12 月 21 日博客发布 LFM3-DFlash2 系列（LFM3-1.7B-DFlash2 与 LFM3-VL-2B-DFlash2），针对 4-bit 量化版 LFM3 调优；DFlash2 在单轮内草案多个候选位置并构建自适应概率树，由目标模型一次前向整树验证，保持输出分布不变。官方称在笔记本与手机端最高实现 4.5 倍加速。",
-      "source": "Hugging Face · LiquidAI",
-      "date": "2026-12-21",
-      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-      "image": "https://cdn-uploads.huggingface.co/production/uploads/644249b08443bce4c9890a0f/zL80fmYMJe1WkOzclSjco.gif",
-      "badge": "4.5×",
-      "badgeType": "ai",
+      "url": "https://github.com/Return7-T/hd2d-world-builder",
+      "image": "https://opengraph.githubassets.com/81e6515ac41c85664cb19249c944967f0b8ee8d787e6a00a1cf6ce88b5e72099/Return7-T/hd2d-world-builder",
+      "badge": "开源项目",
+      "badgeType": "oss",
       "readTime": 5,
       "hotScore": 85,
       "tags": [
-        "LFM3",
-        "推测解码",
-        "端侧 AI",
-        "4-bit"
+        "HD-2D",
+        "地图生成",
+        "白模试走",
+        "通行校验"
       ],
       "content": [
         {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "发布 LFM3-1.7B-DFlash2 与 LFM3-VL-2B-DFlash2，为 LFM3 的 4-bit 边缘部署版本调优",
-            "DFlash2 单轮草拟多个 token 候选并组成自适应概率树，目标模型一次前向验证整棵树，采样下保持输出分布一致",
-            "官方标题称笔记本与手机上最高提速 4.5 倍"
+            "仓库简介写明「从一句话到能走的 HD-2D 地图」",
+            "流程包含 AI 比较布局、试走白模、制作模型与贴图",
+            "明确检查角色通行与镜头效果"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "端侧模型要进游戏客户端，延迟和功耗比榜单分数更硬。树形推测解码用额外草稿计算换更少目标模型前向，适合显存带宽受限的移动设备，但需按实际 batch 与长度重测收益。"
+          "text": "HD-2D 的视觉层次靠高差与景深堆叠，一旦碰撞体或镜头遮挡没同步校验，画面再漂亮也会卡住玩家；先把白模可走通再上美术，顺序值得固定。"
         }
       ]
     },
     {
-      "id": "ai-hf-qwen4",
-      "category": "ai",
-      "subcategory": "智能体训练",
-      "title": "Hugging Face 发布 Qwen4 harness adapters：一个 LoRA 适配 Pi 编码智能体三档推理强度",
-      "summary": "Hugging Face 12 月 18 日博客介绍 Qwen4-35B-A3B-pi-adapted：在冻结基座的前提下，用强化学习在 Pi 编码智能体环境内训练低秩适配权重，一个 LoRA 覆盖 low/high/xhigh 三档推理强度，可减少每个已解决任务的 token 与工具调用，并开放训练配方（TRL AsyncGRPOTrainer + UltraTerminal 数据集）。",
-      "source": "Hugging Face",
-      "date": "2026-12-18",
-      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
-      "image": "https://huggingface.co/blog/assets/qwen4-harness-adapters/thumbnail.png",
-      "badge": "LoRA",
-      "badgeType": "ai",
+      "id": "tu-zstudio-inventory",
+      "category": "tutorials",
+      "subcategory": "引擎实操",
+      "title": "用 zStudio 做一套滚动背包，再复用到 PixiJS 与 Phaser",
+      "summary": "Gamedev.js 12 月 24 日教程由 Jon Zohar 演示：先在 zStudio 里搭出可滚动背包，再用少量 TypeScript 把同一套场景与 Equip 按钮搬到 PixiJS 和 Phaser。跨引擎复用 UI 场景的思路，能减少原型阶段重复造轮子。",
+      "source": "Gamedev.js",
+      "date": "2026-12-24",
+      "url": "https://gamedevjs.com/tutorials/zstudio-inventory-pixijs-phaser/",
+      "image": "",
+      "badge": "实操教程",
+      "badgeType": "tutorial",
+      "readTime": 6,
+      "hotScore": 87,
+      "tags": [
+        "zStudio",
+        "PixiJS",
+        "Phaser",
+        "UI 复用"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "Gamedev.js 12 月 24 日 Tutorials 栏目发布该教程",
+            "作者 Jon Zohar 先在 zStudio 构建滚动背包",
+            "随后用几行 TypeScript 把同一场景与 Equip 按钮接入 PixiJS 与 Phaser"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "背包是网页游戏里最常被重复实现的一组交互；把数据源与列表渲染抽象成一层，再把引擎适配压到几行胶水代码，能明显缩短玩法验证周期。"
+        }
+      ]
+    },
+    {
+      "id": "tu-which-jam",
+      "category": "tutorials",
+      "subcategory": "活动指南",
+      "title": "Trijam、Gamedev.js Jam、js13kGames 与 Game Off 怎么选",
+      "summary": "Gamedev.js 12 月 23 日指南按时长、形式与提交规则对比 Trijam、Gamedev.js Jam、js13kGames 和 Game Off，并用同一个点子给出四种做法。按约束选 Jam，比盲目报名更能把有限周末变成有效产出。",
+      "source": "Gamedev.js",
+      "date": "2026-12-23",
+      "url": "https://gamedevjs.com/guides/which-web-game-jam/",
+      "image": "",
+      "badge": "新手指南",
+      "badgeType": "guide",
       "readTime": 5,
-      "hotScore": 84,
-      "tags": [
-        "Qwen4",
-        "Harness Adapter",
-        "LoRA",
-        "GRPO"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "harness adapters 是在智能体框架内用 RL 训练的小权重，基座冻结，用 LoRA 降低单任务输出 token 与工具调用",
-            "Qwen4-35B-A3B-pi-adapted 用单个 adapter 覆盖 Pi 编码智能体的 low/high/xhigh 三档推理强度",
-            "训练配方使用 TRL AsyncGRPOTrainer 与 UltraTerminal 软件工程/终端任务数据集并公开"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "把「会推理」和「会用工具」分开训练，只调一个轻量 adapter 就能适配不同 harness，比微调整个模型更适合工具链快速迭代。对自建 AI 管线的团队，这是控制 token 成本的实用思路。"
-        }
-      ]
-    },
-    {
-      "id": "co-perfect",
-      "category": "contest",
-      "subcategory": "招聘·校招",
-      "title": "完美世界 27 届秋招 Unity 客户端开发：20—40K×14，12 月 31 日截止",
-      "summary": "完美世界校招在牛客网开放 27 届「游戏 Unity 客户端开发（完美 S）」岗位，工作地点北京、本科及以上，薪资 20—40K×14 薪，投递截至 2026 年 12 月 31 日；要求掌握 C++/C#、Unity 图形渲染、物理引擎或 AI 优先，并参与功能实现与性能/流程优化。年底截止临近，客户端与渲染方向仍是校招主战场。",
-      "source": "牛客网 · 完美世界校招",
-      "date": "2026-12-25",
-      "url": "https://www.nowcoder.com/jobs/detail/461215",
-      "image": "",
-      "badge": "招聘·校招",
-      "badgeType": "contest",
-      "readTime": 3,
-      "hotScore": 80,
-      "tags": [
-        "完美世界",
-        "Unity 客户端",
-        "27 届校招",
-        "北京"
-      ],
-      "content": [
-        {
-          "title": "事实要点",
-          "type": "list",
-          "items": [
-            "岗位为「27 届秋招 游戏 Unity 客户端开发（完美 S）」，北京，20—40K×14 薪，投递时间至 2026 年 12 月 31 日",
-            "职责含 Unity 游戏开发、设计方案讨论、功能实现与自测、开发流程与文档优化",
-            "要求 2027 届软件/计算机相关本科及以上，熟悉 C++/C#、数据结构与 Socket，熟悉 Unity 图形渲染、物理引擎、AI 者优先"
-          ]
-        },
-        {
-          "title": "学习观察",
-          "type": "text",
-          "text": "岗位描述把「图形渲染/物理/AI」列为加分项而非硬门槛，说明团队更看重可培养的工程基本功。校招准备时，把一个可跑的 Unity 性能剖析与优化案例讲透，比罗列教程更有说服力。"
-        }
-      ]
-    },
-    {
-      "id": "co-changyou",
-      "category": "contest",
-      "subcategory": "招聘·校招",
-      "title": "搜狐畅游 2027 届引擎开发校招：18—25K×14，覆盖渲染管线与 AI 工具集成",
-      "summary": "搜狐畅游校招在牛客网开放 2027 届引擎开发工程师岗位，北京、18—25K×14 薪，投递截至 2026 年 12 月 31 日；方向包括引擎底层跨端优化（PC/iOS/安卓/鸿蒙）、渲染管线与 Graphic API、光追与 VRS/MetalFX 等特性、CPU/GPU/内存多线程调度，以及在引擎中集成 AI 模型与工具。",
-      "source": "牛客网 · 搜狐畅游校招",
-      "date": "2026-12-25",
-      "url": "https://www.nowcoder.com/jobs/detail/456794",
-      "image": "",
-      "badge": "招聘·校招",
-      "badgeType": "contest",
-      "readTime": 3,
       "hotScore": 82,
       "tags": [
-        "搜狐畅游",
-        "引擎开发",
-        "渲染管线",
-        "27 届校招"
+        "Game Jam",
+        "js13kGames",
+        "Game Off",
+        "选题"
       ],
       "content": [
         {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "岗位为「2027 届秋招 引擎开发工程师」，北京，18—25K×14 薪，投递至 2026 年 12 月 31 日",
-            "方向涵盖引擎底层优化（PC/iOS/安卓/鸿蒙/模拟器）、渲染管线与光追/one render pass/VRS/MetalFX、CPU/GPU/内存/IO/多线程调度，以及引擎内 AI 模型与工具集成",
-            "要求熟悉 C++、渲染管线/材质光照/阴影/动画/物理/后处理，具备 Unity3D 或 Unreal 经验优先，能阅读 Siggraph/GDC 技术文章"
+            "Gamedev.js 12 月 23 日 Guides 栏目发布该对比指南",
+            "按时间、格式与提交规则比较 Trijam、Gamedev.js Jam、js13kGames、Game Off",
+            "用同一个创意示范四种不同约束下的取舍"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "把「集成 AI 模型与工具」直接写进引擎岗职责，反映引擎团队的工作面已从纯渲染扩展到工具链自动化。候选人的加分项正在从「会调 API」转向「能定位跨端瓶颈并把工具做进生产流程」。"
+          "text": "像 js13kGames 的体积上限会倒逼代码压缩，Trijam 的短时长则逼迫单点机制；先明确自己想练哪块能力，再挑对应约束，收获会大得多。"
         }
       ]
     },
     {
-      "id": "co-defold",
-      "category": "contest",
-      "subcategory": "Game Jam",
-      "title": "Defold × GameMaker Jam 官宣：2027 年 1 月 18—31 日双引擎联动创作",
-      "summary": "Defold Foundation 12 月 18 日宣布与 GameMaker 联合举办 Defold + GameMaker Jam，在 itch.io 举行：2027 年 1 月 18 日公布共同主题并开赛，1 月 31 日截止提交，随后一周互评。两个社区的开发者可跨引擎组队或各选工具，适合用来验证小规模原型与引擎切换成本。",
-      "source": "Defold Blog",
-      "date": "2026-12-18",
-      "url": "https://defold.com/2026/12/18/Defold-GameMaker-Jam",
-      "image": "https://defold.com/images/posts/defold-gamemaker-jam/Defold_GameMaker_Jam_Date_1600x1000.webp",
-      "badge": "Game Jam",
-      "badgeType": "contest",
-      "readTime": 3,
-      "hotScore": 78,
+      "id": "tu-which-js-engine",
+      "category": "tutorials",
+      "subcategory": "选型指南",
+      "title": "Phaser、PlayCanvas、LittleJS、PixiJS 与原生 Canvas 的同题实测",
+      "summary": "Gamedev.js 12 月 22 日指南把同一个游戏点子分别用 Phaser、PlayCanvas、LittleJS、PixiJS 和原生 Canvas 实现，帮助开发者按项目需要选浏览器游戏工具。同题横向对比比参数表更贴近真实选型场景。",
+      "source": "Gamedev.js",
+      "date": "2026-12-22",
+      "url": "https://gamedevjs.com/guides/which-javascript-game-engine/",
+      "image": "",
+      "badge": "选型指南",
+      "badgeType": "guide",
+      "readTime": 6,
+      "hotScore": 86,
       "tags": [
-        "Defold",
-        "GameMaker",
-        "Game Jam",
+        "Phaser",
+        "PlayCanvas",
+        "LittleJS",
+        "PixiJS",
+        "Canvas"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "Gamedev.js 12 月 22 日发布该指南",
+            "五个方案覆盖 Phaser、PlayCanvas、LittleJS、PixiJS 与原生 Canvas",
+            "以同一游戏创意对照各工具链的实现路径"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "网页引擎选型的核心不是功能多寡，而是 2D/3D 需求、包体预算与调试成本；用半天做一个同题最小原型，通常比看十篇横评更快得出答案。"
+        }
+      ]
+    },
+    {
+      "id": "tu-where-to-publish",
+      "category": "tutorials",
+      "subcategory": "发行指南",
+      "title": "浏览器游戏发布渠道对比：itch.io、自托管、CrazyGames 与 Poki",
+      "summary": "Gamedev.js 12 月 21 日指南比较 itch.io、自托管、CrazyGames 和 Poki 的提审、测试包分享与版本更新流程。对网页游戏团队来说，分发与更新机制往往比开发框架更早决定长期运营成本。",
+      "source": "Gamedev.js",
+      "date": "2026-12-21",
+      "url": "https://gamedevjs.com/guides/where-to-publish-your-browser-game/",
+      "image": "",
+      "badge": "发行指南",
+      "badgeType": "guide",
+      "readTime": 5,
+      "hotScore": 83,
+      "tags": [
+        "itch.io",
+        "CrazyGames",
+        "Poki",
+        "自托管"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "Gamedev.js 12 月 21 日指南对比 itch.io、自托管、CrazyGames 与 Poki",
+            "覆盖测试构建分享、提交审核与后续更新发布",
+            "面向浏览器游戏的完整上线路径"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "平台分成与流量之外，热更是否需要重审、测试链接能否限定访问，才是对迭代节奏影响最大的两条；选型时把这两项放进清单里。"
+        }
+      ]
+    },
+    {
+      "id": "tu-mojo-ski",
+      "category": "tutorials",
+      "subcategory": "性能实战",
+      "title": "1.3 MB 的 Snapchat 滑雪游戏 Mojo Ski：3 亿次观看背后的取舍",
+      "summary": "Gamedev.js 12 月 20 日拆解 Mojo Ski  creator 的复盘：这款用 PlayCanvas 做的 1.3 MB 滑雪小游戏在 Snapchat 拿到 3 亿次观看，作者详述计分、音效、场景与 Bitmoji 崩溃问题。极限包体下的工程取舍，比高配项目更考验优先级判断。",
+      "source": "Gamedev.js",
+      "date": "2026-12-20",
+      "url": "https://gamedevjs.com/articles/mojo-ski-playcanvas-snapchat/",
+      "image": "",
+      "badge": "案例拆解",
+      "badgeType": "case",
+      "readTime": 6,
+      "hotScore": 89,
+      "tags": [
+        "Mojo Ski",
+        "PlayCanvas",
+        "1.3 MB",
+        "Snapchat"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "Gamedev.js 12 月 20 日刊出 Mojo Ski creator 的复盘",
+            "游戏基于 PlayCanvas，包体 1.3 MB，在 Snapchat 获得 3 亿次观看",
+            "内容覆盖计分、音效、场景搭建与 Bitmoji 相关崩溃处理"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "1.3 MB 意味着纹理、音频与代码几乎都没有冗余空间；先定「什么必须进首屏」再谈画面，是社交平台小游戏能秒开的关键。"
+        }
+      ]
+    },
+    {
+      "id": "tu-build-ai-part5",
+      "category": "tutorials",
+      "subcategory": "AI 实战",
+      "title": "用 AI 做浏览器游戏第 5 部分：验证本地最佳成绩、写测试并打包发布",
+      "summary": "Gamedev.js 12 月 14 日教程收尾 Spark Run 系列：补上本地最佳成绩校验、有意义的测试和 HTML5 发布 ZIP，并强调人工复核 AI 改动、准备 itch.io 上线材料。AI 提效之后，验收与发布纪律反而更关键。",
+      "source": "Gamedev.js",
+      "date": "2026-12-14",
+      "url": "https://gamedevjs.com/tutorials/build-browser-game-ai-part-5-test-ship/",
+      "image": "",
+      "badge": "AI 实战",
+      "badgeType": "tutorial",
+      "readTime": 6,
+      "hotScore": 85,
+      "tags": [
+        "AI 协作",
+        "自动化测试",
+        "HTML5 ZIP",
         "itch.io"
       ],
       "content": [
@@ -1580,54 +967,720 @@ window.DAILY_NEWS_DATA = {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "Defold Foundation 于 2026 年 12 月 18 日宣布与 GameMaker 联合主办 Jam，平台为 itch.io",
-            "2027 年 1 月 18 日开赛并公布主题，1 月 31 日提交截止，之后安排一周试玩与互评",
-            "面向两个引擎社区开放，鼓励两周内完成新点子原型"
+            "Gamedev.js 12 月 14 日发布该系列第 5 部分",
+            "完成 Spark Run 的本地最佳时间校验、有效测试与 HTML5 发布 ZIP",
+            "强调复核 AI  assisted 改动并准备 itch.io 发布"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "双引擎 Jam 的价值不在奖品，而在同一命题下对比 2D 工作流与资源管线的差异。两周窗口足够做机制验证，建议把范围控制在一条核心循环加一次可玩打磨。"
+          "text": "生成速度越快，越需要一条能自动判断「改坏了没有」的回归链；把测试与打包脚本提前固定下来，AI 才敢放心用在后期迭代。"
         }
       ]
     },
     {
-      "id": "co-boke",
-      "category": "contest",
-      "subcategory": "招聘·校招",
-      "title": "波克科技 2027 届校园招聘开放：上海全职岗，12 月 31 日截止",
-      "summary": "香港中文大学（深圳）职业发展处发布波克科技 2027 届秋季校园招聘信息，工作地点上海、全职、若干名额，发布时间 12 月 3 日，申请截止 2026 年 12 月 31 日。休闲与长线运营产品的校招窗口仍在年末集中收口，投递前需核对具体岗位的技术栈与笔试安排。",
-      "source": "港中大（深圳）职业发展处",
-      "date": "2026-12-03",
-      "url": "https://career.cuhk.edu.cn/job/view/id/470272",
-      "image": "",
-      "badge": "招聘·校招",
-      "badgeType": "contest",
-      "readTime": 2,
-      "hotScore": 74,
+      "id": "ai-steam-500k-reviews",
+      "category": "ai",
+      "subcategory": "玩家态度",
+      "title": "50 万条 Steam 评论研究：生成式 AI 游戏好评率比 PCG 低约 18 个百分点",
+      "summary": "AI 游戏日报 12 月 26 日整理 Mahsa Bazzaz 与 Seth Cooper 的论文：基于 Steam 超 50 万条英语评论，生成式 AI 游戏的好评率比传统程序化内容生成（PCG）游戏低约 18 个百分点；差评集中在「开发偷懒」印象、伦理与信任，但用于动态叙事或 Early Access 阶段时更容易被接受。玩家抵触的不是技术名词，而是被感知到的质量与诚意。",
+      "source": "AI 游戏日报",
+      "date": "2026-12-26",
+      "url": "https://aigamehot.com/story/73ceb58a-59b5-46f2-80d3-789eb0ddd97a",
+      "image": "https://aigamehot.com/og/stories/73ceb58a-59b5-46f2-80d3-789eb0ddd97a.png",
+      "badge": "研究速览",
+      "badgeType": "research",
+      "readTime": 6,
+      "hotScore": 96,
       "tags": [
-        "波克科技",
-        "2027 届校招",
-        "上海",
-        "游戏研发"
+        "生成式 AI",
+        "Steam 评论",
+        "PCG",
+        "玩家口碑"
       ],
       "content": [
         {
           "title": "事实要点",
           "type": "list",
           "items": [
-            "招聘信息标题为「波克科技2027届校园招聘」，发布 2026-12-03，结束 2026-12-31",
-            "工作地点上海，全职，招聘人数若干，薪资待遇面议",
-            "页面由香港中文大学（深圳）职业规划与发展处发布"
+            "论文分析 Steam 上超过 50 万条英语评论",
+            "生成式 AI 游戏的好评率比传统 PCG 游戏低约 18 个百分点",
+            "差评主因是低质量带来的「开发偷懒」印象、伦理顾虑与信任缺失；动态叙事或抢先体验阶段接受度较高"
           ]
         },
         {
           "title": "学习观察",
           "type": "text",
-          "text": "年末校招信息分散在学校就业网与企业官网，容易错过截止时间。把目标厂商的校招页与截止日用日历统一收口，比临时刷招聘软件更不容易漏投。"
+          "text": "这组数据把「用不用 AI」的争论拉回到可验证的体验指标：披露方式、完成度与玩家能否获得新体验，比工具标签本身更能决定评分。"
+        }
+      ]
+    },
+    {
+      "id": "ai-unity-china-tjcodely",
+      "category": "ai",
+      "subcategory": "研发工具",
+      "title": "Unity China 发布 TJ Codely 与 TJGenerators，覆盖代码与美术两端",
+      "summary": "AI 游戏日报 12 月 26 日收录：Unity China 推出 coding agent TJ Codely，可通过 Unity Insight 只读索引或 Codely Bridge 连接运行中编辑器检查、编辑 C# 代码；配套 TJGenerators 提供文/图生 3D、自动绑定与动作生成，支持 Cowork 桌面端、CLI 与 IDE 集成。",
+      "source": "AI 游戏日报",
+      "date": "2026-12-26",
+      "url": "https://aigamehot.com/items/a14plo2i5255amd2duh87d2rm",
+      "image": "https://aigamehot.com/og/items/a14plo2i5255amd2duh87d2rm.png",
+      "badge": "工具发布",
+      "badgeType": "tool",
+      "readTime": 5,
+      "hotScore": 92,
+      "tags": [
+        "Unity China",
+        "TJ Codely",
+        "TJGenerators",
+        "MCP/Bridge"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "TJ Codely 支持 Unity Insight 只读索引或 Codely Bridge 连接运行中编辑器来检查和编辑 C#",
+            "TJGenerators 提供文本/图像生成 3D、自动绑定和动作生成",
+            "可通过 Cowork 桌面端、CLI 与 IDE 集成使用，需激活账号"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "「只读索引 + 运行中编辑器桥接」两条路径同时提供，说明工具设计者清楚区分了静态检索与运行时改代码的风险边界；接代理前先按项目规模选模式更稳。"
+        }
+      ]
+    },
+    {
+      "id": "ai-71h-threejs",
+      "category": "ai",
+      "subcategory": "开发实践",
+      "title": "作者称 71 小时用 Claude Opus 5.6 与 Three.js 完成完整游戏开发",
+      "summary": "AI 游戏日报 12 月 26 日收录开发者自述：用 Claude Opus 5.6 搭配 Three.js，在 71 小时内完成一款完整游戏。单条自述不构成行业均值，但给「代理协作 + 浏览器 3D」的产能提供了一个可对照的样本。",
+      "source": "AI 游戏日报",
+      "date": "2026-12-26",
+      "url": "https://aigamehot.com/items/x3ssww893csgr6913bs9jdjun",
+      "image": "https://aigamehot.com/og/items/x3ssww893csgr6913bs9jdjun.png",
+      "badge": "实践记录",
+      "badgeType": "case",
+      "readTime": 4,
+      "hotScore": 84,
+      "tags": [
+        "Claude Opus 5.6",
+        "Three.js",
+        "71 小时",
+        "独立开发"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "AI 游戏日报 12 月 26 日 20:24 收录该条目",
+            "作者 Pacmarsan 称 71 小时用 Claude Opus 5.6 和 Three.js 完成完整游戏开发",
+            "条目为作者自述，未附第三方复核的工时明细"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "这类数字适合用来估量「可行区间」，不适合当排期承诺；把同一流程拆成可复跑的构建与测试脚本，工时才有可复用价值。"
+        }
+      ]
+    },
+    {
+      "id": "ai-29m-flightsim",
+      "category": "ai",
+      "subcategory": "开发实践",
+      "title": "Claude Opus 5.6 用 29 分钟、12.86 美元生成 1 MB 飞行模拟器",
+      "summary": "AI 游戏日报 12 月 26 日收录 Vib3Coded 的展示：由 Claude Opus 5.6 生成的 1 MB 飞行模拟器，含 3 架战斗机、7 种模式与 41×41 km 地图，基于 Three.js 与 WebGL2 实现 120Hz 物理，耗时 29 分钟、花费 12.86 美元。低成本原型正在逼近「先做出来再判断」的临界点。",
+      "source": "AI 游戏日报",
+      "date": "2026-12-26",
+      "url": "https://aigamehot.com/items/vmf03e4mt44jk0inl762akd5a",
+      "image": "https://aigamehot.com/og/items/vmf03e4mt44jk0inl762akd5a.png",
+      "badge": "实践记录",
+      "badgeType": "case",
+      "readTime": 4,
+      "hotScore": 87,
+      "tags": [
+        "Claude Opus 5.6",
+        "Three.js",
+        "WebGL2",
+        "1 MB"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "条目由 Vib3Coded 于 12 月 26 日 20:32 发布，AI 游戏日报同日收录",
+            "成品为 1 MB 飞行模拟器，含 3 架战斗机、7 种模式、41×41 km 地图",
+            "Three.js + WebGL2 实现 120Hz 物理，生成耗时 29 分钟、费用 12.86 美元"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "「几十分钟、十几美元」已经足以验证一个玩法方向是否值得继续投入；真正昂贵的部分从写代码转移到了反复试玩与手感打磨。"
+        }
+      ]
+    },
+    {
+      "id": "ai-pixel-art-studio",
+      "category": "ai",
+      "subcategory": "开源工具",
+      "title": "Pixel Art Studio 发布免费开源工具包，用 MCP 连接代理做像素游戏",
+      "summary": "AI 游戏日报 12 月 26 日收录：Pixel Art Studio 发布免费开源游戏开发工具包，通过 MCP 协议让 Claude Code、Codex 等代理构建像素艺术游戏；工具不内置模型，复用用户已有 AI 服务，并提供绘图代码、配方与指南，支持出售成品。",
+      "source": "AI 游戏日报",
+      "date": "2026-12-26",
+      "url": "https://aigamehot.com/items/wfatpy2z03h2m5057bidenajm",
+      "image": "https://aigamehot.com/og/items/wfatpy2z03h2m5057bidenajm.png",
+      "badge": "工具发布",
+      "badgeType": "tool",
+      "readTime": 4,
+      "hotScore": 83,
+      "tags": [
+        "Pixel Art Studio",
+        "MCP",
+        "像素艺术",
+        "开源"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "工具包免费开源，通过 MCP 协议连接 Claude Code 或 Codex 等 AI 代理",
+            "不内置模型，利用用户已有的 AI 服务，提供绘图代码、配方与指南",
+            "明确允许开发者出售用该工具制作的游戏"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "不绑定模型、只规范资产格式与流程，是这类垂直 MCP 工具更容易长期活下来的原因；模型换代时，工作流不必推倒重来。"
+        }
+      ]
+    },
+    {
+      "id": "ai-mihoyo-gamer",
+      "category": "ai",
+      "subcategory": "行业实践",
+      "title": "米哈游殷春波：自研 AI「Gamer」仅凭屏幕画面跑主线，用于版本任务回归",
+      "summary": "GameLook 12 月 18 日刊出米哈游企业发展总裁殷春波在中国游戏产业年会上的演讲实录。团队自 2018 年组建「逆熵」AI 团队，联合高校公布的 Gamer 能仅凭屏幕画面探索地图、推进主线，眼下直接用于大型游戏成百上千条任务线的版本回归测试。",
+      "source": "GameLook",
+      "date": "2026-12-18",
+      "url": "http://www.gamelook.com.cn/2026/12/609118/",
+      "image": "",
+      "badge": "AI 落地",
+      "badgeType": "case",
+      "readTime": 6,
+      "hotScore": 93,
+      "tags": [
+        "米哈游",
+        "逆熵",
+        "Gamer",
+        "自动化测试"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "12 月 18 日中国游戏产业年会大会，殷春波以《技术铸器，文化铸魂：数智时代的变与不变》为题分享",
+            "米哈游自 2018 年组建 AI 技术团队「逆熵」，至今深耕八年",
+            "联合高校发布的 Gamer 能仅凭屏幕画面探索地图、推进主线，当前主要用于版本更新前的任务线测试"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "把「能玩游戏的 AI」先落在测试而不是内容生成，是投入产出比更高的切法：大型项目的回归成本足够高，且验收标准相对明确。"
+        }
+      ]
+    },
+    {
+      "id": "ai-opengame-agent",
+      "category": "ai",
+      "subcategory": "开源平台",
+      "title": "OpenGame 开源：把 20+ 编码代理变成 3D 与小游戏工作室，12 月 26 日约 7742 星",
+      "summary": "GitHub 仓库 nexu-io/opengame 定位为面向 AI 智能体的开源全栈游戏工作室，可接入 Claude Code、Codex、DeepSeek 等 20 余种本地代理，内置可二创模板并打通 TapTap、微信/抖音小游戏、itch.io 等发布链路。GitHub 主题榜显示其 12 月 26 日约 7742 星。",
+      "source": "GitHub",
+      "date": "2026-12-26",
+      "url": "https://github.com/nexu-io/opengame",
+      "image": "https://repository-images.githubusercontent.com/1471624301/e913bd79-c296-47cb-a727-ff4124bedcf2",
+      "badge": "开源项目",
+      "badgeType": "oss",
+      "readTime": 5,
+      "hotScore": 90,
+      "tags": [
+        "OpenGame",
+        "Super Game Agent",
+        "多平台发布",
+        "Apache-2.0"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "仓库简介称可把 20+ 本地编码代理变成全栈 AI 游戏工作室，内置 100+ 可二创游戏模板",
+            "发布链路覆盖 TapTap CLI、微信/抖音/QQ 小游戏、CrazyGames、Telegram、itch.io 及多家试玩广告网络",
+            "GitHub 主题榜与镜像资料显示截至 2026-12-26 约 7742 星，采用 Apache-2.0 许可"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "把「生成」和「上架」放在同一条流水线里，省掉的是最琐碎的适配工作；但模板同质化风险也随之上升，差异化仍要回到玩法与数值设计。"
+        }
+      ]
+    },
+    {
+      "id": "en-yotsuba-shader",
+      "category": "engine",
+      "subcategory": "着色器",
+      "title": "Yotsuba Shader：用 C# 写着色器，编译到 MonoGame、Godot 与 Unity",
+      "summary": "Cinevva 12 月 25 日报道，由个人开发、诞生仅两个月的 SDK Yotsuba Shader 可把带特性标注的 C# 类编译为 SPIR-V、HLSL、GLSL、MSL 与 WGSL；插件能生成 MonoGame 效果、Godot .gdshader，并从 12 月 18 日起支持 Unity ShaderLab，但每个插件只在一种配置上测过。",
+      "source": "Cinevva",
+      "date": "2026-12-25",
+      "url": "https://app.cinevva.com/news/2026-12-25-yotsuba-shader-csharp-shaders",
+      "image": "https://api.cinevva.com/content/media/94947ae8-9359-4c09-8bf9-e3c31428a6dd.jpg",
+      "badge": "引擎工具",
+      "badgeType": "tool",
+      "readTime": 6,
+      "hotScore": 92,
+      "tags": [
+        "Yotsuba Shader",
+        "C#",
+        "SPIR-V",
+        "ShaderLab"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "SDK 由个人开发、诞生约两个月，可把带特性标注的 C# 类编译为 SPIR-V、HLSL、GLSL、MSL、WGSL",
+            "插件输出 MonoGame 效果、Godot .gdshader，12 月 18 日起支持 Unity ShaderLab",
+            "报道明确提示每个插件仅在一个配置环境下测试过"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "用熟悉的宿主语言统一多引擎着色器写法很有吸引力，但「单配置测试」意味着生产使用前必须自建跨 GPU 与 RenderPipeline 的回归样本。"
+        }
+      ]
+    },
+    {
+      "id": "en-unreal-browser",
+      "category": "engine",
+      "subcategory": "引擎版本",
+      "title": "Unreal Engine 5.9 加入实验性浏览器导出，走 WebAssembly 与 WebGPU",
+      "summary": "Cinevva 12 月 13 日梳理：Unreal Engine 5.9 的实验性浏览器导出带来 WebAssembly 与 WebGPU 目标，复用移动渲染器，但有特定托管要求且配置说明前后不一致。这一入口让 UE 项目多了一条免安装包的分发路径，目前仍处在验证期。",
+      "source": "Cinevva",
+      "date": "2026-12-13",
+      "url": "https://app.cinevva.com/news/2026-12-13-unreal-5-9-browser-export",
+      "image": "https://api.cinevva.com/content/media/e865816f-9bc1-45ab-ae3f-dc05540eac2c.webp",
+      "badge": "实验特性",
+      "badgeType": "engine",
+      "readTime": 5,
+      "hotScore": 86,
+      "tags": [
+        "Unreal Engine 5.9",
+        "WebAssembly",
+        "WebGPU",
+        "浏览器导出"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "UE 5.9 新增实验性 WebAssembly/WebGPU 浏览器导出目标",
+            "实现复用移动渲染器，并有特定托管要求",
+            "Cinevva 指出官方配置说明存在互相冲突之处"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "浏览器导出能降低试玩门槛，但复用移动渲染器也意味着画质上限与内存预算要按移动端标准重算；先把最小场景跑通再谈移植完整项目。"
+        }
+      ]
+    },
+    {
+      "id": "en-phaser-world3d",
+      "category": "engine",
+      "subcategory": "引擎版本",
+      "title": "Phaser 4.3 的 World3D 把 3D 环境、光照与粒子塞进 2D 场景",
+      "summary": "Cinevva 12 月 12 日报道，Phaser 4.3 通过 World3D 在 2D 场景里加入 3D 环境、光照和粒子，同时调整了 Matter 弹跳与 2D 相机跟随。对一直以 2D 为主的 Phaser 生态来说，这给视差与景深表现提供了新手段。",
+      "source": "Cinevva",
+      "date": "2026-12-12",
+      "url": "https://app.cinevva.com/news/2026-12-12-phaser-4-3-world3d",
+      "image": "https://api.cinevva.com/content/media/e85597d0-9c01-4d7a-8b80-e7c55509b1f3.webp",
+      "badge": "引擎版本",
+      "badgeType": "engine",
+      "readTime": 5,
+      "hotScore": 85,
+      "tags": [
+        "Phaser 4.3",
+        "World3D",
+        "Matter",
+        "2D/3D 混合"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "Phaser 4.3 的 World3D 将 3D 环境、光照与粒子带入 Phaser 场景",
+            "同版本改动 Matter 弹跳行为与 2D 相机跟随",
+            "面向浏览器 2D 游戏提供混合空间表现"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "2D 引擎补 3D 能力，最有价值的往往不是真 3D 玩法，而是让 UI 层、视差层与粒子层共享一套坐标和灯光；升级前先回归物理弹跳参数。"
+        }
+      ]
+    },
+    {
+      "id": "en-unity67-gi",
+      "category": "engine",
+      "subcategory": "渲染管线",
+      "title": "Unity 6.7 LTS 为 URP 加入 Surface Cache GI 实时间接光",
+      "summary": "Cinevva 12 月 10 日整理：Unity 6.7 LTS 的 URP Surface Cache GI 支持无需烘焙的实时反弹光，官方文档同时列出内存需求、硬件要求与材质限制。移动端与中低端设备接入前，先把显存与材质白名单测清楚。",
+      "source": "Cinevva",
+      "date": "2026-12-10",
+      "url": "https://app.cinevva.com/news/2026-12-10-unity-6-7-lts-surface-cache-gi",
+      "image": "https://api.cinevva.com/content/media/cfede95c-7187-4f5b-ad5c-329d5f45916f.webp",
+      "badge": "渲染特性",
+      "badgeType": "engine",
+      "readTime": 6,
+      "hotScore": 91,
+      "tags": [
+        "Unity 6.7 LTS",
+        "URP",
+        "Surface Cache GI",
+        "实时间接光"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "Unity 6.7 LTS 在 URP 中加入 Surface Cache GI，可实时更新反弹间接光而无需烘焙",
+            "官方文档说明该技术有明确内存需求、硬件要求与材质限制",
+            "Cinevva 于 12 月 10 日对该特性做了梳理"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "实时 GI 省掉的是烘焙等待，花掉的是运行时内存与带宽；在 LTS 项目上启用前，用目标机型的最低配做一轮显存峰值测量比看演示帧率更靠谱。"
+        }
+      ]
+    },
+    {
+      "id": "en-ml-motion",
+      "category": "engine",
+      "subcategory": "动画工作流",
+      "title": "ML Motion Inbetweener 在 Blender 与 Maya 本地生成补间动画",
+      "summary": "Cinevva 12 月 9 日报道，ML Motion Inbetweener 为 Blender 与 Maya 带来离线可用的姿态到姿态补间生成，在 Windows 本地运行并把动作烘焙到人形骨架；附带模型仅限非商业使用。本地化与授权边界，是团队评估工具前要先读的两行。",
+      "source": "Cinevva",
+      "date": "2026-12-09",
+      "url": "https://app.cinevva.com/news/2026-12-09-ml-motion-inbetweener-local-animation",
+      "image": "https://api.cinevva.com/content/media/d1ecf212-07a8-4e1e-96e2-f3039acda064.png",
+      "badge": "工具发布",
+      "badgeType": "tool",
+      "readTime": 5,
+      "hotScore": 82,
+      "tags": [
+        "ML Motion Inbetweener",
+        "Blender",
+        "Maya",
+        "本地动画"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "支持姿态到姿态（pose-to-pose）的离线动画生成，运行在 Windows 本地",
+            "可把生成动作烘焙到人形骨架",
+            "随附 AI 模型仅限非商业用途"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "离线运行解决了素材外传顾虑，但「非商用」授权决定它只能进原型或学习流程；商业项目要么换模型，要么把它当作动作草稿工具。"
+        }
+      ]
+    },
+    {
+      "id": "en-monogame-webgl2",
+      "category": "engine",
+      "subcategory": "引擎版本",
+      "title": "MonoGame 3.8.7 预览版新增 WebGL2 浏览器目标",
+      "summary": "Cinevva 12 月 6 日整理：C# 框架 MonoGame 的 3.8.7 预览版通过 NuGet 提供浏览器运行时，新增 WebGL2 目标；鼠标锁定、额外鼠标按键与手柄震动暂不支持。C# 团队把既有代码搬到网页的门槛又低了一格，但输入能力要先核对。",
+      "source": "Cinevva",
+      "date": "2026-12-06",
+      "url": "https://app.cinevva.com/news/2026-12-06-monogame-webgl2-preview",
+      "image": "https://api.cinevva.com/content/media/c4814123-266b-40f8-9f64-c232708fcb2d.png",
+      "badge": "引擎版本",
+      "badgeType": "engine",
+      "readTime": 5,
+      "hotScore": 80,
+      "tags": [
+        "MonoGame",
+        "3.8.7",
+        "WebGL2",
+        "C#"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "MonoGame 3.8.7 预览版通过 NuGet 包含浏览器运行时",
+            "新增 WebGL2 浏览器目标",
+            "鼠标锁定、额外鼠标按钮与手柄震动仍不支持"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "移植前先把输入需求列成表：依赖鼠标锁定或震动的玩法在 3.8.7 预览下要另找替代方案，避免做完渲染适配才发现交互缺口。"
+        }
+      ]
+    },
+    {
+      "id": "en-stride-cli-overwrite",
+      "category": "engine",
+      "subcategory": "工具链",
+      "title": "Stride CLI 在资源包可能覆盖手工修改前先停下来",
+      "summary": "Cinevva 12 月 14 日实测 Stride CLI 的新保护：重复导入 Building Blocks 资源包时，工具会先阻断覆盖而不是静默改写用户编辑，并可从独立目录找回丢失的 prefab。资源包叠加是团队协作里的高频事故点，这类「先问再写」的默认值很实用。",
+      "source": "Cinevva",
+      "date": "2026-12-14",
+      "url": "https://app.cinevva.com/news/2026-12-14-stride-cli-asset-pack-overwrites",
+      "image": "https://api.cinevva.com/content/media/05596555-2262-4b5c-b33b-6938d44ed8d8.png",
+      "badge": "工具链",
+      "badgeType": "tool",
+      "readTime": 5,
+      "hotScore": 79,
+      "tags": [
+        "Stride CLI",
+        "资源包",
+        "防覆盖",
+        "prefab"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "Cinevva 两次导入 Building Blocks 资源包以验证静默覆盖问题",
+            "新版 Stride CLI 会在覆盖用户编辑前中止操作",
+            "测试还从独立目录恢复了丢失的 prefab 干净副本"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "在版本控制之外再给资源导入加一层交互保护，能挡住「一键同步把美术改回去」这类最难追责的事故；团队规范应把导入策略写进 CI 检查。"
+        }
+      ]
+    },
+    {
+      "id": "co-ggj-tianjin",
+      "category": "contest",
+      "subcategory": "赛事·Game Jam",
+      "title": "GGJ 2027 天津站公布赛程：1 月 22—24 日，开放 24 小时场地",
+      "summary": "Global Game Jam 2027 天津站页面显示，活动将于 2027 年 1 月 22 日 16:00 至 1 月 24 日 16:00 在天津高新区智慧山南塔·九河游创举行，场地三天 24 小时开放，支持单人现场找队友，可通过官网或 QQ 群 901697500 报名。第一次参加 Game Jam 也能直接上手。",
+      "source": "Global Game Jam",
+      "date": "2026-12-26",
+      "url": "https://globalgamejam.org/jam-sites/2027/ggj27-china-tianjin-tianjin-site",
+      "image": "",
+      "badge": "Game Jam",
+      "badgeType": "event",
+      "readTime": 4,
+      "hotScore": 84,
+      "tags": [
+        "GGJ 2027",
+        "天津站",
+        "48 小时",
+        "组队"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "时间：2027 年 1 月 22 日 16:00 至 1 月 24 日 16:00",
+            "地点：天津高新区智慧山南塔·九河游创，活动期间每天 24 小时开放",
+            "允许独自报名到现场找队友，报名咨询 QQ 群 901697500、微信号 Skycreative"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "独自报名也能被接纳，是 Game Jam 相对校招和商赛最友好的一点；提前装好引擎与常用素材库，现场 48 小时就能全花在玩法上。"
+        }
+      ]
+    },
+    {
+      "id": "co-ggj-shenyang",
+      "category": "contest",
+      "subcategory": "赛事·Game Jam",
+      "title": "GGJ 2027 沈阳站「Permafrost Echo」免费开放，18+ 限报",
+      "summary": "Global Game Jam 沈阳站页面显示，2027 年 1 月 22 日 13:00 至 1 月 24 日 20:00 在网易沈阳数字产业中心举办，开发时段为 1 月 22 日 15:00 至 24 日 14:00，免费、18+，由 CiGA 与 Permafrost Echo 等联合组织。",
+      "source": "Global Game Jam",
+      "date": "2026-12-26",
+      "url": "https://globalgamejam.org/jam-sites/2027/ggj27-china-shenyang-permafrost-echo",
+      "image": "",
+      "badge": "Game Jam",
+      "badgeType": "event",
+      "readTime": 4,
+      "hotScore": 80,
+      "tags": [
+        "GGJ 2027",
+        "沈阳站",
+        "CiGA",
+        "免费报名"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "时间：2027 年 1 月 22 日 13:00 至 1 月 24 日 20:00，开发时段 1 月 22 日 15:00—24 日 14:00",
+            "地点：沈阳市皇姑区塔湾街 9 号网易沈阳数字产业中心，地铁 10 号线塔湾街站 D 出口步行约 700 米",
+            "免费参加、限 18+，主办合作方包括 CiGA 中国独立游戏联盟与 Permafrost Echo"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "明确「不是比赛、核心是协作」的站点，更适合第一次把想法做成可玩原型的人；把目标定成「48 小时内能被别人玩完」比追奖现实得多。"
+        }
+      ]
+    },
+    {
+      "id": "co-ggj-china-guide",
+      "category": "contest",
+      "subcategory": "赛事·报名指南",
+      "title": "GGJ 2027 中国区报名指南：12 月 1 日开放，全球创作窗口 1 月 25—31 日",
+      "summary": "零重力科幻 12 月 26 日可访问的报名指南汇总，Global Game Jam 2027 于 2026 年 12 月 1 日开放个人报名，全球同步创作窗口为 2027 年 1 月 25 至 31 日，可通过 globalgamejam.org 或国内合作平台选择线下/线上站点。",
+      "source": "零重力科幻",
+      "date": "2026-12-26",
+      "url": "https://0gsf.com/news/post/cfp-global-game-jam-2027",
+      "image": "https://cdn.0gsf.com/covers/main/cmwz1k716001pb7ogaaau91yk-c8e2e2aab4.webp",
+      "badge": "报名指南",
+      "badgeType": "guide",
+      "readTime": 4,
+      "hotScore": 78,
+      "tags": [
+        "GGJ 2027",
+        "CiGA",
+        "线上站点",
+        "48 小时"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "个人报名自 2026 年 12 月 1 日开放",
+            "全球同步创作窗口为 2027 年 1 月 25 日至 1 月 31 日，核心 48 小时由各站点安排",
+            "中国区由 CiGA 与各地线下/线上站点联合承办，报名入口含 globalgamejam.org 及国内合作平台"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "线上站点与城市站时间可能不同，报名时以所选站点页的具体时间为准；先锁定一个能稳定联机的组队渠道，比临时找人更省时间。"
+        }
+      ]
+    },
+    {
+      "id": "co-leniu-client",
+      "category": "contest",
+      "subcategory": "招聘·校招",
+      "title": "广州乐牛 2027 届客户端岗位开放，12 月 31 日截止",
+      "summary": "伯乐校招岗位页显示，广州乐牛 2027 届校园招聘客户端方向岗位正在接收投递，截止日期为 2026 年 12 月 31 日。广州本地游戏公司校招窗口进入年末收尾，客户端与引擎方向仍保持开放。",
+      "source": "伯乐校招",
+      "date": "2026-12-26",
+      "url": "https://www.bolexiaozhao.com/index.php/Home/Company/companyJobInfo/id/1433/job_id/105937.html",
+      "image": "",
+      "badge": "招聘·校招",
+      "badgeType": "job",
+      "readTime": 4,
+      "hotScore": 82,
+      "tags": [
+        "广州乐牛",
+        "2027 届",
+        "客户端",
+        "12 月 31 日截止"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "岗位来自伯乐校招的广州乐牛 2027 届校园招聘页面",
+            "岗位方向为客户端，页面标注截止日期 2026 年 12 月 31 日",
+            "面向 2027 届毕业生，工作地广州"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "年末截止的岗位往往是最早完成面试批次的一批，简历里把 Unity/UE 项目、性能数据和可运行 Demo 放前面，比罗列课程更有效。"
+        }
+      ]
+    },
+    {
+      "id": "co-wuduan-autumn",
+      "category": "contest",
+      "subcategory": "招聘·校招",
+      "title": "无端科技 27 秋招杭州岗位汇总：客户端、引擎、服务端等，12 月 30 日截止",
+      "summary": "HI 简历校招页汇总无端科技 27 秋招杭州岗位，覆盖客户端、服务端、引擎、战斗策划与数据分析，页面标注截止 2026 年 12 月 30 日。引擎与客户端同批开放，适合有图形学或工程基础的 2027 届学生集中投递。",
+      "source": "HI 简历",
+      "date": "2026-12-26",
+      "url": "https://hicv.cn/xiaozhao/wuduan-tech-27-autumn-hangzhou-campus-20224-78ac40",
+      "image": "",
+      "badge": "招聘·校招",
+      "badgeType": "job",
+      "readTime": 4,
+      "hotScore": 81,
+      "tags": [
+        "无端科技",
+        "27 秋招",
+        "引擎/客户端",
+        "12 月 30 日截止"
+      ],
+      "content": [
+        {
+          "title": "事实要点",
+          "type": "list",
+          "items": [
+            "岗位地点杭州，覆盖战斗策划、服务端、客户端、引擎、数据分析等方向",
+            "页面标注 2026 秋招截止日期为 12 月 30 日",
+            "来源为 HI 简历校招岗位汇总页"
+          ]
+        },
+        {
+          "title": "学习观察",
+          "type": "text",
+          "text": "秋招补录期岗位数量通常有限，把同一家公司的引擎与客户端两个方向一起评估，能提高命中率，也便于在面试里展示跨模块理解。"
         }
       ]
     }
   ]
-};
+}
